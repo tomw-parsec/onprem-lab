@@ -1,0 +1,30 @@
+{{- if .Values.pvc.enabled }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ default (include "cmp-helm-chart.fullname" .) .Values.pvc.name }}
+  labels:
+    {{- include "cmp-helm-chart.labels" $ | nindent 4 }}
+spec:
+  accessModes:
+    {{- with .Values.pvc.accessMode }}
+      {{- if not (or (eq . "ReadWriteOnce") (eq . "ReadOnlyMany") (eq . "ReadWriteMany") (eq . "ReadWriteOncePod")) -}}
+        {{- fail "pvc.accessMode must be one of these values: ReadWriteOnce, ReadOnlyMany, ReadWriteMany or ReadWriteOncePod" }}
+      {{- end }}
+    {{- end }}
+    - {{ required "pvc.accessMode is required" .Values.pvc.accessMode }}
+  resources:
+    requests:
+      storage: {{ required "pvc.storage is required" .Values.pvc.storage }}
+  storageClassName: {{ default "" .Values.pvc.className | quote }}
+  {{- with .Values.pvc.volumeName }}
+  volumeName: {{ . }}
+  {{- end }}
+  {{- with .Values.pvc.volumeMode }}
+  volumeMode: {{ . }}
+  {{- end }}
+  {{- with .Values.pvc.selector }}
+  selector:
+    {{- toYaml . }}
+  {{- end }}
+{{- end }}

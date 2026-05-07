@@ -1,0 +1,113 @@
+[
+    {
+        "id": "33d7f320-a73d-4978-84e3-3de8f1d1ea45",
+        "name": "Service Account Entities Viewer",
+        "permissions": [
+            "unity.service_account_entities.list"
+        ],
+        "isLegacy": false,
+        "entityType": "global",
+        "accountType": "service_account",
+        "description": "Grants permissions necessary to list service account entities",
+        "isHidden": true,
+        "suiteId": "ADMIN"
+    },
+    {
+        "id": "a08128f3-bed7-4f5b-b8f0-06cf82b5b951",
+        "name": "User Entities Viewer",
+        "permissions": [
+            "unity.user_entities.list"
+        ],
+        "isLegacy": false,
+        "entityType": "user",
+        "accountType": "service_account",
+        "description": "Grants permissions necessary to list user entities",
+        "isHidden": true,
+        "suiteId": "ADMIN"
+    },
+    {
+        "id": "d971cfe6-24f2-45b5-9704-66a074acd576",
+        "name": "Unity User Viewer",
+        "permissions": [
+            "unity.users.get"
+        ],
+        "isLegacy": false,
+        "entityType": "user",
+        "accountType": "service_account",
+        "description": "Grants read access to all users",
+        "isHidden": true,
+        "suiteId": "ADMIN"
+    },
+    {
+        "id": "812804b0-b643-4579-be8c-ef180e8c2c5a",
+        "name": "Global Admin",
+        "permissions": [
+          "vpc.organizations.create",
+          "vpc.organizations.delete",
+          "vpc.organizations.featureflags.get",
+          "vpc.organizations.featureflags.write",
+          "vpc.settings.get",
+          "vpc.settings.write",
+          "vpc.users.get",
+          "vpc.users.sync",
+          "vpc.users.delete",
+          "vpc.global_policies.list",
+          "vpc.global_policies.create",
+          "vpc.global_policies.write",
+          "vpc.global_policies.delete",
+          "unity.organizations.get",
+          "unity.organization_user_baseline_policies.list",
+          "unity.organization_user_baseline_policies.update",
+          "unity.organization_policies.list",
+          "unity.organization_policies.create",
+          "unity.organization_policies.write",
+          "unity.organization_policies.delete",
+          "unity.project_user_baseline_policies.update",
+          "unity.project_user_baseline_policies.delete",
+          "unity.project_policies.list",
+          "unity.project_policies.create",
+          "unity.project_policies.write",
+          "unity.project_policies.delete",
+          "unity.service_account.list",
+          "unity.service_account.get",
+          "unity.service_account.create",
+          "unity.service_account.update",
+          "unity.service_account.write",
+          "unity.service_account.delete",
+          "unity.service_account_api_credentials.list",
+          "unity.service_account_api_credentials.create",
+          "unity.service_account_api_credentials.delete",
+          "unity.service_account_entities.list",
+          "unity.user_entities.list",
+          "unity.users.get"
+        ],
+        "isLegacy": false,
+        "entityType": "global",
+        "accountType": "user",
+        "description": "Global Admin",
+        "isHidden": true,
+        "suiteId": "ADMIN"
+    },
+    {
+        "id": "aa0de5fb-4112-46b3-86d6-10d36b28aaf2",
+        "name": "Read-only Global Admin",
+        "permissions": [
+          "vpc.organizations.featureflags.get",
+          "vpc.settings.get",
+          "vpc.users.get",
+          "vpc.global_policies.list",
+          "unity.organizations.get",
+          "unity.organization_policies.list",
+          "unity.project_policies.list",
+          "unity.service_account.list",
+          "unity.service_account.get",
+          "unity.service_account_api_credentials.list"
+        ],
+        "isLegacy": false,
+        "entityType": "global",
+        "accountType": "user",
+        "description": "Read-only Global Admin",
+        "isHidden": true,
+        "suiteId": "ADMIN"
+    }
+]

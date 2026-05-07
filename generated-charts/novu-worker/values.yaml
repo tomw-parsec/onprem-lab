@@ -1,0 +1,88 @@
+common-chart:
+  autoscaling:
+    enabled: true
+    maxReplicas: 10
+    metrics:
+      - resource:
+          name: cpu
+          target:
+            averageUtilization: 75
+            type: Utilization
+        type: Resource
+      - resource:
+          name: memory
+          target:
+            averageUtilization: 75
+            type: Utilization
+        type: Resource
+    minReplicas: 1
+  configMaps:
+    novu-worker:
+      data:
+        AUTO_CREATE_INDEXES: "true"
+        AWS_ACCESS_KEY_ID: stub
+        AWS_SECRET_ACCESS_KEY: stub
+        IN_MEMORY_CLUSTER_MODE_ENABLED: "false"
+        IS_TOPIC_NOTIFICATION_ENABLED: "true"
+        LOG_LEVEL: INFO
+        NEW_RELIC_ENABLED: "false"
+        NODE_ENV: production
+        PORT: 3004
+        REDIS_CACHE_KEY_PREFIX: cache_
+        REDIS_DB_INDEX: 2
+        REDIS_PORT: 6379
+        S3_BUCKET_NAME: stub
+        S3_REGION: stub
+  deployment:
+    args:
+      - pm2-runtime
+      - dist/main.js
+    enabled: true
+    envFrom:
+      - configMapRef:
+          name: novu-worker
+      - secretRef:
+          name: novu-worker
+    livenessProbe:
+      httpGet:
+        path: v1/health-check
+        port: 3004
+    ports:
+      - containerPort: 3004
+        name: novu-worker
+    readinessProbe:
+      httpGet:
+        path: v1/health-check
+        port: 3004
+  externalSecrets:
+    enabled: false
+  fullnameOverride: novu-worker
+  image:
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/unity-source/unity-services-novu-worker
+    tag: 02c9ba9d44f5f08dda622ae32a75cbe0146dc8df
+  imagePullSecrets:
+    - name: ecr-regcred
+  podSecurityContext:
+    fsGroup: 1000
+    runAsGroup: 1000
+    runAsNonRoot: true
+    runAsUser: 1000
+  resources:
+    limits:
+      cpu: 0.8
+      memory: 2Gi
+    requests:
+      cpu: 0.6
+      memory: 1Gi
+  service:
+    enabled: true
+    ports:
+      - name: novu-worker
+        port: 3004
+        protocol: TCP
+        targetPort: 3004
+  serviceAccount:
+    create: true
+    name: novu-worker
+  serviceMonitor:
+    enabled: false

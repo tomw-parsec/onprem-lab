@@ -1,0 +1,70 @@
+{{- if .Values.dbMigration.enabled }}
+{{- $name := include "cmp-helm-chart.fullname" .}}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "cmp-helm-chart.fullname" . }}-migration-{{ randAlphaNum 6 | lower }}
+  labels:
+    {{- include "cmp-helm-chart.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": pre-install, pre-upgrade
+    "helm.sh/hook-weight": "-5"
+    "helm.sh/hook-delete-policy": hook-succeeded
+spec:
+  ttlSecondsAfterFinished: 100
+  template:
+    metadata:
+      name: {{ include "cmp-helm-chart.fullname" . }}-migration
+      labels:
+        sidecar.istio.io/inject: "false"
+    spec:
+      restartPolicy: OnFailure
+      serviceAccountName: {{ include "cmp-helm-chart.serviceAccountName" . }}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+      - name: migration-job
+        image: {{ include "cmp-helm-chart.image" . }}
+        securityContext:
+          {{- with .Values.dbMigration.securityContext }}
+          {{- toYaml . | nindent 10 }}
+          {{- else }}
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+          {{- end }}
+        {{- with .Values.dbMigration.resources }}
+        resources: {{ toYaml . | nindent 10 }}
+        {{- end }}
+        command: {{ toYaml .Values.dbMigration.command | nindent 8 }}
+        args: {{ toYaml .Values.dbMigration.args | nindent 8 }}
+        {{- with .Values.deployment.envFrom }}
+        envFrom:
+          {{- toYaml . | nindent 8 }}
+        {{- end }}
+        {{- if .Values.cloudSqlSidecar.enabled }}
+        {{$data := dict "Values" .Values "CloudSqlSidecarTimeoutEnabled" true "CloudSqlSidecarTimeoutSeconds" .Values.dbMigration.timeout }}
+        {{- include "cmp-helm-chart.cloudSqlSidecar.container" $data | nindent 6 }}
+        {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+{{- end -}}

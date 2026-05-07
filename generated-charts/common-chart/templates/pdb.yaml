@@ -1,0 +1,13 @@
+{{- if .Values.disruptionBudget.enabled }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "cmp-helm-chart.fullname" . }}
+  labels:
+    {{- include "cmp-helm-chart.labels" $ | nindent 4 }}
+spec:
+  minAvailable: {{ required "disruptionBudget.minAvailable must be provided" .Values.disruptionBudget.minAvailable }}
+  selector:
+    matchLabels:
+      {{- include "cmp-helm-chart.selectorLabels" . | nindent 6 }}
+{{- end }}

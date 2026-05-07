@@ -1,0 +1,167 @@
+common-chart:
+  autoscaling:
+    enabled: true
+    maxReplicas: 10
+    metrics:
+      - resource:
+          name: cpu
+          target:
+            averageUtilization: 90
+            type: Utilization
+        type: Resource
+      - resource:
+          name: memory
+          target:
+            averageUtilization: 90
+            type: Utilization
+        type: Resource
+    minReplicas: 1
+  configMaps:
+    asset-storage:
+      data:
+        ActiveVersionsMongoDbSettings__CollectionName: AssetStorage
+        ActiveVersionsMongoDbSettings__DatabaseName: ActiveVersions
+        AllowedHosts: '*'
+        AssetCatalogWriterClientGrpcSettings__BaseUrl: http://asset-catalog-writer:8016
+        AssetCatalogWriterClientSettings__Implementation: Grpc
+        AssetLifecycleClientGrpcSettings__BaseUrl: http://asset-cloud-asset-lifecycle:8018
+        AssetLifecycleClientSettings__Implementation: Grpc
+        AssetStorageApplicationSettings__AssetLockingExpirationMilliseconds: "60000"
+        AssetStorageApplicationSettings__AssetLockingRetryMilliseconds: "100"
+        AssetStorageApplicationSettings__AssetLockingWaitForLockMilliseconds: "60000"
+        AssetStorageApplicationSettings__DefaultCatalogId: pro-art-asset-storage-primary
+        AssetStorageApplicationSettings__DefaultCatalogServiceId: common-asset-catalog
+        AssetStorageApplicationSettings__DefaultTopic: common.asset-catalog-writer.cmd.asset-catalog-request.0
+        AssetStorageApplicationSettings__DefaultUploadUrlDurationSeconds: "3600"
+        AssetStorageApplicationSettings__IgnoreUnknownFieldValidation: "True"
+        AssetStorageApplicationSettings__StorageId: pro-art-asset-storage
+        AssetStorageDataAccessMigrationsSettings__Implementation: MongoDb
+        AssetStorageDataAccessSettings__Implementation: MongoDb
+        AssetStorageMongoDbDataAccessSettings__CollectionName: ProArtAssets
+        AssetStorageMongoDbDataAccessSettings__DatabaseName: ProArtAssetStorage
+        AssetStorageMongoDbDataAccessSettings__MaxConnections: "4"
+        AssetStorageMongoDbDataAccessSettings__WaitQueueSize: "10000"
+        AssetStorageServiceMessageQueueSettings__Implementation: Amqp
+        AssetStorageSubscriptionManagerKafkaMessageQueueSettings__AssetCatalogWriterGrpcAddress: http://asset-catalog-writer:8016
+        AssetStorageSubscriptionManagerKafkaMessageQueueSettings__AutoOffsetReset: Earliest
+        AssetStorageSubscriptionManagerKafkaMessageQueueSettings__BootstrapServers: stub:9093
+        AssetStorageSubscriptionManagerKafkaMessageQueueSettings__EnableAutoOffsetStore: "False"
+        AssetStorageSubscriptionManagerKafkaMessageQueueSettings__SaslMechanism: Plain
+        AssetStorageSubscriptionManagerKafkaMessageQueueSettings__SaslPassword: stub
+        AssetStorageSubscriptionManagerKafkaMessageQueueSettings__SaslUsername: $ConnectionString
+        AssetStorageSubscriptionManagerKafkaMessageQueueSettings__SecurityProtocol: SaslSsl
+        AssetStorageSubscriptionsManagerDataAccessSettings__Implementation: MongoDb
+        AssetStorageSubscriptionsManagerMongoDbDataAccessSettings__CollectionName: Subscriptions
+        AssetStorageSubscriptionsManagerMongoDbDataAccessSettings__DatabaseName: ProArtAssetStorage
+        CollaborationServiceClientGrpcSettings__BaseUrl: http://asset-cloud-collaboration-service:8028
+        CollaborationServiceClientSettings__Implementation: Grpc
+        CollectionServiceClientGrpcSettings__BaseUrl: http://asset-cloud-collection-service:8020
+        CollectionServiceClientGrpcSettings__CatalogServiceId: common-asset-catalog
+        CollectionServiceClientSettings__Implementation: Grpc
+        DataConnectorClientGrpcSettings__BaseUrl: http://asset-cloud-data-connector:8032
+        DataConnectorClientSettings__Implementation: Grpc
+        DistributedCacheImplementationSettings__Implementation: Redis
+        DistributedLockingServiceSettings__Implementation: Redis
+        ELASTIC_APM_ENABLED: "false"
+        EventProcessingRabbitMqSettings__HostName: rabbitmq-asset-solutions
+        EventProcessingRabbitMqSettings__Port: "5672"
+        EventProcessingSettings__Implementation: RabbitMQ
+        FeatureFlagSettings__EnableAssetReferences: "true"
+        FeatureFlagSettings__EnableAssetStorageOverGrpc: "true"
+        FeatureFlagSettings__EnableAssetVersioning: "true"
+        FeatureFlagSettings__EnableCacheOnlyCommittedDownloadUrls: "true"
+        FeatureFlagSettings__EnableCatalogWriterOverGrpc: "true"
+        FeatureFlagSettings__EnableDataConnectorMappings: "true"
+        FeatureFlagSettings__EnableDatasetVersionRollbacks: "true"
+        FeatureFlagSettings__EnableMarkAsDraftWhenFilesNotUploaded: "true"
+        GrpcStorageAbstractionSettings__BaseUrl: http://asset-cloud-storage-abstraction:8029
+        ImageResizerClientGrpcSettings__BaseUrl: http://asset-cloud-image-resizer:8030
+        ImageResizerClientSettings__Implementation: Grpc
+        Kestrel__EndPoints__Http1__Protocols: Http1
+        Kestrel__EndPoints__Http1__Url: http://0.0.0.0:9015
+        Kestrel__EndPoints__Http2__Protocols: Http2
+        Kestrel__EndPoints__Http2__Url: http://0.0.0.0:8015
+        MessageQueueBackgroundServiceSettings__MessageQueueFastCrash: "False"
+        MigrationsReportingMongoDbDataAccessSettings__DatabaseName: ProgressReporting
+        MigrationsReportingSettings__Implementation: MongoDb
+        NAMESPACE: uam-onprem
+        RedisCacheSettings__DefaultDatabase: "1"
+        RedisCacheSettings__InstanceName: public-api
+        RedisCacheSettings__IsReadOnly: "false"
+        RedisCacheSettings__sslEnabled: "false"
+        RedisDistributedLockingServiceSettings__DefaultDatabase: "2"
+        RedisDistributedLockingServiceSettings__InstanceName: pro-art-asset-storage
+        RedisDistributedLockingServiceSettings__sslEnabled: "false"
+        RequestResponseKafkaMessageQueueSettings__AutoOffsetReset: Earliest
+        RequestResponseKafkaMessageQueueSettings__BootstrapServers: stub:9093
+        RequestResponseKafkaMessageQueueSettings__ConsumerGroupId: pro-art-asset-storage
+        RequestResponseKafkaMessageQueueSettings__EnableAutoOffsetStore: "False"
+        RequestResponseKafkaMessageQueueSettings__RequestTopic: pro-art.asset-storage.cmd.asset-storage-request.0
+        RequestResponseKafkaMessageQueueSettings__SaslMechanism: Plain
+        RequestResponseKafkaMessageQueueSettings__SaslPassword: stub
+        RequestResponseKafkaMessageQueueSettings__SaslUsername: $ConnectionString
+        RequestResponseKafkaMessageQueueSettings__SecurityProtocol: SaslSsl
+        Serilog__MinimumLevel__Default: Information
+        Serilog__Using: Serilog.Sinks.Console
+        ServiceActiveVersionsSettings__Implementation: MongoDb
+        StorageAbstractionSettings__Implementation: Grpc
+        SwaggerUISettings__EnableTryItOut: "false"
+        TemplateManagerGrpcSettings__BaseUrl: http://asset-cloud-template-manager:8026
+        TemplateManagerSettings__Implementation: Grpc
+        TrashBackgroundServiceSettings__DeletionIntervalMinutes: "10"
+        TrashBackgroundServiceSettings__Enabled: "true"
+        TrashDataAccessSettings__DeleteAfterDays: "30"
+        WorkflowTriggerClientGrpcSettings__BaseUrl: http://asset-cloud-workflow-trigger:8027
+        WorkflowTriggerClientSettings__Implementation: Grpc
+        WorkflowTriggerMessageSettings__Implementation: Grpc
+  deployment:
+    enabled: true
+    envFrom:
+      - secretRef:
+          name: asset-storage
+      - configMapRef:
+          name: asset-storage
+    livenessProbe:
+      httpGet:
+        path: /health
+        port: 9015
+    ports:
+      - containerPort: 9015
+        name: http
+        protocol: TCP
+      - containerPort: 8015
+        name: grpc
+        protocol: TCP
+    readinessProbe:
+      httpGet:
+        path: /health
+        port: 9015
+  disruptionBudget:
+    enabled: true
+    minAvailable: 1
+  externalSecrets:
+    enabled: false
+  fullnameOverride: pro-art-asset-storage
+  image:
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/pro-art-asset-storage
+    tag: 2026.14.1598-hardened
+  imagePullSecrets:
+    - name: ecr-regcred
+  resources:
+    limits:
+      memory: 1Gi
+    requests:
+      cpu: 100m
+      memory: 1Gi
+  service:
+    enabled: true
+    ports:
+      - name: http
+        port: 9015
+        protocol: TCP
+      - name: grpc
+        port: 8015
+        protocol: TCP
+  serviceAccount:
+    create: true
+    name: asset-storage

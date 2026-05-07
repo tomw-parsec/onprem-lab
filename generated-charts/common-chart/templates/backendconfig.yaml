@@ -1,0 +1,16 @@
+{{- if .Values.backendConfig.enabled }}
+apiVersion: cloud.google.com/v1
+kind: BackendConfig
+metadata:
+  name: {{ include "cmp-helm-chart.fullname" . }}
+  labels:
+    {{- include "cmp-helm-chart.labels" . | nindent 4 }}
+  annotations:
+  {{- range $key, $val := .Values.backendConfig.annotations }}
+    {{ $key }}: {{ $val | quote }}
+  {{- end }}
+{{- with .Values.backendConfig.spec }}
+spec:
+  {{- toYaml . | nindent 2 }}
+{{- end }}
+{{- end }}

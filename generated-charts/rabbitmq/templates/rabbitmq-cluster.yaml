@@ -1,0 +1,128 @@
+---
+apiVersion: rabbitmq.com/v1beta1
+kind: RabbitmqCluster
+metadata:
+  name: {{ .Values.cluster.name | quote }}
+  labels:
+    {{- include "rabbitmq.labels" . | nindent 4 }}
+    {{- with .Values.cluster.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  annotations:
+    {{- include "rabbitmq.annotations" . | nindent 4 }}
+    {{- with .Values.cluster.annotations }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  {{- with .Values.cluster.spec.replicas }}
+  replicas: {{ . }}
+  {{- end }}
+  
+  {{- with .Values.global.image }}
+  image: {{ . | quote }}
+  {{- end }}
+  
+  {{- with .Values.global.imagePullSecrets }}
+  imagePullSecrets:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  
+  {{- if .Values.cluster.spec.service }}
+  service:
+    {{- with .Values.cluster.spec.service.type }}
+    type: {{ . | quote }}
+    {{- end }}
+    {{- with .Values.cluster.spec.service.annotations }}
+    annotations:
+      {{- toYaml . | nindent 6 }}
+    {{- end }}
+  {{- end }}
+  
+  {{- if .Values.cluster.spec.persistence }}
+  persistence:
+    {{- with .Values.cluster.spec.persistence.storageClassName }}
+    storageClassName: {{ . | quote }}
+    {{- end }}
+    {{- with .Values.cluster.spec.persistence.storage }}
+    storage: {{ . | quote }}
+    {{- end }}
+  {{- end }}
+  
+  {{- if .Values.cluster.spec.resources }}
+  resources:
+    {{- with .Values.cluster.spec.resources.requests }}
+    requests:
+      {{- with .cpu }}
+      cpu: {{ . | quote }}
+      {{- end }}
+      {{- with .memory }}
+      memory: {{ . | quote }}
+      {{- end }}
+    {{- end }}
+    {{- with .Values.cluster.spec.resources.limits }}
+    limits:
+      {{- with .cpu }}
+      cpu: {{ . | quote }}
+      {{- end }}
+      {{- with .memory }}
+      memory: {{ . | quote }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  
+  {{- if or .Values.cluster.spec.additionalConfig .Values.cluster.spec.rabbitmq }}
+  rabbitmq:
+    {{- if .Values.cluster.spec.additionalConfig }}
+    additionalConfig: |
+      {{- .Values.cluster.spec.additionalConfig | nindent 6 }}
+    {{- end }}
+    
+    {{- with .Values.cluster.spec.rabbitmq.additionalPlugins }}
+    additionalPlugins:
+      {{- range . }}
+      - {{ . | quote }}
+      {{- end }}
+    {{- end }}
+    
+    {{- if .Values.cluster.spec.rabbitmq.advancedConfig }}
+    advancedConfig: |
+      {{- .Values.cluster.spec.rabbitmq.advancedConfig | nindent 6 }}
+    {{- end }}
+    
+    {{- if .Values.cluster.spec.rabbitmq.envConfig }}
+    envConfig: |
+      {{- .Values.cluster.spec.rabbitmq.envConfig | nindent 6 }}
+    {{- end }}
+  {{- end }}
+  
+  {{- with .Values.cluster.spec.env }}
+  env:
+    {{- include "rabbitmq.env" (dict "env" .) | nindent 4 }}
+  {{- end }}
+  
+  {{- with .Values.cluster.spec.affinity }}
+  affinity:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  
+  {{- with .Values.cluster.spec.nodeSelector }}
+  nodeSelector:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  
+  {{- with .Values.cluster.spec.tolerations }}
+  tolerations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  
+  {{- if .Values.cluster.spec.override }}
+  override:
+    {{- with .Values.cluster.spec.override.service }}
+    service:
+      {{- toYaml . | nindent 6 }}
+    {{- end }}
+    {{- with .Values.cluster.spec.override.statefulSet }}
+    statefulSet:
+      {{- toYaml . | nindent 6 }}
+    {{- end }}
+  {{- end }}

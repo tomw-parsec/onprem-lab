@@ -1,0 +1,386 @@
+apiVersionOverrides:
+  autoscaling: ""
+  cloudgoogle: ""
+  monitoring: ""
+artifactRepository:
+  archiveLogs: true
+  azure: {}
+  gcs: {}
+  s3:
+    accessKeySecret:
+      key: RUSTFS_ACCESS_KEY
+      name: s3-api-storage-credentials
+    bucket: argo-artifacts
+    endpoint: rustfs-svc:9000
+    insecure: true
+    region: us-east-1
+    secretKeySecret:
+      key: RUSTFS_SECRET_KEY
+      name: s3-api-storage-credentials
+artifactRepositoryRef: {}
+commonLabels: {}
+controller:
+  affinity: {}
+  clusterWorkflowTemplates:
+    enabled: false
+    serviceAccounts: []
+  columns: []
+  configMap:
+    annotations: {}
+    create: true
+    name: ""
+  deploymentAnnotations: {}
+  extraArgs: []
+  extraContainers: []
+  extraEnv:
+    - name: DEFAULT_REQUEUE_TIME
+      value: 5s
+    - name: DISABLE_MAX_RECURSION
+      value: "true"
+  extraInitContainers: []
+  image:
+    registry: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem
+    repository: argoproj/workflow-controller
+    tag: v3.6.16
+  instanceID:
+    enabled: false
+    explicitID: ""
+    useReleaseName: false
+  kubeConfig: {}
+  links: []
+  livenessProbe:
+    failureThreshold: 3
+    httpGet:
+      path: /healthz
+      port: 6060
+    initialDelaySeconds: 90
+    periodSeconds: 60
+    timeoutSeconds: 30
+  loadBalancerClass: ""
+  loadBalancerSourceRanges: []
+  logging:
+    format: text
+    globallevel: "0"
+    level: info
+  metricsConfig:
+    enabled: true
+    headlessService: false
+    honorLabels: false
+    ignoreErrors: false
+    interval: 30s
+    metricRelabelings: []
+    metricsTTL: ""
+    path: /metrics
+    port: 9090
+    portName: metrics
+    relabelings: []
+    scheme: http
+    secure: false
+    servicePort: 8080
+    servicePortName: metrics
+    targetLabels: []
+  name: workflow-controller
+  navColor: ""
+  nodeEvents:
+    enabled: true
+  nodeSelector:
+    kubernetes.io/os: linux
+  parallelism: "20"
+  pdb:
+    enabled: false
+  persistence:
+    archive: true
+    archiveTTL: 7d
+    connectionPool:
+      connMaxLifetime: 0s
+      maxIdleConns: 100
+      maxOpenConns: 0
+    nodeStatusOffLoad: true
+    postgresql:
+      database: workflows
+      host: pg-db-primary.uam-onprem.svc.cluster.local
+      passwordSecret:
+        key: password
+        name: postgres-config-argo
+      port: 5432
+      ssl: true
+      sslMode: require
+      tableName: argo_workflows
+      userNameSecret:
+        key: username
+        name: postgres-config-argo
+  podAnnotations: {}
+  podGCDeleteDelayDuration: ""
+  podLabels: {}
+  podSecurityContext: {}
+  priorityClassName: ""
+  rbac:
+    accessAllSecrets: false
+    create: true
+    secretWhitelist: []
+    writeConfigMaps: false
+  replicas: 1
+  resourceRateLimit: {}
+  resources: {}
+  retentionPolicy:
+    completed: 1000
+    errored: 200
+    failed: 200
+  revisionHistoryLimit: 10
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+    readOnlyRootFilesystem: true
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
+  serviceAccount:
+    annotations: {}
+    create: true
+    labels: {}
+    name: argo-workflow-controller
+  serviceAnnotations: {}
+  serviceLabels: {}
+  serviceMonitor:
+    additionalLabels:
+      release: kube-prometheus-stack
+    enabled: true
+    namespace: ""
+  serviceType: ClusterIP
+  synchronization: {}
+  telemetryConfig:
+    enabled: false
+    ignoreErrors: false
+    interval: 30s
+    metricsTTL: ""
+    path: /telemetry
+    port: 8081
+    scheme: http
+    secure: false
+    servicePort: 8081
+    servicePortName: telemetry
+  tolerations: []
+  topologySpreadConstraints: []
+  volumeMounts: []
+  volumes: []
+  workflowDefaults:
+    metadata:
+      annotations:
+        sidecar.istio.io/inject: "false"
+    spec:
+      imagePullSecrets:
+        - name: ecr-regcred
+      podGC:
+        strategy: OnPodCompletion
+      securityContext:
+        fsGroup: 1001
+        runAsNonRoot: true
+        runAsUser: 1001
+      serviceAccountName: workflow-pod
+      ttlStrategy:
+        secondsAfterCompletion: 3600
+        secondsAfterFailure: 86400
+        secondsAfterSuccess: 3600
+      volumeClaimGC:
+        strategy: OnWorkflowCompletion
+  workflowEvents:
+    enabled: true
+  workflowNamespaces:
+    - default
+  workflowRestrictions: {}
+crds:
+  annotations: {}
+  full: false
+  install: true
+  keep: true
+createAggregateRoles: false
+customArtifactRepository: {}
+emissary:
+  images: []
+executor:
+  args: []
+  env: []
+  image:
+    pullPolicy: ""
+    registry: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem
+    repository: argoproj/argoexec
+    tag: v3.6.16
+  resources: {}
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
+extraObjects: []
+images:
+  pullPolicy: Always
+  pullSecrets:
+    - name: ecr-regcred
+  tag: ""
+kubeVersionOverride: ""
+mainContainer:
+  env: []
+  envFrom: []
+  imagePullPolicy: ""
+  resources: {}
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
+namespaceOverride: ""
+server:
+  GKEbackendConfig:
+    enabled: false
+    spec: {}
+  GKEfrontendConfig:
+    enabled: false
+    spec: {}
+  GKEmanagedCertificate:
+    domains:
+      - argoworkflows.example.com
+    enabled: false
+  affinity: {}
+  authMode: ""
+  authModes: []
+  autoscaling:
+    behavior: {}
+    enabled: false
+    maxReplicas: 5
+    minReplicas: 1
+    targetCPUUtilizationPercentage: 50
+    targetMemoryUtilizationPercentage: 50
+  baseHref: /
+  clusterWorkflowTemplates:
+    enableEditing: true
+    enabled: false
+  deploymentAnnotations: {}
+  enabled: true
+  extraArgs:
+    - --auth-mode
+    - server
+  extraContainers: []
+  extraEnv: []
+  extraInitContainers: []
+  hostAliases: []
+  image:
+    registry: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem
+    repository: argoproj/argocli
+    tag: v3.6.16
+  ingress:
+    annotations: {}
+    enabled: false
+    extraPaths: []
+    hosts: []
+    ingressClassName: ""
+    labels: {}
+    pathType: Prefix
+    paths:
+      - /
+    tls: []
+  lifecycle: {}
+  livenessProbe:
+    enabled: false
+    failureThreshold: 3
+    httpGet:
+      path: /
+      port: 2746
+    initialDelaySeconds: 10
+    periodSeconds: 10
+    successThreshold: 1
+    timeoutSeconds: 1
+  loadBalancerClass: ""
+  loadBalancerIP: ""
+  loadBalancerSourceRanges: []
+  logging:
+    format: text
+    globallevel: "0"
+    level: info
+  name: server
+  nodeSelector:
+    kubernetes.io/os: linux
+  pdb:
+    enabled: false
+  podAnnotations: {}
+  podLabels:
+    azure.workload.identity/use: "true"
+  podSecurityContext: {}
+  priorityClassName: ""
+  rbac:
+    create: true
+  replicas: 1
+  resources: {}
+  revisionHistoryLimit: 10
+  secure: false
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+    readOnlyRootFilesystem: false
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
+  serviceAccount:
+    annotations: {}
+    create: true
+    labels: {}
+    name: argo-server
+  serviceAnnotations: {}
+  serviceLabels: {}
+  servicePort: 2746
+  servicePortName: ""
+  serviceTargetPort: 2746
+  serviceType: ClusterIP
+  sso:
+    clientId:
+      key: client-id
+      name: argo-server-sso
+    clientSecret:
+      key: client-secret
+      name: argo-server-sso
+    customGroupClaimName: ""
+    enabled: false
+    filterGroupsRegex: []
+    insecureSkipVerify: false
+    issuer: https://accounts.google.com
+    issuerAlias: ""
+    rbac:
+      enabled: true
+      secretWhitelist: []
+    redirectUrl: ""
+    scopes: []
+    sessionExpiry: ""
+    userInfoPath: ""
+  terminationGracePeriodSeconds: 30
+  tmpVolume:
+    emptyDir: {}
+  tolerations: []
+  topologySpreadConstraints: []
+  volumeMounts: []
+  volumes: []
+singleNamespace: true
+useDefaultArtifactRepo: true
+useStaticCredentials: true
+workflow:
+  rbac:
+    agentPermissions: false
+    artifactGC: false
+    create: true
+    rules: []
+    serviceAccounts: []
+  serviceAccount:
+    annotations: {}
+    create: true
+    labels: {}
+    name: workflow-pod
+    pullSecrets:
+      - name: ecr-regcred

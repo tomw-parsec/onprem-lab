@@ -1,0 +1,108 @@
+common-chart:
+  autoscaling:
+    enabled: true
+    maxReplicas: 10
+    metrics:
+      - resource:
+          name: cpu
+          target:
+            averageUtilization: 75
+            type: Utilization
+        type: Resource
+      - resource:
+          name: memory
+          target:
+            averageUtilization: 75
+            type: Utilization
+        type: Resource
+    minReplicas: 1
+  configMaps:
+    novu-api:
+      data:
+        API_ROOT_URL: http://novu-api:3000/api
+        AUTO_CREATE_INDEXES: "true"
+        AWS_ACCESS_KEY_ID: stub
+        AWS_SECRET_ACCESS_KEY: stub
+        CLIENT_SUCCESS_AUTH_REDIRECT: http://novu-api:3000/auth/login
+        DISABLE_TTL: "false"
+        FRONT_BASE_URL: http://novu-api:3000
+        HUSKY: 0
+        IN_MEMORY_CLUSTER_MODE_ENABLED: "false"
+        LOG_LEVEL: DEBUG
+        NEW_RELIC_ENABLED: "false"
+        NODE_ENV: production
+        NOVU_BACKEND_URL: http://127.0.0.1:3000
+        NOVU_TEMPLATEID_INVITE_ACCEPTED: novu-invite-accepted
+        NOVU_TEMPLATEID_INVITE_TO_ORGANISATION: novu-invite-to-an-organization
+        NOVU_TEMPLATEID_PASSWORD_RESET: novu-password-reset-request
+        PORT: 3000
+        REACT_APP_API_URL: http://novu-api:3000/api
+        REACT_APP_WS_URL: http://novu-api:3000
+        REDIS_CACHE_KEY_PREFIX: cache_
+        REDIS_DB_INDEX: 2
+        REDIS_PORT: 6379
+        S3_BUCKET_NAME: stub
+        S3_REGION: stub
+        WIDGET_BASE_URL: http://novu-api:3000/widget
+        WIDGET_URL: http://novu-api:3000/widget
+  deployment:
+    args:
+      - pm2-runtime
+      - dist/main.js
+    enabled: true
+    envFrom:
+      - configMapRef:
+          name: novu-api
+      - secretRef:
+          name: novu-api
+    livenessProbe:
+      failureThreshold: 3
+      httpGet:
+        path: v1/health-check
+        port: 3000
+      initialDelaySeconds: 20
+      periodSeconds: 5
+      timeoutSeconds: 2
+    ports:
+      - containerPort: 3000
+        name: novu-api
+    readinessProbe:
+      failureThreshold: 3
+      httpGet:
+        path: v1/health-check
+        port: 3000
+      initialDelaySeconds: 20
+      periodSeconds: 5
+      timeoutSeconds: 2
+  externalSecrets:
+    enabled: false
+  fullnameOverride: novu-api
+  image:
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/unity-source/unity-services-novu-api
+    tag: 50d23a1b97055aa64f4720be2950237d3533068c
+  imagePullSecrets:
+    - name: ecr-regcred
+  podSecurityContext:
+    fsGroup: 1000
+    runAsGroup: 1000
+    runAsNonRoot: true
+    runAsUser: 1000
+  resources:
+    limits:
+      cpu: 0.8
+      memory: 2Gi
+    requests:
+      cpu: 0.6
+      memory: 1Gi
+  service:
+    enabled: true
+    ports:
+      - name: novu-api
+        port: 3000
+        protocol: TCP
+        targetPort: 3000
+  serviceAccount:
+    create: true
+    name: novu-api
+  serviceMonitor:
+    enabled: false

@@ -1,0 +1,7 @@
+spec:
+  destination:
+    server: https://kubernetes.default.svc
+  source:
+    repoURL: https://github.com/tomw-parsec/onprem-lab
+    targetRevision: main
+    pathPrefix: onprem/lab-cluster1

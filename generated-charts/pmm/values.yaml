@@ -1,0 +1,89 @@
+affinity: {}
+certs: {}
+extraLabels: {}
+extraVolumeMounts:
+  - mountPath: /usr/local/percona/pmm/config
+    name: pmm-config
+extraVolumes:
+  - emptyDir: {}
+    name: pmm-config
+image:
+  imagePullSecrets:
+    - name: ecr-regcred
+  pullPolicy: IfNotPresent
+  repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/percona/pmm-server
+  tag: 3.6.0
+ingress:
+  annotations: {}
+  community:
+    annotations: {}
+  enabled: false
+  hosts:
+    - host: chart-example.local
+      paths: []
+  ingressClassName: ""
+  nginxInc: false
+  pathType: Prefix
+  tls: []
+livenessProbeConf:
+  failureThreshold: 10
+  initialDelaySeconds: 120
+  periodSeconds: 30
+  timeoutSeconds: 10
+nameOverride: ""
+namespaceOverride: ""
+nodeSelector: {}
+pmmEnv:
+  PMM_ENABLE_UPDATES: "false"
+pmmResources: {}
+podAnnotations: {}
+podSecurityContext:
+  fsGroup: 1000
+  fsGroupChangePolicy: OnRootMismatch
+  runAsGroup: 1000
+  runAsUser: 1000
+readyProbeConf:
+  failureThreshold: 30
+  initialDelaySeconds: 30
+  periodSeconds: 10
+  timeoutSeconds: 5
+secret:
+  annotations: {}
+  create: false
+  name: pmm-admin-password
+  pmm_password: ""
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+service:
+  name: pmm-monitoring-service
+  ports:
+    - name: https
+      port: 443
+      protocol: TCP
+      targetPort: https
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: http
+  type: ClusterIP
+serviceAccount:
+  annotations: {}
+  create: false
+startupProbeConf:
+  failureThreshold: 20
+  initialDelaySeconds: 60
+  periodSeconds: 15
+  timeoutSeconds: 10
+storage:
+  dataSource: {}
+  name: pmm-storage
+  selector: {}
+  size: 10Gi
+  storageClassName: ""
+tolerations: []
+upgrade:
+  force: false
+  strategy: rolling

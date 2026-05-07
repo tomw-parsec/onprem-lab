@@ -1,0 +1,75 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: "{{ .Release.Name }}-{{ .Values.job.name }}-{{ .Release.Revision }}"
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: {{ include "automation-manager.name" . }}
+    helm-revision: "{{ .Release.Revision }}"
+  annotations:
+    "restartedAt": "{{ now | unixEpoch }}"
+    "helm.sh/hook": post-install,post-upgrade
+    "helm.sh/hook-delete-policy": hook-succeeded,hook-failed,before-hook-creation
+spec:
+  backoffLimit: {{ .Values.job.backoffLimit | default 9999 }}
+  template:
+    spec:
+      restartPolicy: Never
+      {{- if .Values.pullSecrets }}
+      imagePullSecrets:
+        {{- toYaml .Values.pullSecrets | nindent 8 }}
+      {{- end }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: automation-manager
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              while true; do
+                python /app/automation-manager.py && break || sleep 60;
+              done
+          env:
+            - name: domain
+              value: {{ .Values.env.domain | quote }}
+            - name: token
+              value: {{ .Values.env.token | quote }}
+            - name: containerRegistry
+              value: {{ .Values.env.containerRegistry | quote }}
+            - name: assetManagerHost
+              value: {{ .Values.env.assetManagerHost | quote }}
+            - name: keycloakUrl
+              value: {{ .Values.env.keycloakUrl | quote }}
+            - name: keycloakRealm
+              value: {{ .Values.env.keycloakRealm | quote }}
+            - name: keycloakClientId
+              value: {{ .Values.env.keycloakClientId | quote }}
+            - name: orgClientId
+              value: {{ .Values.env.orgClientId | quote }}
+            - name: orgId
+              value: {{ .Values.env.orgId | quote }}
+            - name: mode
+              value: {{ .Values.env.mode | quote }}
+            - name: APPS_LIST
+              value: {{ .Values.env.appsList | quote }}
+            - name: ACR_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: acr-oras-credentials
+                  key: ACR_USERNAME
+            - name: ACR_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: acr-oras-credentials
+                  key: ACR_PASSWORD
+          volumeMounts:
+            - name: automation-scripts
+              mountPath: /app
+          securityContext:
+            {{- toYaml .Values.podSecurityContext | nindent 12 }}
+      volumes:
+        - name: automation-scripts
+          configMap:
+            name: {{ include "automation-manager.fullname" . }}-scripts

@@ -1,0 +1,48 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: data-streaming
+spec:
+  routes:
+  - kind: Rule
+    match: PathRegexp(`/backend/assets/data-streaming/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/instances/filter`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: data-streaming-replace-path
+    - name: backend-assets-data-streaming-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-instances-filter-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: authoring
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/assets/data-streaming/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/instances/keys`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: data-streaming-replace-path
+    - name: backend-assets-data-streaming-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-instances-keys-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: authoring
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/assets/data-streaming/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/instances/tiles/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: data-streaming-replace-path
+    - name: backend-assets-data-streaming-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-instances-tiles-tileid-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: authoring
+      port: 5000

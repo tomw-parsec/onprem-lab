@@ -1,0 +1,174 @@
+common-chart:
+  autoscaling:
+    enabled: true
+    maxReplicas: 10
+    metrics:
+      - resource:
+          name: cpu
+          target:
+            averageUtilization: 90
+            type: Utilization
+        type: Resource
+      - resource:
+          name: memory
+          target:
+            averageUtilization: 75
+            type: Utilization
+        type: Resource
+    minReplicas: 1
+  configMaps:
+    automation-config:
+      data:
+        ASPNETCORE_URLS: http://*:5000
+        AmplitudeSettings__Enabled: "false"
+        DT_COMPONENT: automation
+        LogLevel: Debug
+        LogLevel__Default: Debug
+        UC_COMPONENT: automation
+        UCAUTOMATION_AccessOptions__ServerAddress: http://mini-usf:8080
+        UCAUTOMATION_AnalyticsOptions__Enabled: "false"
+        UCAUTOMATION_ArgoOptions__ServerAddress: http://argo-workflows-server:2746
+        UCAUTOMATION_AuthenticatorOptions__ServerAddress: http://mini-usf:8080
+        UCAUTOMATION_AutomationOptions__ApiVersion: v1alpha1
+        UCAUTOMATION_AutomationOptions__ArgoScheduleDockerImage: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/docker/uc-scheduler-runner
+        UCAUTOMATION_AutomationOptions__ArgoScheduleDockerImageVersion: v0.0.10
+        UCAUTOMATION_AutomationOptions__EndpointAddress: http://automation:5000
+        UCAUTOMATION_AutomationOptions__SchedulerServerEndpoint: http://automation:5000
+        UCAUTOMATION_AutomationOptions__ServerAddress: http://traefik-internal:8090/backend/
+        UCAUTOMATION_AutomationOptions__UseClusterScopedTemplates: "false"
+        UCAUTOMATION_AutomationOptions__UseServiceAuthorization: false
+        UCAUTOMATION_AutomationOptions__schedulerServerApiVersion: v1
+        UCAUTOMATION_JobQueueOptions__LimitsEnabled: "true"
+        UCAUTOMATION_LoggerOptions__LogLevel__Default: Debug
+        UCAUTOMATION_MeteredBillingClientOptions__BaseUrl: https://stub
+        UCAUTOMATION_Prometheus__Enabled: "false"
+        UCAUTOMATION_RebusConfig__Events__Enabled: "false"
+        UCAUTOMATION_RebusConfig__ProgressReport__Enabled: "false"
+        UCAUTOMATION_RebusPublisherOptions__Events__Enabled: "false"
+        UCAUTOMATION_RebusSubscriberOptions__Events__Enabled: "true"
+        UCAUTOMATION_RebusSubscriberOptions__Events__Queue: automation-workflow-events-queue
+        UCAUTOMATION_RebusSubscriberOptions__Events__Transport: RabbitMQ
+        UCAUTOMATION_RebusSubscriberOptions__ProgressReport__Enabled: "true"
+        UCAUTOMATION_RebusSubscriberOptions__ProgressReport__Queue: automation-workflow-progress-internal
+        UCAUTOMATION_RebusSubscriberOptions__ProgressReport__Transport: RabbitMQ
+        UCAUTOMATION_ResourceIsolationOptions__DisableNamespaceIsolation: "true"
+        UCAUTOMATION_ResourceIsolationOptions__DisableNetworkIsolation: "true"
+        UCAUTOMATION_ResourceIsolationOptions__DisablePodIsolation: "true"
+        UCAUTOMATION_ResourceIsolationOptions__FallbackNamespace: uam-onprem
+        UCAUTOMATION_SecretManagementOptions__ServerAddress: http://secret-manager:8080
+        UCAUTOMATION_SecretManagerOptions__Admin__ServerAddress: http://secret-manager:8080
+        UCAUTOMATION_SecretManagerOptions__Client__ServerAddress: http://secret-manager:8080
+        UCAUTOMATION_StorageOptions__ProviderUrl: http://rustfs-svc:9000
+        UCAUTOMATION_StorageOptions__StorageAccountName: argo-artifacts
+        UCAUTOMATION_StorageOptions__Type: AWS
+        UCAUTOMATION_Swagger__Enabled: "true"
+        UCAUTOMATION_TokenIssuer__BaseUrl: http://keycloak
+        UCAUTOMATION_TokenIssuer__Provider: Mock
+        UCAUTOMATION_WorkflowEngineOptions__ServerAddress: http://workflow-engine:8000
+  dbMigration:
+    args:
+      - AutomationService.dll
+      - --db-migration
+    command:
+      - dotnet
+    enabled: true
+    timeout: 30
+  deployment:
+    enabled: true
+    envFrom:
+      - configMapRef:
+          name: automation-config
+      - secretRef:
+          name: automation-external-secrets
+    livenessProbe:
+      httpGet:
+        path: /health
+        port: 5000
+    ports:
+      - containerPort: 5000
+        name: http
+        protocol: TCP
+    readinessProbe:
+      httpGet:
+        path: /health
+        port: 5000
+      initialDelaySeconds: 30
+  disruptionBudget:
+    enabled: true
+    minAvailable: 1
+  externalSecrets:
+    enabled: false
+  fullnameOverride: automation
+  image:
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/docker/uc-automation
+    tag: v0.0.52
+  imagePullSecrets:
+    - name: ecr-regcred
+  resources:
+    limits:
+      cpu: 2
+      memory: 4Gi
+    requests:
+      cpu: 1
+      memory: 4Gi
+  role:
+    create: true
+    name: uc-automation
+    rules:
+      - apiGroups:
+          - ""
+        resources:
+          - pods
+          - pods/log
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - namespaces
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - update
+          - patch
+      - apiGroups:
+          - ""
+        resources:
+          - serviceaccounts
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - ""
+        resources:
+          - secrets
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - delete
+  roleBinding:
+    create: true
+    name: uc-automation
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: Role
+      name: uc-automation
+    subjects:
+      - kind: ServiceAccount
+        name: uc-automation
+  service:
+    enabled: true
+    ports:
+      - name: http
+        port: 5000
+        protocol: TCP
+  serviceAccount:
+    create: true
+    name: uc-automation

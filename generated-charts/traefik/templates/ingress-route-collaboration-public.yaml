@@ -1,0 +1,650 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: collaboration-public
+spec:
+  routes:
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations-search`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-search-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations-search/by-profile`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-search-by-profile-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations-search/by-mention`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-search-by-mention-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations-search/by-hashtag`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-search-by-hashtag-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+/replies`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-replies-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+/attachments`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-attachments-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+/attachments/[^/]+/upload-url`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-attachments-attachmentid-upload-url-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+/attachments/[^/]+/download-url`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-attachments-attachmentid-download-url-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+/resolve`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-resolve-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+/unresolve`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-unresolve-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+/attachments/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-attachments-attachmentid-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+/attachments/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-attachments-attachmentid-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+/subscription`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-subscription-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+/subscription`)
+      && (Method(`PUT`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-subscription-put-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+/subscription`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-subscription-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+/reactions`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-reactions-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+/reactions`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-reactions-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/threads-count`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-threads-count-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+/fields`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-fields-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/organizations/[0-9a-f\-]{36}/jira/server-configs/[^/]+`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-organizations-organizationid-jira-server-configs-jiraserverconfigid-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/organizations/[0-9a-f\-]{36}/jira/project-configs/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-organizations-organizationid-jira-project-configs-jiraprojectconfigid-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/organizations/[0-9a-f\-]{36}/jira/project-configs/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-organizations-organizationid-jira-project-configs-jiraprojectconfigid-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/organizations/[0-9a-f\-]{36}/jira/server-configs`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-organizations-organizationid-jira-server-configs-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/organizations/[0-9a-f\-]{36}/jira/server-configs/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-organizations-organizationid-jira-server-configs-jiraserverconfigid-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/organizations/[0-9a-f\-]{36}/jira/server-configs/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-organizations-organizationid-jira-server-configs-jiraserverconfigid-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/organizations/[0-9a-f\-]{36}/jira/server-configs/[^/]+/projects$`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-organizations-organizationid-jira-server-configs-jiraserverconfigid-projects-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/organizations/[0-9a-f\-]{36}/jira/server-configs/[^/]+/user-search`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-organizations-organizationid-jira-server-configs-jiraserverconfigid-user-search-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/jira/server-configs/[^/]+/user-search`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-jira-server-configs-jiraserverconfigid-user-search-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/jira/project-configs/[^/]+/link`)
+      && (Method(`PUT`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-jira-project-configs-jiraprojectconfigid-link-put-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/jira/project-configs/[^/]+/link`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-jira-project-configs-jiraprojectconfigid-link-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/organizations/[0-9a-f\-]{36}/jira/test-connection`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-organizations-organizationid-jira-test-connection-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/organizations/[0-9a-f\-]{36}/jira/server-configs/[^/]+/test-permissions`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-organizations-organizationid-jira-server-configs-jiraserverconfigid-test-permissions-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/organizations/[0-9a-f\-]{36}/jira/configs`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-organizations-organizationid-jira-configs-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/jira/configs`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-jira-configs-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/jira/project-configs/[^/]+/issue-search`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-jira-project-configs-jiraprojectconfigid-issue-search-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/jira/project-configs/[^/]+/issues/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-jira-project-configs-jiraprojectconfigid-issues-jiraissueid-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+/jira/issues`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-jira-issues-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+/jira/issues/[^/]+`)
+      && (Method(`PUT`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-jira-issues-jiraissueid-put-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+/jira/issues/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-jira-issues-jiraissueid-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/jira/project-configs/[^/]+/issue-types`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-jira-project-configs-jiraprojectconfigid-issue-types-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+/attachments/[^/]+/finalize`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-attachments-attachmentid-finalize-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/collaboration/v1/projects/[0-9a-f\-]{36}/annotations/[^/]+/status/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: collaboration-public-replace-path
+    - name: backend-collaboration-v1-projects-projectid-annotations-annotationid-status-targetstatus-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080

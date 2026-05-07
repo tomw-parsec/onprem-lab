@@ -1,0 +1,30 @@
+{{- range $key, $value := .Values.configMaps }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $key }}
+  labels:
+    {{- include "cmp-helm-chart.labels" $ | nindent 4 }}
+  annotations:
+    "helm.sh/hook": pre-install, pre-upgrade
+    "helm.sh/hook-weight": "-10"
+  {{- range $key, $val := $value.annotations }}
+    {{ $key }}: {{ $val | quote }}
+  {{- end }}
+data:
+  {{- if not (or $value.data $value.fromFile) }}
+    {{- fail "configMaps.<name>.data or fromFile must be provided" }}
+  {{- end }}
+
+  {{- if $value.fromFile }}
+  {{- range $fileName, $fileContent := $value.fromFile }}
+  {{ $fileName }}: |
+    {{ $fileContent | indent 4 }}
+  {{- end }}
+  {{- end }}
+
+  {{- range $key, $val := $value.data }}
+  {{ $key }}: {{ $val | toString | quote }}
+  {{- end }}
+---
+{{- end }}

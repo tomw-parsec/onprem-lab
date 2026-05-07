@@ -1,0 +1,28 @@
+env:
+  appsList: assetmanager:1.1.5,httpclient:0.0.5,linuxbash:0.0.1,pixyz:1.1.3,python:0.0.1
+  assetManagerHost: https://onprem.private-cloud-workshop-eu-west-2.transformation.unity.com
+  containerRegistry: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem
+  domain: http://automation:5000/api/
+  mode: json
+  orgId: 00000000-0000-0000-0000-000000000000
+  token: eyJhbGciOiJSUzI1NiIsImtpZCI6IjdFODQ3Rjk3QzE5RENCNUVFMkVFM0Q3NkUzRThDRTA1NDc1NjZERjAiLCJ0eXAiOiJKV1QifQ.eyJvcmlnaW5hbF9pc3MiOiJodHRwczovL2FwaS51bml0eS5jb20vdjEvb2F1dGgyIiwic3ViIjoiMTM3NDQzNjI0Njg0MiIsInVuaXF1ZV9uYW1lIjoiQmVub2l0IFZhY2hvbiIsIm9yZ19pZCI6WyIxMzc0NDM2MjQ2ODQ1IiwiMTM3NDU3NDE5NTI2NiIsIjEzNzQ1OTAxMDQ4MDEiLCIxMzc0NTkxMzQzOTk2IiwiMTM3NDU5MzMxOTg1MiJdLCJvcmciOlsiYmVub2l0dl91bml0eSIsImJlbm9pdHYtdGVzdCIsIk15IE5ldyBSZWZsZWN0IE9yZyIsIkJlbm9pdFYgUmVmbGVjdCBFbnRpdGxlbWVudHMiLCJVbml0eSBSZWZsZWN0IFRlYW0iXSwibmJmIjoxNjU0NTQxOTA1LCJleHAiOjE2NTQ1NDE5NjUsImlhdCI6MTY1NDU0MTk2NSwiaXNzIjoiVW5pdHkuUmVmbGVjdC5Qcm9qZWN0U2VydmVyIiwiYXVkIjoicmVmbGVjdDovL2Nsb3Vkc2VydmljZXMvIn0.epiuyWhdTWA55JUeOGonEJiSh6AoI94EtlnYfIg2vk145vHwXqatV9hfmwQYiy_pLwyTCxuK3SqcXnCw55pdqfStEmkyqDzh1pUgX3nvd4XmHf1JX2Z7d_646owZTp-iYi6Rb-jcJpFdJ7WhCJsEu2ARj1f65sBnCpbHGoGb40NB5e0sqqfkdW0TunvLqsZqSd51FoISvhBqA7MXZwnDWqU_4M3GcWZtC7TqjffgDb1mb016h1tzNYhulKZMIaGC1soe9iOe71FujKp_dsjlTad334KjOA-LbNfn5_VqgtmmBteAz0YZjzRK0j4lrdp5gadGIRMRVaippb1wxnv_nQ
+image:
+  pullPolicy: IfNotPresent
+  repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/docker/upc-job
+  tag: 1.1.0-hardened
+job:
+  backoffLimit: 0
+  name: automation-manager-job
+  restartPolicy: Never
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 100
+pullSecrets:
+  - name: ecr-regcred
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+  seccompProfile:
+    type: RuntimeDefault

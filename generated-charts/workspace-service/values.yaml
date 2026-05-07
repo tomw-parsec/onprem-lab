@@ -1,0 +1,128 @@
+common-chart:
+  autoscaling:
+    enabled: true
+    maxReplicas: 10
+    metrics:
+      - resource:
+          name: cpu
+          target:
+            averageUtilization: 75
+            type: Utilization
+        type: Resource
+    minReplicas: 1
+  configMaps:
+    workspace:
+      data:
+        ASPNETCORE_URLS: http://*:5000
+        DTWORKSPACE_AnalyticsOptions__Enabled: "false"
+        DTWORKSPACE_AssetManagerClient__IngestorServiceAddress: http://asset-cloud-ingestor:8081
+        DTWORKSPACE_AuthorizationBackend__Backend: PrivateCloud
+        DTWORKSPACE_Billing__Enabled: "false"
+        DTWORKSPACE_DeleteArchivedEntities__Enabled: "false"
+        DTWORKSPACE_HttpContextExtensions__InternalClusterHost: workspace
+        DTWORKSPACE_MessageBroker__Backend: Undefined
+        DTWORKSPACE_MeteredOptIn__Enabled: "false"
+        DTWORKSPACE_PlasticStorage__Organization: ""
+        DTWORKSPACE_PlasticStorage__Url: http://uvcs:8000
+        DTWORKSPACE_Prometheus__Enabled: "false"
+        DTWORKSPACE_QuotaUsageReport__Enabled: "false"
+        DTWORKSPACE_ResizeImageOptions__BucketName: workspace-images
+        DTWORKSPACE_ResizeImageOptions__MaxAge: "604800"
+        DTWORKSPACE_Storage__ABS__SignedUrlHost: ucworkspacetestaws.blob.core.windows.net
+        DTWORKSPACE_Storage__ABS__StorageAccountName: ucworkspacetestaws
+        DTWORKSPACE_Storage__Root: ""
+        DTWORKSPACE_StorageReport__Enabled: "false"
+        DTWORKSPACE_Swagger__Enabled: "true"
+        DTWORKSPACE_UnityEntitiesClient__GenesisApi__BaseAddress: http://mini-usf:8080
+        DTWORKSPACE_UnityEntitiesClient__GenesisApi__Secret: stub
+        DTWORKSPACE_UnityEntitiesClient__UnityServicesApi__BaseAddress: http://mini-usf:8080
+        DTWORKSPACE_UnityEntitiesClient__UnityServicesApi__ClientId: 2426a843-59b9-4d16-b5bb-cc182bc76816
+        DTWORKSPACE_UnityEntitiesClient__UnityServicesApi__Secret: stub
+        DTWORKSPACE_UsageGatingEnforcement__FreeTierGatingEnabled: "false"
+  dbMigration:
+    args:
+      - WorkspaceService.dll
+      - --db-migration
+    command:
+      - dotnet
+    enabled: true
+  deployment:
+    args:
+      - -c
+      - exec env $(cat /tmp/env/uvcs_repository_id) dotnet WorkspaceService.dll
+    command:
+      - /bin/sh
+    enabled: true
+    envFrom:
+      - configMapRef:
+          name: workspace
+      - secretRef:
+          name: workspace-external-secrets
+    initContainers:
+      - command:
+          - /usr/local/bin/entrypoint-init-container
+        envFrom:
+          - configMapRef:
+              name: workspace
+        image: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/docker/workspace-init-container:0.0.0.7-unprivileged-rc1
+        name: get-repository
+        volumeMounts:
+          - mountPath: /tmp/env
+            name: uvcs-repository-id
+    livenessProbe:
+      httpGet:
+        path: /health
+        port: 5000
+    ports:
+      - containerPort: 5000
+        name: http
+        protocol: TCP
+    readinessProbe:
+      httpGet:
+        path: /health
+        port: 5000
+      initialDelaySeconds: 30
+    volumeMounts:
+      - mountPath: /tmp/env
+        name: uvcs-repository-id
+      - mountPath: /etc/ssl/certs/ssl-certificate.pem
+        name: uvcs-pem-file
+        subPath: ssl-certificate.pem
+  disruptionBudget:
+    enabled: true
+    minAvailable: 1
+  externalSecrets:
+    enabled: false
+  fullnameOverride: workspace
+  image:
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/docker/dt-workspace
+    tag: sha-536c8b50b26f4bdf2783ffa5feecc9117101ca9e-hardened
+  imagePullSecrets:
+    - name: ecr-regcred
+  resources:
+    limits:
+      cpu: 2
+      memory: 4Gi
+    requests:
+      cpu: 1
+      memory: 2Gi
+  service:
+    enabled: true
+    ports:
+      - name: http
+        port: 5000
+        protocol: TCP
+  serviceAccount:
+    create: true
+    name: workspace-sa
+  serviceMonitor:
+    enabled: false
+    endpoints:
+      - interval: 5s
+        port: http
+  volumes:
+    - name: uvcs-pem-file
+      secret:
+        secretName: custom-ca-certificate-pem
+    - emptyDir: {}
+      name: uvcs-repository-id

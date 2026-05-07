@@ -1,0 +1,512 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: linksharing
+spec:
+  routes:
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/organizations/[0-9a-f\-]{36}/applications`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-organizations-organizationid-applications-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/organizations/[0-9a-f\-]{36}/applications`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-organizations-organizationid-applications-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/organizations/[0-9a-f\-]{36}/applications/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-organizations-organizationid-applications-applicationid-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/organizations/[0-9a-f\-]{36}/applications/[^/]+`)
+      && (Method(`PUT`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-organizations-organizationid-applications-applicationid-put-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/organizations/[0-9a-f\-]{36}/applications/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-organizations-organizationid-applications-applicationid-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/links`) && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-links-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/links/[^/]+`) && (Method(`GET`) ||
+      Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-links-linktoken-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/web-app-urls`) && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-web-app-urls-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/project/new`) && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-project-new-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/project/new/package-manager/install/[^/]+`)
+      && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-project-new-package-manager-install-packageversion-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/project/new/package-manager/download/[^/]+`)
+      && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-project-new-package-manager-download-assetstoreid-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/package-manager/install/[^/]+`)
+      && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-package-manager-install-packageversion-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/package-manager/download/[^/]+`)
+      && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-package-manager-download-assetstoreid-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/project/[^/]+/package-manager/install/[^/]+`)
+      && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-project-projectid-package-manager-install-packageversion-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/project/[^/]+/package-manager/download/[^/]+`)
+      && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-project-projectid-package-manager-download-assetstoreid-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/editor/[^/]+/[^/]+`) && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-editor-handlernamespace-param1-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/editor/[^/]+/[^/]+/[^/]+`) && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-editor-handlernamespace-param1-param2-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/editor/[^/]+/[^/]+/[^/]+/[^/]+`)
+      && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-editor-handlernamespace-param1-param2-param3-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/editor/[^/]+/[^/]+/[^/]+/[^/]+/[^/]+`)
+      && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-editor-handlernamespace-param1-param2-param3-param4-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/link/fallback/[^/]+`) && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-link-fallback-param1-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/link/fallback/[^/]+/[^/]+`) && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-link-fallback-param1-param2-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/link/fallback/[^/]+/[^/]+/[^/]+`) &&
+      Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-link-fallback-param1-param2-param3-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/link/fallback/[^/]+/[^/]+/[^/]+/[^/]+`)
+      && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-link-fallback-param1-param2-param3-param4-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/project/[0-9a-f\-]{36}/[^/]+/[^/]+`)
+      && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-project-projectid-handlernamespace-param1-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/project/[0-9a-f\-]{36}/[^/]+/[^/]+/[^/]+`)
+      && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-project-projectid-handlernamespace-param1-param2-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/project/[0-9a-f\-]{36}/[^/]+/[^/]+/[^/]+/[^/]+`)
+      && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-project-projectid-handlernamespace-param1-param2-param3-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/project/[0-9a-f\-]{36}/[^/]+/[^/]+/[^/]+/[^/]+/[^/]+`)
+      && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-project-projectid-handlernamespace-param1-param2-param3-param4-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/project/[0-9a-f\-]{36}$`) && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-project-projectid-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/project/[0-9a-f\-]{36}/[^/]+`)
+      && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-project-projectid-handlernamespace-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/editor/[^/]+`) && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-editor-handlernamespace-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/package-manager/[^/]+`) && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-package-manager-fallback-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/[^/]+`) && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-fallback-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/[^/]+/[^/]+`) && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-fallback-param1-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/[^/]+/[^/]+/[^/]+`) && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-fallback-param1-param2-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/hub/[^/]+/[^/]+/[^/]+/[^/]+`) && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-hub-fallback-param1-param2-param3-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/token`) && Method(`POST`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-token-post
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/token/revoke`) && Method(`POST`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-token-revoke-post
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/token/exchange`) && Method(`POST`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-token-exchange-post
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/users/me`) && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-users-me-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/link/[^/]+/[^/]+`) && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-link-redirecthint-token-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/login/redirect/[^/]+/[^/]+`) && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-login-redirect-redirecthint-authenticationdomain-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/login/redirect/[^/]+/[^/]+/[^/]+`)
+      && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-login-redirect-redirecthint-authenticationdomain-processid-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/login/completed/[^/]+`) && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-login-completed-redirecthint-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/login/completed/[^/]+/[^/]+`) && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-login-completed-redirecthint-processid-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/login/allowed/[^/]+`) && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-login-allowed-redirecthint-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/login/allowed/[^/]+/[^/]+`) && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-login-allowed-redirecthint-processid-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/signout/completed/[^/]+`) && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-signout-completed-redirecthint-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/signout/completed/[^/]+/[^/]+`) &&
+      Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-signout-completed-redirecthint-processid-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/channels`) && Method(`POST`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-channels-post
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/channels/[^/]+`) && Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-channels-channelid-get
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/app-linking/v1/channels/[^/]+`) && Method(`PUT`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-app-linking-v1-channels-channelid-put
+    - name: security-headers
+    services:
+    - name: linksharing
+      port: 5000

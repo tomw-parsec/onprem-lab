@@ -1,0 +1,7 @@
+apiVersion: v2
+name: data-connector
+version: 1.0
+dependencies:
+  - name: common-chart
+    version: ">=6.2.0-pc"
+    repository: file://../common-chart

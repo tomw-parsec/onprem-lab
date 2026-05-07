@@ -1,0 +1,213 @@
+affinity: {}
+autoscaling:
+  behavior: {}
+  enabled: false
+  keda:
+    advanced: {}
+    enabled: false
+    maxReplicas: 3
+    minReplicas: 1
+    pollingInterval: 30
+    scaleTargetRef: null
+    triggerAuths: []
+    triggers: []
+  maxReplicas: 2
+  metrics: []
+  minReplicas: 1
+azureWorkloadIdentity:
+  enabled: false
+backendConfig:
+  annotations: {}
+  enabled: false
+  spec: {}
+cloudProvider: gcp
+cloudSqlSidecar:
+  cpu: 300m
+  credentialsSecretName: cloudsql
+  enabled: false
+  image: gcr.io/cloudsql-docker/gce-proxy:1.31.2-alpine
+  instanceList: ""
+  memory: 512Mi
+clusterRole:
+  annotations: {}
+  create: false
+  name: ""
+  rules: []
+clusterRoleBinding:
+  annotations: {}
+  create: false
+  name: ""
+  roleRef: {}
+  subjects: []
+configMaps: {}
+cronJob:
+  concurrencyPolicy: ""
+  enabled: false
+  env: []
+  envFrom: []
+  initContainers: []
+  livenessProbe: {}
+  readinessProbe: {}
+  restartPolicy: ""
+  schedule: ""
+  volumeMounts: []
+dbMigration:
+  args: []
+  command: []
+  enabled: false
+  resources:
+    limits:
+      cpu: 500m
+      memory: 4000Mi
+    requests:
+      cpu: 500m
+      memory: 500Mi
+  timeout: 30
+dbMigrations:
+  enabled: false
+  items: []
+deployment:
+  additionalLabels: {}
+  additionalTemplateLabels: {}
+  args: []
+  command: []
+  enabled: true
+  env: []
+  envFrom: []
+  initContainers: []
+  livenessProbe: {}
+  ports:
+    - containerPort: 80
+      name: http
+      protocol: TCP
+  readinessProbe: {}
+  terminationGracePeriodSeconds: 30
+  volumeMounts: []
+disruptionBudget:
+  enabled: false
+  minAvailable: 1
+externalSecrets:
+  azureVaultURL: ""
+  enabled: false
+  projectId: ""
+  secrets: {}
+fullnameOverride: cmp-service
+hostname: {}
+image:
+  pullPolicy: IfNotPresent
+  repository: nginx
+  tag: nonexistent-image-tag
+imagePullSecrets: []
+ingress: {}
+istio:
+  destinationRule:
+    enabled: false
+    subsets: null
+    trafficPolicy:
+      tls:
+        mode: null
+      upgradeToHttp2: true
+  peerAuthentication:
+    enabled: false
+    filterByAppLabel: true
+    mtls:
+      mode: null
+    portLevelMtls: {}
+  virtualService:
+    enabled: false
+    http: []
+    tcp: []
+job:
+  args: []
+  enabled: false
+  envFrom: []
+nodeSelector: {}
+overprovisioning: []
+podAnnotations: {}
+podMonitor:
+  apiVersion: monitoring.coreos.com/v1
+  enabled: false
+  endpoints: []
+  namespaceSelector:
+    matchNames:
+      - default
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+pv:
+  accessMode: ""
+  className: ""
+  enabled: false
+  name: ""
+  nfs: {}
+  reclaimPolicy: ""
+  storage: ""
+  volumeMode: ""
+pvc:
+  accessMode: ""
+  className: ""
+  enabled: false
+  name: ""
+  selector: {}
+  storage: ""
+  volumeMode: ""
+  volumeName: ""
+replicaCount: 1
+resources: {}
+role:
+  annotations: {}
+  create: false
+  name: ""
+  rules: []
+roleBinding:
+  annotations: {}
+  create: false
+  name: ""
+  roleRef: {}
+  subjects: []
+secrets: {}
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+  seccompProfile:
+    type: RuntimeDefault
+service:
+  enabled: true
+  ports:
+    - name: http
+      port: 80
+      protocol: TCP
+  type: ClusterIP
+serviceAccount:
+  annotations: {}
+  create: false
+  name: ""
+serviceMonitor:
+  enabled: false
+  endpoints: []
+  namespaceSelector: {}
+sidecarContainers:
+  containers: []
+  enabled: false
+statefulSet:
+  additionalLabels: {}
+  additionalTemplateLabels: {}
+  args: []
+  enabled: false
+  env: []
+  envFrom: []
+  initContainers: []
+  livenessProbe: {}
+  ports:
+    - containerPort: 80
+      name: http
+      protocol: TCP
+  readinessProbe: {}
+  volumeMounts: []
+tolerations: []
+volumeClaimTemplates: []
+volumes: []
+workloadIdentity:
+  enabled: false

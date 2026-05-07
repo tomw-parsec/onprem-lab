@@ -1,0 +1,7 @@
+apiVersion: v2
+name: private-cloud-traefik
+version: '1.0'
+dependencies:
+  - name: traefik
+    version: 35.1.0
+    repository: file://chart

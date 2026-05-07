@@ -1,0 +1,72 @@
+{{- $appDomain := .Values.appDomain | default "private-cloud-aws.transformation.unity.com" -}}
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: asset-cloud-grpc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`asset-catalog-writer.{{ $appDomain }}`)
+    priority: 9990
+    services:
+    - name: asset-catalog-writer
+      port: 8016
+      scheme: h2c
+  - kind: Rule
+    match: Host(`asset-cloud-asset-catalog-reader.{{ $appDomain }}`)
+    priority: 9991
+    services:
+    - name: asset-cloud-asset-catalog-reader
+      port: 8017
+      scheme: h2c
+  - kind: Rule
+    match: Host(`asset-cloud-asset-lifecycle.{{ $appDomain }}`)
+    priority: 9992
+    services:
+    - name: asset-cloud-asset-lifecycle
+      port: 8018
+      scheme: h2c
+  - kind: Rule
+    match: Host(`asset-cloud-collection-service.{{ $appDomain }}`)
+    priority: 9993
+    services:
+    - name: asset-cloud-collection-service
+      port: 8020
+      scheme: h2c
+  - kind: Rule
+    match: Host(`asset-cloud-ingestor.{{ $appDomain }}`)
+    priority: 9994
+    services:
+    - name: asset-cloud-ingestor
+      port: 8081
+      scheme: h2c
+  - kind: Rule
+    match: Host(`asset-cloud-organization-management.{{ $appDomain }}`)
+    priority: 9995
+    services:
+    - name: asset-cloud-organization-management
+      port: 8024
+      scheme: h2c
+  - kind: Rule
+    match: Host(`asset-cloud-template-manager.{{ $appDomain }}`)
+    priority: 9997
+    services:
+    - name: asset-cloud-template-manager
+      port: 8026
+      scheme: h2c
+  - kind: Rule
+    match: Host(`pro-art-asset-storage.{{ $appDomain }}`)
+    priority: 9998
+    services:
+    - name: pro-art-asset-storage
+      port: 8015
+      scheme: h2c
+  - kind: Rule
+    match: Host(`asset-cloud-storage-abstraction.{{ $appDomain }}`)
+    priority: 9999
+    services:
+    - name: asset-cloud-storage-abstraction 
+      port: 8029
+      scheme: h2c

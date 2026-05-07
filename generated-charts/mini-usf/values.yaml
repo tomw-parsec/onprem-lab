@@ -1,0 +1,129 @@
+common-chart:
+  autoscaling:
+    enabled: true
+    maxReplicas: 10
+    metrics:
+      - resource:
+          name: cpu
+          target:
+            averageUtilization: 90
+            type: Utilization
+        type: Resource
+      - resource:
+          name: memory
+          target:
+            averageUtilization: 90
+            type: Utilization
+        type: Resource
+    minReplicas: 1
+  configMaps:
+    mini-usf:
+      data:
+        ASPNETCORE_ENVIRONMENT: Production
+        Keycloak__BaseUri: http://keycloak
+        Keycloak__EntitiesMaxNumber: "10000"
+        MINIUSF_AssetManagerCloudStorageApi__BaseUri: http://workspace:5000
+        MINIUSF_AssetManagerPublicApi__BaseUri: http://public-api:8080
+        MINIUSF_CloudStorageClient__BaseUri: http://workspace:5000
+        MINIUSF_CloudStorageClient__EntitlementsPath: api/cloud-storage/v1/organizations/organizationId/entitlements
+        MINIUSF_Jwt__HttpsRequired: "false"
+        MINIUSF_Jwt__Issuer: http://keycloak
+        MINIUSF_Jwt__RealmPathPrefix: auth/realms
+        MINIUSF_Keycloak__RealmAdminPathPrefix: auth/admin/realms
+        MINIUSF_Keycloak__RealmPathPrefix: auth/realms
+        MINIUSF_Keycloak_EventType: LOGIN
+        MINIUSF_Keycloak_EventsMaxNumber: "10000"
+        MINIUSF_Keycloak_Realm: unity
+        MINIUSF_NotificationsService__BaseUri: http://notification-service:8089
+        MINIUSF_RabbitMq__HostName: rabbitmq-asset-solutions
+        MINIUSF_RabbitMq__Port: "5672"
+        MINIUSF_RabbitMq__Queue: identity-project-updates
+        MINIUSF_UnityRoles__FolderPath: /data/roles
+        NAMESPACE: uam-onprem
+  dbMigrations:
+    enabled: true
+    items:
+      - args:
+          - Unity.MiniUsf.Api.dll
+          - --db-migration
+        command:
+          - dotnet
+        envFrom:
+          - configMapRef:
+              name: mini-usf
+          - secretRef:
+              name: mini-usf
+        hookWeight: -6
+        name: db-migration
+        ttlSecondsAfterFinished: 100
+      - args:
+          - Unity.MiniUsf.Api.dll
+          - --role-sync
+        command:
+          - dotnet
+        envFrom:
+          - configMapRef:
+              name: mini-usf
+          - secretRef:
+              name: mini-usf
+        hookWeight: -4
+        name: role-sync
+        volumeMounts:
+          - mountPath: /data/roles
+            name: roles-config-volume
+            readOnly: true
+  deployment:
+    enabled: true
+    envFrom:
+      - secretRef:
+          name: mini-usf
+      - configMapRef:
+          name: mini-usf
+    livenessProbe:
+      httpGet:
+        path: /health
+        port: 8080
+    ports:
+      - containerPort: 8080
+        name: http
+        protocol: TCP
+    readinessProbe:
+      httpGet:
+        path: /health
+        port: 8080
+    volumeMounts:
+      - mountPath: /data/roles
+        name: roles-config-volume
+        readOnly: true
+  disruptionBudget:
+    enabled: true
+    minAvailable: 1
+  externalSecrets:
+    enabled: false
+  fullnameOverride: mini-usf
+  image:
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/docker/mini-usf-v2
+    tag: 2026.11.195
+  imagePullSecrets:
+    - name: ecr-regcred
+  podSecurityContext:
+    runAsUser: 1000
+  resources:
+    limits:
+      memory: 1Gi
+    requests:
+      cpu: 200m
+      memory: 1Gi
+  service:
+    enabled: true
+    ports:
+      - name: http
+        port: 8080
+        protocol: TCP
+  serviceAccount:
+    create: true
+    name: mini-usf
+  volumes:
+    - configMap:
+        name: roles-config
+      name: roles-config-volume

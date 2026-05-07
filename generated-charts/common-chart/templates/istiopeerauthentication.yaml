@@ -1,0 +1,26 @@
+﻿{{- if .Values.istio.peerAuthentication.enabled }}
+{{- $name := include "cmp-helm-chart.fullname" .}}
+apiVersion: security.istio.io/v1beta1
+kind: PeerAuthentication
+metadata:
+  name: {{ $name }}-peerauthentication
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "cmp-helm-chart.labels" . | nindent 4 }}
+spec:
+  {{- if .Values.istio.peerAuthentication.filterByAppLabel}}
+  selector:
+    matchLabels:
+      app: {{ $name }}
+  {{- end}}
+  {{- if .Values.istio.peerAuthentication.mtls}}
+  mtls:
+    mode: {{ .Values.istio.peerAuthentication.mtls.mode }}
+  {{- end}}
+  {{- if .Values.istio.peerAuthentication.portLevelMtls}}
+  portLevelMtls:
+    {{- with .Values.istio.peerAuthentication.portLevelMtls }}
+    {{- toYaml . | nindent 6 }}
+    {{- end }}
+  {{- end}}
+{{- end }}

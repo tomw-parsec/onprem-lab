@@ -1,0 +1,18 @@
+apiVersion: v2
+name: rabbitmq
+description: A Helm chart for deploying RabbitMQ clusters, queues, and users using RabbitMQ Cluster Operator
+type: application
+version: 0.1.0
+appVersion: "3.13"
+keywords:
+  - rabbitmq
+  - messaging
+  - queue
+  - cluster
+home: https://github.com/rabbitmq/cluster-operator
+sources:
+  - https://github.com/rabbitmq/cluster-operator
+maintainers:
+  - name: Unity Technologies
+annotations:
+  category: Messaging

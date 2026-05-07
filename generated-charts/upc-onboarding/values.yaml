@@ -1,0 +1,230 @@
+common-chart:
+  autoscaling:
+    enabled: false
+  configMaps:
+    upc-onboarding:
+      data:
+        DEFAULT_PROJECT_ROLE_ID: 4101ecc8-2223-4066-aa4b-6b6f4d0d01e6
+        DEFAULT_USER_TYPE_ID: 39943160-54da-49ac-b1c7-bf26adc65855
+        FQDN: http://mini-usf:8080
+        GLOBAL_ADMIN_ROLE_ID: 812804b0-b643-4579-be8c-ef180e8c2c5a
+        ORG_NAME: Default Organization
+        PATH_PREFIX: ""
+  deployment:
+    enabled: false
+  disruptionBudget:
+    enabled: false
+  fullnameOverride: upc-onboarding
+  image:
+    pullPolicy: Always
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/docker/upc-cli
+    tag: 1.1.3
+  imagePullSecrets:
+    - name: ecr-regcred
+  job:
+    args:
+      - |
+        set -eu
+
+        FQDN="${FQDN:?missing FQDN}"
+        PATH_PREFIX="${PATH_PREFIX:-""}"
+        ORG_NAME="${ORG_NAME:-Default Organization}"
+
+        FIRST_ADMIN_USER_ID="${FIRST_ADMIN_USER_ID:?missing FIRST_ADMIN_USER_ID}"
+
+        DEFAULT_USER_TYPE_ID="${DEFAULT_USER_TYPE_ID:-39943160-54da-49ac-b1c7-bf26adc65855}"
+        DEFAULT_PROJECT_ROLE_ID="${DEFAULT_PROJECT_ROLE_ID:-4101ecc8-2223-4066-aa4b-6b6f4d0d01e6}"
+        GLOBAL_ADMIN_ROLE_ID="${GLOBAL_ADMIN_ROLE_ID:-812804b0-b643-4579-be8c-ef180e8c2c5a}"
+
+        echo "Waiting for Mini-USF to be ready at ${FQDN}/health ..."
+        i=1
+        while [ "$i" -le 120 ]; do
+          if curl -fsS "${FQDN}/health" >/dev/null 2>&1; then
+            echo "Mini-USF is ready"
+            break
+          fi
+          sleep 5
+          i=$((i+1))
+        done
+
+        STEP1_ENABLED=true
+        STEP2_ENABLED=true
+        STEP5_ENABLED=true
+        STEP6_ENABLED=true
+        STEP7_ENABLED=true
+        ORG_ID=""
+
+        echo "Step 0: Probing existing state ..."
+        export FQDN GLOBAL_ADMIN_ROLE_ID
+        set +e
+        PROBE_OUT="$(python3 - <<'PY'
+        import json, os, sys
+        import urllib.request
+        import urllib.error
+
+        fqdn = os.environ["FQDN"]
+        global_admin_role_id = os.environ["GLOBAL_ADMIN_ROLE_ID"]
+        flags = {
+            "STEP1_ENABLED": "true",
+            "STEP2_ENABLED": "true",
+            "STEP6_ENABLED": "true",
+            "STEP7_ENABLED": "true",
+            "ORG_ID": "",
+        }
+
+        def get_json(url):
+            try:
+                with urllib.request.urlopen(url) as resp:
+                    return json.loads(resp.read().decode()), None
+            except urllib.error.HTTPError as e:
+                return None, f"HTTP {e.code}: {e.read().decode()}"
+            except Exception as e:
+                return None, str(e)
+
+        data, err = get_json(f"{fqdn}/api/management/v1/organizations")
+        if err or data is None or not isinstance(data, list) or len(data) == 0:
+            msg = err if err else "empty or invalid response"
+            print(f"WARNING: orgs check: {msg}; will create org", file=sys.stderr)
+        elif len(data) == 1:
+            org_id = data[0]["id"]
+            print(f"Found 1 organization (id={org_id}); skipping org creation.", file=sys.stderr)
+            flags["STEP1_ENABLED"] = "false"
+            flags["ORG_ID"] = org_id
+        else:
+            print(f"Found {len(data)} organizations; onboarding already complete. Exiting gracefully.", file=sys.stderr)
+            sys.exit(10)
+
+        da_data, da_err = get_json(f"{fqdn}/api/management/v1/settings/default-access")
+        if da_err or da_data is None or not isinstance(da_data, list) or len(da_data) == 0:
+            print("No default access setting found; will configure.", file=sys.stderr)
+        else:
+            print("Default access already configured; skipping Step 2.", file=sys.stderr)
+            flags["STEP2_ENABLED"] = "false"
+
+        ga_data, ga_err = get_json(f"{fqdn}/api/management/v1/global-policy/roles/{global_admin_role_id}/users")
+        if ga_err or ga_data is None or not isinstance(ga_data, list) or len(ga_data) == 0:
+            print("No global admins found; will assign.", file=sys.stderr)
+        else:
+            print(f"Found {len(ga_data)} global admin(s); skipping steps 6 and 7.", file=sys.stderr)
+            flags["STEP6_ENABLED"] = "false"
+            flags["STEP7_ENABLED"] = "false"
+
+        for k, v in flags.items():
+            print(f"{k}={v}")
+        PY
+        )"
+        PROBE_RC=$?
+        set -e
+
+        if [ "$PROBE_RC" -eq 10 ]; then
+          echo "✅ Multiple organizations found; onboarding already complete. Exiting gracefully."
+          exit 0
+        fi
+        if [ "$PROBE_RC" -ne 0 ]; then
+          echo "ERROR: Step 0 probe failed (exit $PROBE_RC)"
+          exit 1
+        fi
+
+        eval "$PROBE_OUT"
+        echo "Step 0 complete: STEP1=$STEP1_ENABLED STEP2=$STEP2_ENABLED STEP5=$STEP5_ENABLED STEP6=$STEP6_ENABLED STEP7=$STEP7_ENABLED ORG_ID=${ORG_ID:-<to be created>}"
+
+        if [ "$STEP1_ENABLED" = "true" ]; then
+          echo "Step 1: Create default organization: ${ORG_NAME}"
+          ORG_OUT="$(python3 /app/upc-cli.py --fqdn "$FQDN" --path-prefix "$PATH_PREFIX" --no-auth \
+            orgs create --name "$ORG_NAME" 2>&1)"
+
+          echo "ORG_OUT:"
+          echo "$ORG_OUT"
+
+          if [ -z "$(printf '%s' "$ORG_OUT" | tr -d '[:space:]')" ]; then
+            echo "ERROR: orgs create produced empty output"
+            exit 1
+          fi
+
+          export ORG_OUT
+          ORG_JSON="$(python3 - <<'PY'
+        import os, re, sys, json
+        s = os.environ.get("ORG_OUT","").strip()
+        m = re.search(r'(\{.*\})', s, re.S)
+        if not m:
+            sys.exit("ERROR: could not find JSON object in ORG_OUT")
+        j = m.group(1)
+        json.loads(j)
+        print(j)
+        PY
+          )"
+
+          export ORG_JSON
+          ORG_ID="$(python3 - <<'PY'
+        import os, json
+        print(json.loads(os.environ["ORG_JSON"])["id"])
+        PY
+          )"
+          echo "ORG_ID=$ORG_ID"
+        else
+          echo "Step 1: Skipped (organization already exists, id=$ORG_ID)"
+        fi
+
+        if [ "$STEP2_ENABLED" = "true" ]; then
+          echo "Step 2: Set default org access"
+          python3 /app/upc-cli.py --fqdn "$FQDN" --path-prefix "$PATH_PREFIX" --no-auth \
+            default-access set-org \
+            --organization-id "$ORG_ID" \
+            --user-type-id "$DEFAULT_USER_TYPE_ID" \
+            --role-ids ""
+        else
+          echo "Step 2: Skipped (default access already configured)"
+        fi
+
+        echo "Step 5: Sync solution admin user to DB"
+        python3 /app/upc-cli.py --fqdn "$FQDN" --path-prefix "$PATH_PREFIX" --no-auth \
+          users sync \
+          --user-id "$FIRST_ADMIN_USER_ID" \
+          --json '{"active":true}'
+
+        if [ "$STEP6_ENABLED" = "true" ]; then
+          echo "Step 6: Assign Owner in org"
+          python3 /app/upc-cli.py --fqdn "$FQDN" --path-prefix "$PATH_PREFIX" --no-auth \
+            org-users assign-usertype \
+            --organization-id "$ORG_ID" \
+            --user-id "$FIRST_ADMIN_USER_ID" \
+            --type Owner
+        else
+          echo "Step 6: Skipped (global admins already assigned)"
+        fi
+
+        if [ "$STEP7_ENABLED" = "true" ]; then
+          echo "Step 7: Assign Global Admin role"
+          python3 /app/upc-cli.py --fqdn "$FQDN" --path-prefix "$PATH_PREFIX" --no-auth \
+            roles assign \
+            --user-id "$FIRST_ADMIN_USER_ID" \
+            --role-id "$GLOBAL_ADMIN_ROLE_ID"
+        else
+          echo "Step 7: Skipped (global admins already assigned)"
+        fi
+
+        echo "✅ UPC onboarding finished successfully"
+    command:
+      - /bin/sh
+      - -c
+    enabled: true
+    envFrom:
+      - configMapRef:
+          name: upc-onboarding
+      - secretRef:
+          name: upc-onboarding
+  podSecurityContext:
+    fsGroup: 1000
+    runAsGroup: 1000
+    runAsNonRoot: true
+    runAsUser: 1000
+  secrets:
+    upc-onboarding:
+      data:
+        FIRST_ADMIN_USER_ID: 3942a6b0-6fde-4343-a0ab-bfe2567dff62
+  service:
+    enabled: false
+  serviceAccount:
+    create: false
+  serviceMonitor:
+    enabled: false

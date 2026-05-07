@@ -1,0 +1,14 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: forward-auth
+spec:
+  forwardAuth:
+    address: http://mini-usf:8080/auth
+    authResponseHeaders:
+    - Unity-Organization
+    - X-Request-Id
+    - X-Organization-Id
+    - X-User-Version
+    - X-User-Type
+    - X-User

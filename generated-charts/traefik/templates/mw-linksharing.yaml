@@ -1,0 +1,1019 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-organizations-organizationid-applications-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"organizationId","resourceType":"organization","resourceIdType":"genesisId","read":"cmp.applications.list","create":"cmp.applications.create"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/organizations/:organizationId/applications
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-organizations-organizationid-applications-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"organizationId","resourceType":"organization","resourceIdType":"genesisId","read":"cmp.applications.list","create":"cmp.applications.create"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/organizations/:organizationId/applications
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-organizations-organizationid-applications-applicationid-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"organizationId","resourceType":"organization","resourceIdType":"genesisId","read":"cmp.applications.read","update":"cmp.applications.update","delete":"cmp.applications.delete"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/organizations/:organizationId/applications/:applicationId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-organizations-organizationid-applications-applicationid-put-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"organizationId","resourceType":"organization","resourceIdType":"genesisId","read":"cmp.applications.read","update":"cmp.applications.update","delete":"cmp.applications.delete"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/organizations/:organizationId/applications/:applicationId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-organizations-organizationid-applications-applicationid-delete-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"organizationId","resourceType":"organization","resourceIdType":"genesisId","read":"cmp.applications.read","update":"cmp.applications.update","delete":"cmp.applications.delete"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/organizations/:organizationId/applications/:applicationId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-links-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/links
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-links-linktoken-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/links/:linkToken
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-web-app-urls-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/web-app-urls
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-project-new-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/project/new
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-project-new-package-manager-install-packageversion-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/project/new/package-manager/install/:packageVersion
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-project-new-package-manager-download-assetstoreid-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/project/new/package-manager/download/:assetStoreId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-package-manager-install-packageversion-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/package-manager/install/:packageVersion
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-package-manager-download-assetstoreid-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/package-manager/download/:assetStoreId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-project-projectid-package-manager-install-packageversion-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/project/:projectid/package-manager/install/:packageVersion
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-project-projectid-package-manager-download-assetstoreid-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/project/:projectid/package-manager/download/:assetStoreId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-editor-handlernamespace-param1-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/editor/:handlerNamespace/:param1
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-editor-handlernamespace-param1-param2-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/editor/:handlerNamespace/:param1/:param2
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-editor-handlernamespace-param1-param2-param3-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/editor/:handlerNamespace/:param1/:param2/:param3
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-editor-handlernamespace-param1-param2-param3-param4-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/editor/:handlerNamespace/:param1/:param2/:param3/:param4
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-link-fallback-param1-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/link/fallback/:param1
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-link-fallback-param1-param2-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/link/fallback/:param1/:param2
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-link-fallback-param1-param2-param3-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/link/fallback/:param1/:param2/:param3
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-link-fallback-param1-param2-param3-param4-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/link/fallback/:param1/:param2/:param3/:param4
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-project-projectid-handlernamespace-param1-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/project/:projectId/:handlerNamespace/:param1
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-project-projectid-handlernamespace-param1-param2-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/project/:projectId/:handlerNamespace/:param1/:param2
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-project-projectid-handlernamespace-param1-param2-param3-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/project/:projectId/:handlerNamespace/:param1/:param2/:param3
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-project-projectid-handlernamespace-param1-param2-param3-param4-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/project/:projectId/:handlerNamespace/:param1/:param2/:param3/:param4
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-project-projectid-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/project/:projectId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-project-projectid-handlernamespace-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/project/:projectId/:handlerNamespace
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-editor-handlernamespace-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/editor/:handlerNamespace
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-package-manager-fallback-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/package-manager/:fallback
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-fallback-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/:fallback
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-fallback-param1-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/:fallback/:param1
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-fallback-param1-param2-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/:fallback/:param1/:param2
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-hub-fallback-param1-param2-param3-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/hub/:fallback/:param1/:param2/:param3
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-token-post
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/token
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-token-revoke-post
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/token/revoke
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-token-exchange-post
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/token/exchange
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-users-me-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/users/me
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-link-redirecthint-token-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/link/:redirectHint/:token
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-login-redirect-redirecthint-authenticationdomain-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/login/redirect/:redirectHint/:authenticationDomain
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-login-redirect-redirecthint-authenticationdomain-processid-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/login/redirect/:redirectHint/:authenticationDomain/:processId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-login-completed-redirecthint-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/login/completed/:redirectHint
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-login-completed-redirecthint-processid-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/login/completed/:redirectHint/:processId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-login-allowed-redirecthint-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/login/allowed/:redirectHint
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-login-allowed-redirecthint-processid-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/login/allowed/:redirectHint/:processId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-signout-completed-redirecthint-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/signout/completed/:redirectHint
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-signout-completed-redirecthint-processid-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/signout/completed/:redirectHint/:processId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-channels-post
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/channels
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-channels-channelid-get
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/channels/:channelId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-app-linking-v1-channels-channelid-put
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[false]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /app-linking/v1/channels/:channelId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''

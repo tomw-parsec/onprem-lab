@@ -1,0 +1,112 @@
+backups:
+  enabled: true
+  pgbackrest:
+    global:
+      repo1-retention-full: "7"
+      repo1-retention-full-type: count
+    image: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/percona/percona-pgbackrest:2.56.0-1
+    manual:
+      options:
+        - --type=full
+      repoName: repo1
+    repoHost:
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    postgres-operator.crunchydata.com/data: pgbackrest
+                topologyKey: kubernetes.io/hostname
+              weight: 1
+    repos:
+      - name: repo1
+        schedules:
+          full: 0 0 * * *
+        volume:
+          volumeClaimSpec:
+            accessModes:
+              - ReadWriteOnce
+            resources:
+              requests:
+                storage: 400Gi
+  trackLatestRestorableTime: true
+crVersion: 2.8.0
+customReplicationTLSSecret:
+  name: ""
+customTLSSecret:
+  name: ""
+image: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/percona/percona-distribution-postgresql:16.10-1
+imagePullPolicy: Always
+imagePullSecrets:
+  - name: ecr-regcred
+instances:
+  - affinity:
+      podAntiAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  postgres-operator.crunchydata.com/data: postgres
+              topologyKey: kubernetes.io/hostname
+            weight: 1
+    dataVolumeClaimSpec:
+      accessModes:
+        - ReadWriteOnce
+      resources:
+        requests:
+          storage: 50Gi
+    name: instance1
+    replicas: 3
+    resources:
+      limits:
+        cpu: 1000m
+        memory: 4Gi
+      requests:
+        cpu: 500m
+        memory: 2Gi
+patroni:
+  dynamicConfiguration:
+    postgresql:
+      parameters:
+        max_connections: "2000"
+        random_page_cost: "2"
+pause: false
+pmm:
+  enabled: true
+  image:
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/percona/pmm-client
+    tag: 3.6.0
+  secret: pg-pmm-secret
+  serverHost: pmm-monitoring-service
+postgresVersion: 16
+proxy:
+  pgBouncer:
+    affinity:
+      podAntiAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  postgres-operator.crunchydata.com/role: pgbouncer
+              topologyKey: kubernetes.io/hostname
+            weight: 1
+    image: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/percona/percona-pgbouncer:1.24.1-1
+    replicas: 3
+repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/percona/percona-distribution-postgresql
+secrets:
+  name: null
+  pgbouncer: null
+  pguser: null
+  postgres: null
+  primaryuser: null
+standby:
+  enabled: false
+unmanaged: false
+users:
+  - databases:
+      - workflows
+    name: assetsolutions
+    options: SUPERUSER
+    password:
+      type: ASCII

@@ -1,0 +1,27 @@
+{{- if .Values.cluster.podDisruptionBudget.enabled }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ .Values.cluster.name }}-pdb
+  labels:
+    {{- include "rabbitmq.labels" . | nindent 4 }}
+    {{- with .Values.cluster.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  annotations:
+    {{- include "rabbitmq.annotations" . | nindent 4 }}
+    {{- with .Values.cluster.annotations }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  {{- if .Values.cluster.podDisruptionBudget.minAvailable }}
+  minAvailable: {{ .Values.cluster.podDisruptionBudget.minAvailable }}
+  {{- end }}
+  {{- if .Values.cluster.podDisruptionBudget.maxUnavailable }}
+  maxUnavailable: {{ .Values.cluster.podDisruptionBudget.maxUnavailable }}
+  {{- end }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ .Values.cluster.name }}
+{{- end }}

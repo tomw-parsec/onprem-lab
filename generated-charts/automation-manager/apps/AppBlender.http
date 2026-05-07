@@ -1,0 +1,324 @@
+﻿###Add Blender App
+POST {{domain}}automation/v1alpha/organizations/{{orgId}}/apps
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name":"Blender 3.0.7",
+  "description":"Transform your 3D assets with Blender.",
+  "logo": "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",
+  "url":"https://developer.blender.org/docs/",
+  "metadata":{
+    "tags": ["File","3D", "Convert", "Model", "Render", "Transformation", "Asset", "Polygon"]
+  },
+  "version":"3.0.7"
+}
+
+###Update metadata
+PATCH {{domain}}automation/v1alpha/organizations/{{orgId}}/apps/{{AppId}}/versions/{{AppVersion}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "metadata":{
+    "isBeta": true
+  }
+}
+
+###Update Convert File
+POST {{domain}}automation/v1alpha/organizations/{{orgId}}/apps/{{AppId}}/versions/{{AppVersion}}/actions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "action": {
+    "name": "Convert File",
+    "description": "Exports a 3D model to a given format.",
+    "inputParameters": [
+      {
+        "displayName": "Import File",
+        "name": "importFile",
+        "type": "String",
+        "description": "The name of the file (extension included) you want to convert.",
+        "required": true
+      },
+      {
+        "displayName": "Import Directory",
+        "name": "importDirectory",
+        "type": "String",
+        "description": "The directory in the shared storage where the file to import is stored. E.g.: /workspace/import",
+        "required": true,
+        "regexPattern": "^\/workspace\/(?:[^\/\\.{}]+|{{[^{}]+}})(?:\/(?:[^\/{}]+|{{[^{}]+}}))*$"
+      },
+      {
+        "displayName": "Export File Name",
+        "name": "exportFileName",
+        "type": "String",
+        "description": "The name of the converted file excluding the extension you want to convert to (E.g.: myGlbOutput)",
+        "required": true,
+        "regexPattern": "^[^\\.]*$"
+      },
+      {
+        "displayName": "Export Directory",
+        "name": "exportDirectory",
+        "type": "String",
+        "description": "The directory where to save the exported file. E.g.: /workspace/export",
+        "required": true,
+        "regexPattern": "^\/workspace\/(?:[^\/\\.{}]+|{{[^{}]+}})(?:\/(?:[^\/{}]+|{{[^{}]+}}))*$"
+      },
+      {
+        "displayName": "Export Format",
+        "name": "exportFormat",
+        "type": "String",
+        "description": "The extension you want to export to (E.g.: glb)",
+        "required": true,
+	    "acceptedValues": ["abc", "dae", "fbx", "glb", "gltf", "obj", "ply", "stl", "x3d", "blend"],
+        "defaultValue": "glb",
+        "regexPattern": "^\\w+$"
+      }
+    ],
+    "outputParameters": [
+      {
+        "displayName": "Exported File",
+        "name": "exportedFile",
+        "type": "String",
+        "description": "The exported file name and path"
+      },
+      {
+        "displayName": "Export Directory",
+        "name": "exportDirectory",
+        "type": "String",
+        "description": "The exported directory path"
+      }
+    ],
+    "requirements": {
+        "configurationIds": ["21a311c6-da72-488a-9688-374824e1c751", "8cb6b27f-5f17-4e53-8c2f-f8a6b610ce66", "d667aec0-5443-44ae-a15c-602b37962730", "aceb6b20-8720-4978-adcd-48bc296ec8b0"]
+    } 
+  },
+  "definition": {
+    "type": "docker",    
+    "imageName": "{{containerRegistry}}/docker/uca-blender-app:0.0.1",
+    "command": [
+          "/bin/sh",
+          "-c"
+        ],
+    "args": [
+        "#!/bin/bash\n/opt/blender/blender --background --python /blender_convert.py -- --baseInputFolder {{inputParameters.importDirectory}} --baseOutputFolder {{inputParameters.exportDirectory}} --inputFileList {{inputParameters.importFile}} --outputFileName {{inputParameters.exportFileName}}.{{inputParameters.exportFormat}}"],
+    "outputMapping":
+    {
+      "actionOutputs": [
+         {
+            "type": "expression",
+            "name": "exportedFile",
+            "expression": "inputParameters.exportDirectory+'/'+inputParameters.exportFileName+'.'+inputParameters.exportFormat"
+         },
+         {
+            "type": "expression",
+            "name": "exportDirectory",
+            "expression": "inputParameters.exportDirectory"
+         }
+      ]
+    },
+    "errorCodes": [
+      {
+        "exitCode": 1,
+        "message": "Export format is unsupported."
+      },
+      {
+        "exitCode": 2,
+        "message": "Import directory does not exist."
+      },
+      {
+        "exitCode": 3,
+        "message": "No valid 3D files found in import folder. Make sure the input file is in one of the following supported formats: abc, blend, dae, fbx, glb, gltf, obj, ply, stl or x3d."
+      },
+      {
+        "exitCode": 4,
+        "message": "File import failed (unsupported format or Blender error). See logs for additional information."
+      },
+      {
+        "exitCode": 5,
+        "message": "Scene export failed. See logs for additional information."
+      },
+      {
+        "exitCode": 6,
+        "message": "Required Blender add-on missing or failed to load."
+      },
+      {
+        "exitCode": 7,
+        "message": "Invalid or missing arguments. See logs for additional information."
+      },
+      {
+        "exitCode": 8,
+        "message": "An unexpected error occurred. See logs for additional information."
+      },
+      {
+        "exitCode": 255,
+        "message": "Something went wrong. Please check the job logs for more information."
+      }
+    ],
+    "artifacts": [
+    ]
+  }
+}
+
+###Blender unwrap Action
+POST {{domain}}automation/v1alpha/organizations/{{orgId}}/apps/{{AppId}}/versions/{{AppVersion}}/actions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "action": {
+    "name": "Unwrap UVs",
+    "description": "Unwrap the uv of all objects in the scene. 3d objects passed as input will be unwrapped.",
+    "inputParameters": [
+      {
+        "displayName": "Import File",
+        "name": "importFile",
+        "type": "String",
+        "description": "The name of the file (extension included) you want to convert.",
+        "required": true
+      },
+      {
+        "displayName": "Import Directory",
+        "name": "importDirectory",
+        "type": "String",
+        "description": "The directory in the shared storage where the file to import is stored. E.g.: /workspace/import",
+        "required": true,
+        "regexPattern": "^\/workspace\/(?:[^\/\\.{}]+|{{[^{}]+}})(?:\/(?:[^\/{}]+|{{[^{}]+}}))*$"
+      },
+      {
+        "displayName": "Export Directory",
+        "name": "exportDirectory",
+        "type": "String",
+        "description": "The directory where to save the exported file. E.g.: /workspace/export",
+        "required": true,
+        "regexPattern": "^\/workspace\/(?:[^\/\\.{}]+|{{[^{}]+}})(?:\/(?:[^\/{}]+|{{[^{}]+}}))*$"
+      },
+      {
+        "displayName": "Export Format",
+        "name": "exportFormat",
+        "type": "String",
+        "description": "UVs can be rendered in PNG or SVG",
+        "required": true,
+	    "acceptedValues": ["PNG", "SVG"],
+        "defaultValue": "SVG",
+        "regexPattern": "^\\w+$"
+      },
+      {
+        "displayName": "Unwrap Angle",
+        "name": "unwrapAngle",
+        "type": "Int",
+        "description": "The angle limit for unwrapping (default: 66.0)",
+        "required": false,
+        "defaultValue": 66
+      },
+      {
+        "displayName": "Image Size",
+        "name": "imageSize",
+        "type": "Int",
+        "description": "The size of the rendered image (default: 1024)",
+        "required": false,
+        "defaultValue": 1024
+      }
+    ],
+    "outputParameters": [
+      {
+        "displayName": "Exported Blender Project",
+        "name": "exportedBlenderProject",
+        "type": "String",
+        "description": "The exported blender file name and path"
+      },
+      {
+        "displayName": "Exported UVs",
+        "name": "exportedUVs",
+        "type": "File",
+        "description": "The exported UVs file path"
+      },
+      {
+        "displayName": "Export Directory",
+        "name": "exportDirectory",
+        "type": "String",
+        "description": "The exported directory path"
+      }
+    ],
+    "requirements": {
+        "configurationIds": ["21a311c6-da72-488a-9688-374824e1c751", "8cb6b27f-5f17-4e53-8c2f-f8a6b610ce66", "d667aec0-5443-44ae-a15c-602b37962730", "aceb6b20-8720-4978-adcd-48bc296ec8b0"]
+    } 
+  },
+  "definition": {
+    "type": "docker",    
+    "imageName": "{{containerRegistry}}/docker/uca-blender-app:0.0.1",
+    "command": [
+          "/bin/sh",
+          "-c"
+        ],
+    "args": [
+        "#!/bin/bash\n/opt/blender/blender --background --python /blender_unwrap_uv.py -- --baseInputFolder {{inputParameters.importDirectory}} --baseOutputFolder {{inputParameters.exportDirectory}} --inputFileList {{inputParameters.importFile}} --outputFileType {{inputParameters.exportFormat}} --unwrapAngle {{inputParameters.unwrapAngle}} --imageSize {{inputParameters.imageSize}} --blenderFileName blenderProject.blend --jsonOutputFilePath /workspace/{{system.stepId}}/output.json"],
+    "outputMapping":
+    {
+      "actionOutputs": [
+         {
+            "type": "expression",
+            "name": "exportedBlenderProject",
+            "expression": "inputParameters.exportDirectory+'/blenderProject.blend'"
+         },
+         {
+            "type": "expression",
+            "name": "exportDirectory",
+            "expression": "inputParameters.exportDirectory"
+         },
+         {
+            "type": "file",
+            "name": "exportedUVs",
+            "file": "/workspace/{{system.stepId}}/output.json"
+         }
+      ]
+    },
+    "errorCodes": [
+      {
+        "exitCode": 1,
+        "message": "Export format is unsupported."
+      },
+      {
+        "exitCode": 2,
+        "message": "Import directory does not exist."
+      },
+      {
+        "exitCode": 3,
+        "message": "No valid 3D files found in import folder. Make sure the input file is in one of the following supported formats: abc, blend, dae, fbx, glb, gltf, obj, ply, stl or x3d."
+      },
+      {
+        "exitCode": 4,
+        "message": "File import failed (unsupported format or Blender error). See logs for additional information."
+      },
+      {
+        "exitCode": 5,
+        "message": "UV unwrapping failed. See logs for additional information."
+      },
+      {
+        "exitCode": 6,
+        "message": "Required Blender add-on missing or failed to load."
+      },
+      {
+        "exitCode": 7,
+        "message": "Invalid or missing arguments. See logs for additional information."
+      },
+      {
+        "exitCode": 8,
+        "message": "An unexpected error occurred. See logs for additional information."
+      },
+      {
+        "exitCode": 255,
+        "message": "Something went wrong. Please check the job logs for more information."
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "jsonOutput",
+        "path": "/workspace/{{system.stepId}}/output.json",
+        "data": "[]"
+      }
+    ]
+  }
+}

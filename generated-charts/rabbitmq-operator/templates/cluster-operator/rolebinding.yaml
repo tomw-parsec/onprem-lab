@@ -1,0 +1,31 @@
+{{- if and .Values.clusterOperator.enabled .Values.clusterOperator.rbac.create }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "rabbitmq-cluster-operator.fullname" . }}-leader-election-rolebinding
+  labels:
+    {{- include "rabbitmq-cluster-operator.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ include "rabbitmq-cluster-operator.fullname" . }}-leader-election-role
+subjects:
+- kind: ServiceAccount
+  name: {{ include "rabbitmq-cluster-operator.serviceAccountName" . }}
+  namespace: {{ include "rabbitmq-cluster-operator.namespace" . }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "rabbitmq-cluster-operator.fullname" . }}-operator-rolebinding
+  labels:
+    {{- include "rabbitmq-cluster-operator.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ include "rabbitmq-cluster-operator.fullname" . }}-operator-role
+subjects:
+- kind: ServiceAccount
+  name: {{ include "rabbitmq-cluster-operator.serviceAccountName" . }}
+  namespace: {{ include "rabbitmq-cluster-operator.namespace" . }}
+{{- end }}

@@ -1,0 +1,120 @@
+name: asset-manager-metadata-extraction
+annotations:
+  supported_formats: 3dm 3ds 3dxml asm catpart catproduct cgr dae dwg dxf fbx gds glb gltf iam ifc iges igs ipt jt neu nwc nwd obj par plmxml prc prt psm pwd pxz rfa rvm rvm rvt sab sat sldasm sldprt step stepx stepz stl stp stpx stpxz stpz u3d usd usda usdc usdz vda vrml wrl xas xpr
+
+spec:
+  name: asset-manager-metadata-extraction
+  priority: 40
+  storage_size: 0
+  timeout_minutes: 30
+  parameters:
+    - name: projectId
+      required: true
+      type: str
+      description: the project Id
+      metadata:
+        picker: assetManagerProjectPicker
+    - name: assetId
+      required: true
+      type: str
+      description: the asset Id
+      metadata:
+        picker: assetManagerAssetPicker
+        projectField: projectId
+    - name: assetVersionId
+      required: true
+      type: str
+      description: the asset version Id
+      metadata:
+        picker: assetManagerVersionPicker
+        projectField: projectId
+        assetField: assetId
+    - name: inputDatasetId
+      required: true
+      type: str
+      description: the input dataset Id
+      metadata:
+        picker: assetManagerDatasetPicker
+        projectField: projectId
+        versionField: assetVersionId
+        assetField: assetId
+    - name: outputDatasetId
+      required: true
+      type: str
+      description: the output dataset Id
+      metadata:
+        picker: assetManagerDatasetPicker
+        projectField: projectId
+        versionField: assetVersionId
+        assetField: assetId
+    - name: outputBasedOnVersionId
+      required: false
+      defaultValue: ''
+      type: str
+      description: the output dataset version Id to use as the base content for the workflow output (files with the same name will get replaced with the new ones)
+    - name: inputFileList
+      type: list
+      required: false
+      defaultValue: ""
+      description: the list of files to process from the input dataset (only first file will be processed)
+      metadata:
+        picker: assetManagerFilePicker
+        projectField: projectId
+        versionField: assetVersionId
+        assetField: assetId
+        datasetField: inputDatasetId
+    - name: outputFolder
+      type: str
+      required: false
+      defaultValue: "."
+      description: the output folder name
+    - name: outputFileName
+      type: str
+      required: false
+      defaultValue: "metadata"
+      description: the output file name
+    - name: outputBasedOnVersionId
+      type: str
+      required: false
+      defaultValue: ""
+      description: the output dataset version Id to use as the base content for the workflow output (files with the same name will get replaced with the new ones)
+  steps:
+    - name: download
+      action:
+        id: app.assetmanager.download_shared_mount
+        arguments:
+          destinationPath: inputs
+          projectId: '{{projectId}}'
+          assetId: '{{assetId}}'
+          assetVersionId: '{{assetVersionId}}'
+          datasetId: '{{inputDatasetId}}'
+    - name: metadata-extraction
+      depends: download
+      resources:
+        requests:
+          cpu: 2
+          nvidia.com/gpu: 0
+        limits:
+          cpu: 2
+          nvidia.com/gpu: 0
+      template:
+        name: asset-manager-metadata-extraction
+        entrypoint: "main"
+        arguments:
+          inputDatasetId: "{{inputDatasetId}}"
+          inputFileList: "{{inputFileList}}"
+          outputFolder: "{{outputFolder}}"
+          outputFileName: "{{outputFileName}}"
+    - name: upload
+      depends: metadata-extraction
+      action:
+        id: app.assetmanager.upload_shared_mount
+        arguments:
+          sourcePath: out
+          projectId: '{{projectId}}'
+          assetId: '{{assetId}}'
+          assetVersionId: '{{assetVersionId}}'
+          datasetId: '{{outputDatasetId}}'
+          outputBasedOnVersionId: '{{outputBasedOnVersionId}}'
+          sendAMGrpcSuccess: true
+          setOutputDatasetTag: false

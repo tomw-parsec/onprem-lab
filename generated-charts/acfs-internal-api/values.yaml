@@ -1,0 +1,93 @@
+common-chart:
+  autoscaling:
+    enabled: true
+    maxReplicas: 10
+    metrics:
+      - resource:
+          name: cpu
+          target:
+            averageUtilization: 90
+            type: Utilization
+        type: Resource
+      - resource:
+          name: memory
+          target:
+            averageUtilization: 90
+            type: Utilization
+        type: Resource
+    minReplicas: 1
+  configMaps:
+    acfs-internal-api:
+      data:
+        ASSET_CLOUD_API_TARGET: http://public-api:8080
+        ASSET_CLOUD_API_TARGET_PREFIX: api/assets/v1
+        ASSET_CLOUD_ASSET_LIFECYCLE_HOST: asset-cloud-asset-lifecycle:8018
+        ASSET_CLOUD_COLLECTION_HOST: asset-cloud-collection-service:8020
+        ASSET_CLOUD_INGESTOR_HOST: asset-cloud-ingestor:8081
+        ASSET_CLOUD_ORGANIZATION_MANAGEMENT_HOST: asset-cloud-organization-management:8024
+        ASSET_CLOUD_PUBLIC_API_HOST: public-api:8080
+        ASSET_CLOUD_TEMPLATE_MANAGER_HOST: asset-cloud-template-manager:8026
+        ASSET_STORE_ASV1_CREDENTIALS: stub
+        ASSET_STORE_ASV2_CREDENTIALS: stub
+        ASSET_STORE_PACKAGE_MANAGER_BASE_URL: http://stub
+        ASSET_STORE_V1_BASE_URL: http://stub
+        ASSET_STORE_V2_BASE_URL: http://stub
+        LOG_LEVEL: debug
+        LOG_PRETTY_FORMATTING: "false"
+        NAMESPACE: uam-onprem
+        PUBLIC_ASSET_LIBRARIES: '[]'
+        PUBLIC_ASSET_LIBRARY_ORGANIZATION_ID: "20067193550827"
+        QUEUE_ASSETS_DUPLICATION_JOB_COMPLETED_MAX_AGE: "86400"
+        QUEUE_ASSETS_DUPLICATION_JOB_COMPLETED_MAX_COUNT: "100"
+        QUEUE_ASSETS_DUPLICATION_JOB_FAILED_MAX_AGE: "86400"
+        QUEUE_ASSETS_DUPLICATION_JOB_FAILED_MAX_COUNT: "500"
+        QUEUE_JOB_COMPLETED_MAX_AGE: 1000
+        QUEUE_JOB_COMPLETED_MAX_COUNT: 100000
+        QUEUE_JOB_FAILED_MAX_AGE: 100000
+        QUEUE_JOB_FAILED_MAX_COUNT: 100000
+        QUEUE_REDIS_PORT: "6379"
+  deployment:
+    enabled: true
+    envFrom:
+      - secretRef:
+          name: acfs-internal-api
+      - configMapRef:
+          name: acfs-internal-api
+    livenessProbe:
+      httpGet:
+        path: /acfs-internal/probes/liveness
+        port: 3000
+    ports:
+      - containerPort: 3000
+        name: http
+        protocol: TCP
+    readinessProbe:
+      httpGet:
+        path: /acfs-internal/probes/readiness
+        port: 3000
+  disruptionBudget:
+    enabled: true
+    minAvailable: 1
+  externalSecrets:
+    enabled: false
+  fullnameOverride: acfs-internal-api
+  image:
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/docker/acfs-internal-api
+    tag: 38a9646076268a1de7b5c3084fcc7f2d580e6377
+  imagePullSecrets:
+    - name: ecr-regcred
+  resources:
+    limits:
+      memory: 500Mi
+    requests:
+      cpu: 100m
+      memory: 500Mi
+  service:
+    enabled: true
+    ports:
+      - name: http
+        port: 3000
+        protocol: TCP
+  serviceAccount:
+    create: true
+    name: acfs-internal-api

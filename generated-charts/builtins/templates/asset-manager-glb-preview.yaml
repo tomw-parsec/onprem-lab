@@ -1,0 +1,67 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: asset-manager-glb-preview
+spec:
+  templates:
+    - name: main
+      inputs: 
+        parameters:
+          - name: inputFileList
+          - name: outputFilenameNoExtension
+          - name: useKTX2Texture
+          - name: useDracoCompression
+      outputs: 
+        parameters:
+          - name: glbpreview-results
+            valueFrom:
+              path: /workspace/out/{{ "{{" }}inputs.parameters.outputFilenameNoExtension{{ "}}" }}_glb_preview.json
+      metadata: {}
+      containerSet:
+        containers:
+          - name: main
+            image: {{ .Values.pixyzImage }}
+            command:
+              - /opt/entrypoint.sh
+            args:
+              - /scripts/glb_preview.py
+              - '--inputFileList'
+              - '{{ "{{" }}inputs.parameters.inputFileList{{ "}}" }}'
+              - '--outputFilenameNoExtension'
+              - '{{ "{{" }}inputs.parameters.outputFilenameNoExtension{{ "}}" }}'
+              - '--useKTX2Texture'
+              - '{{ "{{" }}inputs.parameters.useKTX2Texture{{ "}}" }}'
+              - '--useDracoCompression'
+              - '{{ "{{" }}inputs.parameters.useDracoCompression{{ "}}" }}'
+        volumeMounts:
+          - name: workspace
+            mountPath: /workspace
+            subPath: '{{ "{{" }}workflow.namespace{{ "}}" }}/{{ "{{" }}workflow.name{{ "}}" }}'
+          - name: pixyz-scripts
+            mountPath: /scripts
+          - name: pixyz-license
+            mountPath: /usr/share/PixyzSDK/licenses
+      volumes:
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: azurefile-sync-share-default
+        - name: pixyz-scripts
+          configMap:
+            name: pixyz-scripts
+        - name: pixyz-license
+          secret:
+            secretName: pixyz-license
+      retryStrategy:
+        limit: '3'
+        retryPolicy: Always
+  entrypoint: main
+  arguments:
+    parameters:
+      - name: inputFileList
+        value: ''
+      - name: outputFilenameNoExtension
+        value: ''
+      - name: useKTX2Texture
+        value: '1'
+      - name: useDracoCompression
+        value: '1'

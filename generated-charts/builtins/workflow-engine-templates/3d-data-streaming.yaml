@@ -1,0 +1,36 @@
+# This template is used to create a workflow engine template
+# using the POST /api/workflow-engine/built-in endpoint.
+
+name: 3d-data-streaming
+annotations:
+  supported_formats: 3dm 3ds 3dxml asm catpart catproduct cgr dae dwg dxf fbx gds glb gltf iam ifc iges igs ipt jt neu nwc nwd obj par plmxml prc prt psm pwd pxz rfa rvm rvm rvt sab sat sldasm sldprt step stepx stepz stl stp stpx stpxz stpz u3d usd usda usdc usdz vda vrml wrl xas xpr
+
+spec:
+  name: 3d-data-streaming
+  priority: 20
+  storage_size: 0
+  timeout_minutes: 1440
+  parameters:
+    - name: input
+      description: Input dataset parameter of the workflow
+      type: Dataset
+      required: true
+    - name: output
+      description: Output dataset parameters of the workflow
+      type: Dataset
+      required: true
+    - name: inputFileList
+      description: String of URL Encoded space separated list of files to process
+      type: str
+      required: false
+      defaultValue: ""
+  steps:
+    - name: import
+      template:
+        name: built-in-3d-data-streaming
+        entrypoint: "main"
+        arguments:
+          datasetId: "{{input.id}}"
+          datasetVersionId: "{{input.version}}"
+          outputDatasetId: "{{output.id}}"
+          inputFileList: "{{inputFileList}}"

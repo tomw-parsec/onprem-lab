@@ -1,0 +1,7 @@
+apiVersion: v2
+name: private-cloud-rustfs
+version: '1.0'
+dependencies:
+  - name: rustfs
+    version: 0.0.85
+    repository: file://chart

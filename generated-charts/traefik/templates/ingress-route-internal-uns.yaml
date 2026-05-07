@@ -1,0 +1,233 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: uns-internal
+spec:
+  entryPoints:
+  - traefik
+  routes:
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/groups/[^/]+`) && Method(`POST`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/groups/[^/]+/subscribers`) && Method(`PUT`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/groups/[^/]+/subscribers`) && Method(`DELETE`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/topics/[^/]+/notification/group`)
+      && Method(`POST`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/groups/[^/]+/subscribers/[^/]+`)
+      && Method(`GET`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/topics/[^/]+/notification/emails`)
+      && Method(`POST`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/topics/[^/]+/notification/users$`)
+      && Method(`POST`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/admin/topics/[^/]+/notification/users$`)
+      && Method(`POST`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/topics/[^/]+/notification/organization`)
+      && Method(`POST`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/topics/[^/]+/notification/project`)
+      && Method(`POST`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/admin/topics/[^/]+/notification/organization`)
+      && Method(`POST`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/admin/topics/[^/]+/notification/project`)
+      && Method(`POST`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/admin/notifications/bulk/users$`)
+      && Method(`POST`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/users/[0-9a-f\-]{36}/notifications/unseen`)
+      && Method(`GET`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/users/[0-9a-f\-]{36}/notifications/feed`)
+      && Method(`GET`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/users/[0-9a-f\-]{36}/notifications/[^/]+/seen`)
+      && Method(`POST`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/users/[0-9a-f\-]{36}/notifications/seen`)
+      && Method(`POST`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/notification-templates`) && Method(`GET`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/admin/csv-signed-url`) && Method(`POST`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/oauth/slack/users/[0-9a-f\-]{36}/authorize`)
+      && Method(`GET`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/oauth/slack/access`) && Method(`GET`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/oauth/[^/]+/users/[0-9a-f\-]{36}$`)
+      && Method(`DELETE`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/users/[0-9a-f\-]{36}$`) && Method(`GET`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/users/[0-9a-f\-]{36}/credentials/[^/]+`)
+      && Method(`PUT`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/users/[0-9a-f\-]{36}/credentials/[^/]+/[^/]+`)
+      && Method(`DELETE`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/users/[0-9a-f\-]{36}/templates/[^/]+/preferences`)
+      && Method(`PATCH`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/users/[0-9a-f\-]{36}/preferences`)
+      && Method(`GET`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/users/[0-9a-f\-]{36}/providers/[^/]+`)
+      && Method(`POST`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/api/unity/notifications/v0/users/[0-9a-f\-]{36}/providers/[^/]+`)
+      && Method(`DELETE`)
+    middlewares:
+    - name: uns-routes-replace-path
+    services:
+    - name: notification-service
+      port: 8089

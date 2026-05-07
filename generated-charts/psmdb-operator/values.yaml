@@ -1,0 +1,38 @@
+affinity: {}
+annotations: {}
+disableTelemetry: false
+env:
+  resyncPeriod: 5s
+fullnameOverride: ""
+image:
+  pullPolicy: IfNotPresent
+  repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/percona/percona-server-mongodb-operator
+  tag: 1.21.1
+imagePullSecrets:
+  - name: ecr-regcred
+labels: {}
+logLevel: INFO
+logStructured: false
+maxConcurrentReconciles: "1"
+nameOverride: ""
+nodeSelector: {}
+podAnnotations: {}
+podLabels: {}
+podSecurityContext: {}
+rbac:
+  create: true
+replicaCount: 1
+resources: {}
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+  runAsNonRoot: true
+  seccompProfile:
+    type: RuntimeDefault
+serviceAccount:
+  annotations: {}
+  create: true
+tolerations: []
+watchAllNamespaces: false

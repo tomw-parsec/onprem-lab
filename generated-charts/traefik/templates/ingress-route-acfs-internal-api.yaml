@@ -1,0 +1,552 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: acfs-internal-api
+spec:
+  routes:
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/preferences/me`) && (Method(`PATCH`)
+      || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-preferences-me-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/preferences/me`) && (Method(`GET`)
+      || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-preferences-me-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/duplicate/projects/[0-9a-f\-]{36}`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-duplicate-projects-destinationprojectid-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/assets/search`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-assets-search-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/assets/aggregations/search`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-assets-aggregations-search-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-assets-assetid-versions-assetversion-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-assets-assetid-versions-assetversion-datasets-datasetid-files-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files/[^/]+/url`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-url-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files/[^/]+/download-url`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-download-url-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/assets/[0-9a-f\-]{24}/versions/search`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-assets-assetid-versions-search-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/collections`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-collections-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/transformations`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-transformations-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/assets/[0-9a-f\-]{24}/labels`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-assets-assetid-labels-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/labels`) && (Method(`POST`)
+      || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-labels-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/labels`) && (Method(`GET`)
+      || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-labels-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/templates/fields`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-templates-fields-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/[^/]+/duplicate/projects/[0-9a-f\-]{36}`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-libraryid-duplicate-projects-destinationprojectid-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/[^/]+/assets/search`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-libraryid-assets-search-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/[^/]+/assets/aggregations/search`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-libraryid-assets-aggregations-search-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/[^/]+/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-libraryid-assets-assetid-versions-assetversion-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/[^/]+/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-libraryid-assets-assetid-versions-assetversion-datasets-datasetid-files-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/[^/]+/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files/[^/]+/url`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-libraryid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-url-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/[^/]+/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files/[^/]+/download-url`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-libraryid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-download-url-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/[^/]+/assets/[0-9a-f\-]{24}/versions/search`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-libraryid-assets-assetid-versions-search-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/[^/]+/collections`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-libraryid-collections-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/[^/]+/transformations`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-libraryid-transformations-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/[^/]+/assets/[0-9a-f\-]{24}/labels`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-libraryid-assets-assetid-labels-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/libraries`) && (Method(`GET`)
+      || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-libraries-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/[^/]+/collections/[^/]+/assets/count`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-libraryid-collections-collectionpath-assets-count-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/library/[^/]+/assets/count`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-library-libraryid-assets-count-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/smart-asset-views`) &&
+      (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-smart-asset-views-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/smart-asset-views`) &&
+      (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-smart-asset-views-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/smart-asset-views`) &&
+      (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-smart-asset-views-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/smart-asset-views/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-smart-asset-views-viewid-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/asset-store/import/projects/[0-9a-f\-]{36}`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-asset-store-import-projects-destinationprojectid-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/asset-store/discovery/my-assets`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-asset-store-discovery-my-assets-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/asset-store/discovery/[0-9a-f\-]{24}`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-asset-store-discovery-assetid-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/jobs/me`) && (Method(`GET`)
+      || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-jobs-me-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/acfs-internal/v1/jobs/[^/]+/[^/]+`) &&
+      (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: acfs-internal-replace-path
+    - name: backend-api-assets-acfs-internal-v1-jobs-type-jobid-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: acfs-internal-api
+      port: 3000

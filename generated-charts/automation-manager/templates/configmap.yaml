@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "automation-manager.fullname" . }}-scripts
+  namespace: {{ .Release.Namespace }}
+data:
+  automation-manager.py: |-
+    {{ printf "%s" (.Files.Get "scripts/automation-manager.py") | trim | nindent 4 }}
+{{- range $path, $file := .Files.Glob "apps/*.http" }}
+  {{ base $path }}: |-
+    {{ printf "%s" $file | trim | nindent 4 }}
+{{- end }}

@@ -1,0 +1,56 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: asset-front-end-redirect-to-home
+spec:
+  redirectRegex:
+    regex: "^(https?://[^/]+)(/?)$"
+    replacement: "$1/home"
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: asset-front-end
+spec:
+  routes:
+    - kind: Rule
+      match: Path(`/`)
+      middlewares:
+        - name: asset-front-end-redirect-to-home
+      services:
+        - name: asset-front-end
+          port: 8080
+    - kind: Rule
+      match: PathPrefix(`/home`)
+      middlewares: []
+      services:
+        - name: asset-front-end
+          port: 8080
+    - kind: Rule
+      match: PathPrefix(`/organizations`)
+      middlewares: []
+      services:
+        - name: asset-front-end
+          port: 8080
+    # frontend requires parts of libraries loaded from /service/assets path which can not be moved to /home
+    - kind: Rule
+      match: PathRegexp(`/services/assets/[^/]+`)
+      services:
+        - name: asset-front-end
+          port: 8080
+    - kind: Rule
+      match: PathRegexp(`/modules/[^/]+`)
+      services:
+        - name: asset-front-end
+          port: 8080
+    - kind: Rule
+      match: PathPrefix(`/services/automation`)
+      middlewares: []
+      services:
+        - name: asset-front-end
+          port: 8080
+    - kind: Rule
+      match: PathRegexp(`/raw/organizations/[0-9a-f\-]{36}/automation/jobs/[0-9a-f\-]{36}/log`)
+      services:
+        - name: asset-front-end
+          port: 8080

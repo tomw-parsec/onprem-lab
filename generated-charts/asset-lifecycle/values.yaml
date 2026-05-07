@@ -1,0 +1,91 @@
+common-chart:
+  autoscaling:
+    enabled: true
+    maxReplicas: 10
+    metrics:
+      - resource:
+          name: cpu
+          target:
+            averageUtilization: 90
+            type: Utilization
+        type: Resource
+      - resource:
+          name: memory
+          target:
+            averageUtilization: 90
+            type: Utilization
+        type: Resource
+    minReplicas: 1
+  configMaps:
+    asset-lifecycle:
+      data:
+        AllowedHosts: '*'
+        AssetCatalogWriterClientGrpcSettings__BaseUrl: http://asset-catalog-writer:8016
+        AssetCatalogWriterClientSettings__Implementation: Grpc
+        AssetCatalogWriterServiceBusSettings__Mode: Queue
+        AssetCatalogWriterServiceBusSettings__Queue: amc-storage-writer-upsert
+        AssetLifecycleDataAccessSettings__Implementation: MongoDb
+        AssetLifecycleMongoDbDataAccessSettings__CollectionName: LabelManagement
+        AssetLifecycleMongoDbDataAccessSettings__DatabaseName: AssetLifecycle
+        CatalogSettings__CatalogId: pro-art-asset-storage-primary
+        CatalogSettings__CatalogServiceId: common-asset-catalog
+        CatalogSettings__StorageId: pro-art-asset-storage
+        ELASTIC_APM_ENABLED: "false"
+        Kestrel__EndPoints__Http1__Protocols: Http1
+        Kestrel__EndPoints__Http1__Url: http://0.0.0.0:9018
+        Kestrel__EndPoints__Http2__Protocols: Http2
+        Kestrel__EndPoints__Http2__Url: http://0.0.0.0:8018
+        NAMESPACE: uam-onprem
+        Serilog__MinimumLevel__Default: Information
+        Serilog__Using__0: Serilog.Sinks.Console
+  deployment:
+    enabled: true
+    envFrom:
+      - secretRef:
+          name: asset-lifecycle
+      - configMapRef:
+          name: asset-lifecycle
+    livenessProbe:
+      httpGet:
+        path: /health
+        port: 9018
+    ports:
+      - containerPort: 9018
+        name: http
+        protocol: TCP
+      - containerPort: 8018
+        name: grpc
+        protocol: TCP
+    readinessProbe:
+      httpGet:
+        path: /health
+        port: 9018
+  disruptionBudget:
+    enabled: true
+    minAvailable: 1
+  externalSecrets:
+    enabled: false
+  fullnameOverride: asset-cloud-asset-lifecycle
+  image:
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/asset-cloud-asset-lifecycle
+    tag: 2026.14.1598-hardened
+  imagePullSecrets:
+    - name: ecr-regcred
+  resources:
+    limits:
+      memory: 500Mi
+    requests:
+      cpu: 100m
+      memory: 500Mi
+  service:
+    enabled: true
+    ports:
+      - name: http
+        port: 9018
+        protocol: TCP
+      - name: grpc
+        port: 8018
+        protocol: TCP
+  serviceAccount:
+    create: true
+    name: asset-lifecycle

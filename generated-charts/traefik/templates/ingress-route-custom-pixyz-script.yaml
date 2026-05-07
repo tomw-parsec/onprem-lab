@@ -1,0 +1,13 @@
+# Temporary file for the custom pixyz script workflow
+# To remove once Automation service is deployed
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: custom-pixyz-script
+spec:
+  routes:
+  - kind: Rule
+    match: PathRegexp(`/api/v1/workflows/asset-solutions/submit`) && Method(`POST`)
+    services:
+    - name: argo-workflows-server
+      port: 2746

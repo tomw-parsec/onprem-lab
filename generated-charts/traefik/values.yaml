@@ -1,0 +1,87 @@
+appDomain: onprem.private-cloud-workshop-eu-west-2.transformation.unity.com
+securityContext:
+  seccompProfile:
+    type: RuntimeDefault
+traefik:
+  additionalArguments:
+    - --experimental.localPlugins.request-id.moduleName=traefik-plugin-request-id
+  autoscaling:
+    enabled: true
+    maxReplicas: 10
+    metrics:
+      - resource:
+          name: cpu
+          target:
+            averageUtilization: 75
+            type: Utilization
+        type: Resource
+      - resource:
+          name: memory
+          target:
+            averageUtilization: 60
+            type: Utilization
+        type: Resource
+    minReplicas: 1
+  deployment:
+    imagePullSecrets:
+      - name: ecr-regcred
+  image:
+    registry: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem
+    repository: traefik
+    tag: 3.3.7-requestid-1.10
+  ingressClass:
+    enabled: false
+  ingressRoute:
+    dashboard:
+      enabled: true
+  logs:
+    general:
+      level: ERROR
+  metrics:
+    prometheus:
+      addRoutersLabels: true
+      entryPoint: metrics
+      service:
+        enabled: true
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 1
+  ports:
+    traefik:
+      expose:
+        default: false
+        internal: true
+      exposedPort: 8090
+      port: 8090
+    web:
+      nodePort: 32080
+    websecure:
+      middlewares:
+        - uam-onprem-add-x-request-id@kubernetescrd
+      tls:
+        enabled: false
+  providers:
+    kubernetesCRD:
+      allowCrossNamespace: false
+    kubernetesIngress:
+      enabled: false
+  rbac:
+    namespaced: true
+  resources:
+    limits:
+      cpu: "2"
+      memory: 2000Mi
+    requests:
+      cpu: "0.1"
+      memory: 800Mi
+  service:
+    additionalServices:
+      internal:
+        labels:
+          traefik-service-label: internal
+        type: ClusterIP
+    spec:
+      externalTrafficPolicy: Cluster
+    type: LoadBalancer
+  serviceAccount:
+    name: ""

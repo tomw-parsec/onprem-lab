@@ -1,0 +1,166 @@
+cluster:
+  name: rabbitmq-asset-solutions
+  podDisruptionBudget:
+    enabled: false
+    maxUnavailable: 1
+  spec:
+    additionalConfig: |
+      default_queue_type = quorum
+      cluster_partition_handling = pause_minority
+      disk_free_limit.relative = 1.0
+      collect_statistics_interval = 10000
+    affinity:
+      podAntiAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+                - key: app.kubernetes.io/name
+                  operator: In
+                  values:
+                    - rabbitmq-asset-solutions
+            topologyKey: kubernetes.io/hostname
+    annotations: {}
+    env: []
+    labels: {}
+    nodeSelector: {}
+    override:
+      service: {}
+      statefulSet:
+        spec:
+          template:
+            spec:
+              containers: []
+              topologySpreadConstraints: []
+    persistence:
+      storage: 10Gi
+      storageClassName: ""
+    rabbitmq:
+      additionalPlugins: []
+      advancedConfig: ""
+      envConfig: ""
+    replicas: 3
+    resources:
+      limits:
+        cpu: 500m
+        memory: 1Gi
+      requests:
+        cpu: 500m
+        memory: 1Gi
+    service:
+      annotations: {}
+      type: ClusterIP
+    tolerations: []
+global:
+  annotations: {}
+  image: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/rabbitmq:4.1.3-management
+  imagePullSecrets:
+    - name: ecr-regcred
+  labels: {}
+permissions:
+  - enabled: true
+    name: admin-permissions
+    spec:
+      permissions:
+        configure: .*
+        read: .*
+        write: .*
+      userReference:
+        name: admin
+      vhost: /
+queues:
+  - enabled: true
+    name: workflow-events-queue
+    spec:
+      autoDelete: false
+      durable: true
+      name: automation-workflow-events-queue
+      type: quorum
+      vhost: /
+  - enabled: true
+    name: amc-notification-create
+    spec:
+      autoDelete: false
+      durable: true
+      name: amc-notification-create
+      type: quorum
+      vhost: /
+  - enabled: true
+    name: pre-process
+    spec:
+      autoDelete: false
+      durable: true
+      name: pre-process
+      type: quorum
+      vhost: /
+  - enabled: true
+    name: operations
+    spec:
+      autoDelete: false
+      durable: true
+      name: operations
+      type: quorum
+      vhost: /
+  - enabled: true
+    name: post-process
+    spec:
+      autoDelete: false
+      durable: true
+      name: post-process
+      type: quorum
+      vhost: /
+  - enabled: true
+    name: workflow-status-updates
+    spec:
+      autoDelete: false
+      durable: true
+      name: workflow-status-updates
+      type: quorum
+      vhost: /
+  - enabled: true
+    name: amc-event-processing
+    spec:
+      autoDelete: false
+      durable: true
+      name: amc-event-processing
+      type: quorum
+      vhost: /
+  - enabled: true
+    name: ucf-project-updates
+    spec:
+      autoDelete: false
+      durable: true
+      name: ucf-project-updates
+      type: quorum
+      vhost: /
+  - enabled: true
+    name: automation-workflow-events-queue
+    spec:
+      autoDelete: false
+      durable: true
+      name: automation-workflow-events-queue
+      type: quorum
+      vhost: /
+  - enabled: true
+    name: automation-workflow-progress-internal
+    spec:
+      autoDelete: false
+      durable: true
+      name: automation-workflow-progress-internal
+      type: quorum
+      vhost: /
+  - enabled: true
+    name: identity-project-updates
+    spec:
+      autoDelete: false
+      durable: true
+      name: identity-project-updates
+      type: quorum
+      vhost: /
+users:
+  - enabled: true
+    name: admin
+    spec:
+      importCredentialsSecret:
+        name: rabbitmq-asset-solutions-import-admin-user
+      tags:
+        - administrator

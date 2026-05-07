@@ -1,0 +1,126 @@
+{{- if .Values.deployment.enabled }}
+{{- $name := include "cmp-helm-chart.fullname" .}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "cmp-helm-chart.labels" . | nindent 4 }}
+    {{- with .Values.deployment.additionalLabels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  {{- if not .Values.autoscaling.enabled }}
+  replicas: {{ .Values.replicaCount | default 1 }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "cmp-helm-chart.selectorLabels" . | nindent 6 }}
+      {{- with .Values.deployment.additionalTemplateLabels }}
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
+  template:
+    metadata:
+      annotations:
+        {{- with .Values.podAnnotations -}}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+        checksum/config: {{ toJson .Values.configMaps | sha256sum }}
+        checksum/secrets: {{ toJson .Values.secrets | sha256sum }}
+        checksum/externalSecrets: {{ toJson .Values.externalSecrets | sha256sum }}
+      labels:
+        {{- include "cmp-helm-chart.selectorLabels" . | nindent 8 }}
+        {{- with .Values.deployment.additionalTemplateLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+        {{- if .Values.workloadIdentity.enabled }}
+        kube-secrets-init.doit-intl.com/disable-mutation: "true"
+        {{- end }}
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      serviceAccountName: {{ include "cmp-helm-chart.serviceAccountName" . }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      {{- with .Values.deployment.initContainers }}
+      initContainers:
+        {{- toYaml . | nindent 6 }}
+      {{- end }}
+      {{- with .Values.deployment.terminationGracePeriodSeconds }}
+        {{- if lt . 1.0 -}}
+          {{- fail "deployment.terminationGracePeriodSeconds must be equal or greater than 1" }}
+        {{- end }}
+      {{- end }}
+      terminationGracePeriodSeconds: {{ .Values.deployment.terminationGracePeriodSeconds | default 30 }}
+      containers:
+        - name: {{ $name }}
+          {{- with .Values.deployment.command}}
+          command:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.deployment.args }}
+          args:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          image: {{ include "cmp-helm-chart.image" . }}
+          imagePullPolicy: {{ include "cmp-helm-chart.imagePullPolicy" . }}
+          {{- with .Values.deployment.envFrom }}
+          envFrom:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.deployment.env }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.deployment.volumeMounts }}
+          volumeMounts:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          ports:
+          {{- toYaml .Values.deployment.ports | nindent 12 }}
+          {{- with .Values.deployment.livenessProbe }}
+          livenessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.deployment.readinessProbe }}
+          readinessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+        {{- if .Values.sidecarContainers.enabled }}
+          {{- with .Values.sidecarContainers.containers }}
+          {{- toYaml . | nindent 8 }}
+          {{- end }}
+        {{- end }}
+        {{- if .Values.cloudSqlSidecar.enabled }}
+        {{- include "cmp-helm-chart.cloudSqlSidecar.container" . | nindent 8 }}
+        {{- end }}
+      {{- with .Values.volumes }}
+      volumes:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+        {{- if and (.Values.cloudSqlSidecar.enabled) (not .Values.workloadIdentity.enabled)}}
+        {{- include "cmp-helm-chart.cloudSqlSidecar.volume" . | nindent 8 }}
+        {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.hostname }}
+      hostname:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+{{- end }}

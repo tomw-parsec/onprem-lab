@@ -1,0 +1,27 @@
+{{- if .Values.autoscaling.enabled }}
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ include "cmp-helm-chart.fullname" . }}
+  labels:
+    {{- include "cmp-helm-chart.labels" $ | nindent 4 }}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ include "cmp-helm-chart.fullname" . }}
+  {{- if or (not .Values.autoscaling.minReplicas) (lt .Values.autoscaling.minReplicas 1.0) -}}
+    {{- fail "autoscaling.minReplicas must be equal or greater than 1" }}
+  {{- end }}
+  minReplicas: {{ .Values.autoscaling.minReplicas }}
+  maxReplicas: {{ required "autoscaling.maxReplicas must be provided" .Values.autoscaling.maxReplicas }}
+  metrics:
+  {{- if not .Values.autoscaling.metrics -}}
+    {{- fail "autoscaling.metrics must be provided" }}
+  {{- end }}
+  {{- toYaml .Values.autoscaling.metrics | nindent 4 }}
+  {{- with .Values.autoscaling.behavior }}
+  behavior:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+{{- end }}

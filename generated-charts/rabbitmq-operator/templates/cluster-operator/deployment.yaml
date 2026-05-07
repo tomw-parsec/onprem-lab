@@ -1,0 +1,54 @@
+{{- if .Values.clusterOperator.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "rabbitmq-cluster-operator.fullname" . }}
+  labels:
+    {{- include "rabbitmq-cluster-operator.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.clusterOperator.deployment.replicas }}
+  selector:
+    matchLabels:
+      {{- include "rabbitmq-cluster-operator.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "rabbitmq-cluster-operator.selectorLabels" . | nindent 8 }}
+        {{- with .Values.clusterOperator.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      serviceAccountName: {{ include "rabbitmq-cluster-operator.serviceAccountName" . }}
+      terminationGracePeriodSeconds: {{ .Values.clusterOperator.deployment.terminationGracePeriodSeconds }}
+      {{- with .Values.global.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+      - name: operator
+        image: "{{ .Values.clusterOperator.image.repository }}:{{ .Values.clusterOperator.image.tag | default .Chart.AppVersion }}"
+        imagePullPolicy: {{ .Values.clusterOperator.image.pullPolicy }}
+        command:
+        - /manager
+        env:
+        - name: OPERATOR_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: OPERATOR_SCOPE_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        {{- if .Values.clusterOperator.metrics.enabled }}
+        ports:
+        - containerPort: {{ .Values.clusterOperator.metrics.port }}
+          name: metrics
+          protocol: TCP
+        {{- end }}
+        resources:
+          {{- toYaml .Values.clusterOperator.resources | nindent 10 }}
+        {{- with .Values.clusterOperator.securityContext }}
+        securityContext:
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
+{{- end }}

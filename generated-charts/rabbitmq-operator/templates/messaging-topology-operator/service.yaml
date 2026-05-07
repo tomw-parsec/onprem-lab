@@ -1,0 +1,15 @@
+{{- if .Values.messagingTopologyOperator.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.messagingTopologyOperator.webhook.service.name }}
+  namespace: {{ include "rabbitmq-cluster-operator.namespace" . }}
+  labels:
+    {{- include "rabbitmq-cluster-operator.messagingTopologyLabels" . | nindent 4 }}
+spec:
+  ports:
+  - port: {{ .Values.messagingTopologyOperator.webhook.service.port }}
+    targetPort: {{ .Values.messagingTopologyOperator.webhook.port }}
+  selector:
+    {{- include "rabbitmq-cluster-operator.messagingTopologySelector" . | nindent 4 }}
+{{- end }}

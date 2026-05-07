@@ -1,0 +1,22 @@
+{{- if .Values.podMonitor.enabled }}
+{{- $name := include "cmp-helm-chart.fullname" .}}
+apiVersion: {{ .Values.podMonitor.apiVersion | default "monitoring.coreos.com/v1" }}
+kind: PodMonitor
+metadata:
+  labels:
+    app: {{ $name }}
+    {{- include "cmp-helm-chart.labels" $ | nindent 4 }}
+  name: {{ $name }}
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ $name }}
+  {{- with .Values.podMonitor.namespaceSelector }}
+  namespaceSelector:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- with .Values.podMonitor.endpoints }}
+  podMetricsEndpoints: 
+  {{- toYaml . | nindent 4 }}
+  {{- end }}
+{{- end }}

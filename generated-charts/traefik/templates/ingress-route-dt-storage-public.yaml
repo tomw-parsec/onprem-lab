@@ -1,0 +1,201 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: dt-storage-public
+spec:
+  routes:
+  - kind: Rule
+    match: PathRegexp(`/backend/assets/storage/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[^/]+/files/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-assets-storage-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files--get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: workspace
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/assets/storage/v1/organizations/[0-9a-f\-]{36}/vcs-integrations`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-assets-storage-v1-organizations-organizationid-vcs-integrations-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: workspace
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/assets/storage/v1/organizations/[0-9a-f\-]{36}/vcs-integrations/uvcs`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-assets-storage-v1-organizations-organizationid-vcs-integrations-uvcs-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: workspace
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/assets/storage/v1/organizations/[0-9a-f\-]{36}/vcs-integrations/uvcs/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-assets-storage-v1-organizations-organizationid-vcs-integrations-uvcs-integrationid-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: workspace
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/assets/storage/v1/organizations/[0-9a-f\-]{36}/vcs-integrations/uvcs/[^/]+`)
+      && (Method(`PUT`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-assets-storage-v1-organizations-organizationid-vcs-integrations-uvcs-integrationid-put-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: workspace
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/assets/storage/v1/organizations/[0-9a-f\-]{36}/vcs-integrations/uvcs/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-assets-storage-v1-organizations-organizationid-vcs-integrations-uvcs-integrationid-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: workspace
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/assets/storage/v1/vcs-integrations/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-assets-storage-v1-vcs-integrations-projects-projectid-assets-assetid-versions-assetversion-datasets-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: workspace
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/assets/storage/v1/vcs-integrations/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-assets-storage-v1-vcs-integrations-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: workspace
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/assets/storage/v1/vcs-integrations/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}`)
+      && (Method(`PUT`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-assets-storage-v1-vcs-integrations-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-put-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: workspace
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/assets/storage/v1/vcs-integrations/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-assets-storage-v1-vcs-integrations-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: workspace
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/assets/storage/v1/organizations/[0-9a-f\-]{36}/vcs-integrations/uvcs/[^/]+/organizations$`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-assets-storage-v1-organizations-organizationid-vcs-integrations-uvcs-integrationid-organizations-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: workspace
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/assets/storage/v1/organizations/[0-9a-f\-]{36}/vcs-integrations/uvcs/[^/]+/organizations/[^/]+/repositories`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-assets-storage-v1-organizations-organizationid-vcs-integrations-uvcs-integrationid-organizations-organizationname-repositories-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: workspace
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/assets/storage/v1/organizations/[0-9a-f\-]{36}/vcs-integrations/uvcs/[^/]+/organizations/[^/]+/repositories/[^/]+/branches`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-assets-storage-v1-organizations-organizationid-vcs-integrations-uvcs-integrationid-organizations-organizationname-repositories-repositoryname-branches-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: workspace
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/assets/storage/v1/organizations/[0-9a-f\-]{36}/vcs-integrations/uvcs/[^/]+/organizations/[^/]+/repositories/[^/]+/branches/[^/]+/items/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-assets-storage-v1-organizations-organizationid-vcs-integrations-uvcs-integrationid-organizations-organizationname-repositories-repositoryname-branches-branchname-items--get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: workspace
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/assets/storage/v1/organizations/[0-9a-f\-]{36}/vcs-integrations/uvcs/[^/]+/organizations/[^/]+/repositories/[^/]+/branches/[^/]+/folder-info/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-assets-storage-v1-organizations-organizationid-vcs-integrations-uvcs-integrationid-organizations-organizationname-repositories-repositoryname-branches-branchname-folder-info--get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: workspace
+      port: 5000

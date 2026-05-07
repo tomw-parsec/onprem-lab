@@ -1,0 +1,77 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: asset-manager-metadata-extraction
+spec:
+  templates:
+    - name: main
+      inputs:
+        parameters:
+          - name: inputDatasetId
+          - name: inputFileList
+          - name: outputFolder
+          - name: outputFileName
+      outputs: {}
+      metadata: {}
+      containerSet:
+        containers:
+          - name: main
+            image: {{ .Values.pixyzImage }}
+            command:
+              - /opt/entrypoint.sh
+            args:
+              - /scripts/metadata_extraction.py
+              - '--inputFileList'
+              - '{{ "{{" }}inputs.parameters.inputFileList{{ "}}" }}'
+              - '--outputFolder'
+              - '{{ "{{" }}inputs.parameters.outputFolder{{ "}}" }}'
+              - '--outputFileName'
+              - '{{ "{{" }}inputs.parameters.outputFileName{{ "}}" }}'
+            env:
+              - name: DISPLAY
+                value: ':0'
+            resources:
+              limits:
+                cpu: '2'
+                memory: 16000Mi
+                nvidia.com/gpu: '0'
+              requests:
+                cpu: '2'
+                memory: 16000Mi
+                nvidia.com/gpu: '0'
+        volumeMounts:
+          - name: workspace
+            mountPath: /workspace
+            subPath: '{{ "{{" }}workflow.namespace{{ "}}" }}/{{ "{{" }}workflow.name{{ "}}" }}'
+          - name: pixyz-scripts
+            mountPath: /scripts
+          - name: pixyz-license
+            mountPath: /usr/share/PixyzSDK/licenses
+      volumes:
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: azurefile-sync-share-default
+        - name: pixyz-scripts
+          configMap:
+            name: pixyz-scripts
+        - name: pixyz-license
+          secret:
+            secretName: pixyz-license
+      retryStrategy:
+        limit: '3'
+        retryPolicy: Always
+  entrypoint: main
+  workflowMetadata:
+    labelsFrom:
+      id:
+        expression: workflow.parameters.inputDatasetId
+  arguments:
+    parameters:
+      - name: inputDatasetId
+        value: ''
+      - name: inputFileList
+        value: ''
+      - name: outputFolder
+        value: '.'
+      - name: outputFileName
+        value: 'metadata'

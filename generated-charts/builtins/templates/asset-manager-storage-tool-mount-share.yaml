@@ -1,0 +1,138 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: asset-manager-storage-tool-mount-share
+  labels:
+    workflow-engine/job-id: placeholderJobId
+spec:
+  templates:
+    - name: download
+      inputs:
+        parameters:
+          - name: entityType
+          - name: entityId
+          - name: organizationId
+          - name: projectId
+          - name: assetId
+          - name: assetVersionId
+          - name: datasetId
+          - name: destinationPath
+      container:
+        name: storage-tool
+        image: {{ .Values.storageToolImage }}
+        command:
+          - dotnet
+          - StorageTool.dll
+        args:
+          - /Mode=download
+          - /StorageType=AssetManager
+          - /AssetManager:Entity:Type={{ "{{" }}inputs.parameters.entityType{{ "}}" }}
+          - /AssetManager:Entity:Id={{ "{{" }}inputs.parameters.entityId{{ "}}" }}
+          - /AssetManager:OrganizationId={{ "{{" }}inputs.parameters.organizationId{{ "}}" }}
+          - /AssetManager:ProjectId={{ "{{" }}inputs.parameters.projectId{{ "}}" }}
+          - /AssetManager:AssetId={{ "{{" }}inputs.parameters.assetId{{ "}}" }}
+          - /AssetManager:AssetVersionId={{ "{{" }}inputs.parameters.assetVersionId{{ "}}" }}
+          - /SourcePath=/workspace/{{ "{{" }}inputs.parameters.destinationPath{{ "}}" }}
+          - /DataSetId={{ "{{" }}inputs.parameters.datasetId{{ "}}" }}
+          - /Host={{ .Values.workspaceServiceHost }}
+        env:
+          - name: STORAGETOOL_AssetManagerClient__IngestorServiceAddress
+            value: {{ .Values.assetCloudIngestorHost }}
+          - name: STORAGETOOL_AssetManagerClient__OrganizationManagementServiceAddress
+            value: {{ .Values.assetCloudOrganizationManagementHost }}
+          - name: STORAGETOOL_AssetManagerClient__WorkflowTriggerServiceAddress
+            value: {{ .Values.assetCloudWorkflowTriggerHost }}
+        volumeMounts:
+          - name: uvcs-pem-file
+            mountPath: /etc/ssl/certs/ssl-certificate.pem
+            subPath: ssl-certificate.pem
+          - name: workspace
+            mountPath: /workspace
+            subPath: '{{ "{{" }}workflow.namespace{{ "}}" }}/{{ "{{" }}workflow.name{{ "}}" }}'
+      volumes:
+        - name: uvcs-pem-file
+          secret:
+            secretName: custom-ca-certificate-pem
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: azurefile-sync-share-default
+    - name: upload
+      inputs:
+        parameters:
+          - name: entityType
+          - name: entityId
+          - name: organizationId
+          - name: projectId
+          - name: assetId
+          - name: assetVersionId
+          - name: datasetId
+          - name: outputBasedOnVersionId
+          - name: sourcePath
+          - name: sendAMGrpcSuccess
+            default: 'false'
+          - name: jobId
+            default: ''
+          - name: setOutputDatasetTag
+            default: 'true'
+      outputs:
+        parameters:
+          - name: upload-results
+            valueFrom:
+              path: /workspace/workspace-index-upload.json
+          - name: upload-asset
+            valueFrom:
+              path: /workspace/upload-asset.json
+        artifacts:
+          - name: upload-files
+            path: /workspace/upload-files.json
+            archive:
+              none: {}
+      container:
+        name: storage-tool
+        image: {{ .Values.storageToolImage }}
+        command:
+          - dotnet
+          - StorageTool.dll
+        args:
+          - /Mode=upload
+          - /StorageType=AssetManager
+          - /AssetManager:Entity:Type={{ "{{" }}inputs.parameters.entityType{{ "}}" }}
+          - /AssetManager:Entity:Id={{ "{{" }}inputs.parameters.entityId{{ "}}" }}
+          - /AssetManager:OrganizationId={{ "{{" }}inputs.parameters.organizationId{{ "}}" }}
+          - /AssetManager:ProjectId={{ "{{" }}inputs.parameters.projectId{{ "}}" }}
+          - /AssetManager:AssetId={{ "{{" }}inputs.parameters.assetId{{ "}}" }}
+          - /AssetManager:AssetVersionId={{ "{{" }}inputs.parameters.assetVersionId{{ "}}" }}
+          - /SourcePath=/workspace/{{ "{{" }}inputs.parameters.sourcePath{{ "}}" }}
+          - /DataSetId={{ "{{" }}inputs.parameters.datasetId{{ "}}" }}
+          - /DataSetSourceVersionId={{ "{{" }}inputs.parameters.outputBasedOnVersionId{{ "}}" }}
+          - /Host={{ .Values.workspaceServiceHost }}
+          - /ArtifactFilePath=/workspace/workspace-index-upload.json
+          - /AssetManager:ArtifactFolderPath=/workspace/
+          - /AssetManager:SendAMGrpcSuccess={{ "{{" }}inputs.parameters.sendAMGrpcSuccess{{ "}}" }}
+          - /AssetManager:WorkflowJobId={{ "{{" }}inputs.parameters.jobId{{ "}}" }}
+          - /AssetManager:SetOutputDatasetTag={{ "{{" }}inputs.parameters.setOutputDatasetTag{{ "}}" }}
+        env:
+          - name: STORAGETOOL_AssetManagerClient__IngestorServiceAddress
+            value: {{ .Values.assetCloudIngestorHost }}
+          - name: STORAGETOOL_AssetManagerClient__OrganizationManagementServiceAddress
+            value: {{ .Values.assetCloudOrganizationManagementHost }}
+          - name: STORAGETOOL_AssetManagerClient__WorkflowTriggerServiceAddress
+            value: {{ .Values.assetCloudWorkflowTriggerHost }}
+        volumeMounts:
+          - name: uvcs-pem-file
+            mountPath: /etc/ssl/certs/ssl-certificate.pem
+            subPath: ssl-certificate.pem
+          - name: workspace
+            mountPath: /workspace
+            subPath: '{{ "{{" }}workflow.namespace{{ "}}" }}/{{ "{{" }}workflow.name{{ "}}" }}'
+      volumes:
+        - name: uvcs-pem-file
+          secret:
+            secretName: custom-ca-certificate-pem
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: azurefile-sync-share-default
+  arguments:
+    parameters:
+      - name: jobId
+        value: '{{ "{{" }}workflow.labels.workflow-engine/job-id{{ "}}" }}'

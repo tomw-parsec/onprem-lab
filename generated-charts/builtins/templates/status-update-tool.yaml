@@ -1,0 +1,45 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: status-update-tool
+  labels:
+    workflow-engine/job-id: legacyJobId
+    workflow-engine/organization-id: placeholderOrgId
+    workflow-engine/template-id: placeholderTemplateId
+    workflows.argoproj.io/creator: system-serviceaccount-argo-argo-server
+spec:
+  templates:
+    - name: usage-report
+      inputs: {}
+      outputs: {}
+      container:
+    - name: progress-update
+      inputs: {}
+      outputs: {}
+      metadata: {}
+      container:
+        name: progress-update-publisher
+        image: {{ .Values.amGrpcPublisherImage }}
+        command:
+          - dotnet
+          - AMGrpcPublisher.dll
+        args:
+          - >-
+            /AMGrpcConfig:JobProgressMessage:OrganizationId={{ "{{" }}workflow.labels.workflow-engine/organization-id{{ "}}" }}
+          - >-
+            /AMGrpcConfig:JobProgressMessage:JobId={{ "{{" }}workflow.labels.workflow-engine/job-id{{ "}}" }}
+          - /AMGrpcConfig:JobProgressMessage:Status=Failed
+          - /AMGrpcConfig:JobProgressMessage:Progress=99
+          - /AMGrpcConfig:JobProgressMessage:UploadOutput="EMPTY"
+        resources: {}
+    - name: update-status
+      inputs: {}
+      outputs: {}
+      metadata: {}
+      dag:
+        tasks:
+          - name: progress-update-task
+            template: progress-update
+            arguments: {}
+            when: '{{ "{{" }}workflow.status{{ "}}" }} == Failed'
+  arguments: {}

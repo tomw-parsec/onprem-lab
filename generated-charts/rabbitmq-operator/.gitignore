@@ -1,0 +1,3 @@
+# Downloaded release files - these should be downloaded via Makefile, not committed
+cluster-operator.yml
+messaging-topology-operator.yaml

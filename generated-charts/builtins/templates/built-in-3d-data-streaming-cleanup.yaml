@@ -1,0 +1,45 @@
+apiVersion: argoproj.io/v1alpha1
+kind: CronWorkflow
+metadata:
+  name: built-in-3d-data-streaming-cleanup
+spec:
+  workflowSpec:
+    templates:
+      - name: sync-storage-cleanup
+        inputs: {}
+        outputs: {}
+        metadata: {}
+        container:
+          name: sync-storage-cleanup
+          env:
+            - name: STORAGECLEANUP_Cleanup__DefaultNamespace
+              value: {{ .Release.Namespace }}
+          image: {{ .Values.argoStorageCleanupImage }}
+          command:
+            - dotnet
+            - StorageCleanup.dll
+          args:
+            - '--root=/workspace'
+            - '--host=http://argo-workflows-server:2746/'
+          resources:
+            limits:
+              cpu: '2'
+              memory: 2000Mi
+            requests:
+              cpu: '2'
+              memory: 2000Mi
+          volumeMounts:
+            - name: sync-share
+              mountPath: /workspace
+          imagePullPolicy: IfNotPresent
+        volumes:
+          - name: sync-share
+            persistentVolumeClaim:
+              claimName: azurefile-sync-share-default
+    entrypoint: sync-storage-cleanup
+    ttlStrategy:
+      secondsAfterCompletion: 300
+    podGC:
+      strategy: OnPodCompletion
+  schedule: 0 * * * *
+  concurrencyPolicy: Forbid

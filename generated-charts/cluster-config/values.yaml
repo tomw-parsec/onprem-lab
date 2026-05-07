@@ -1,0 +1,12 @@
+common-chart:
+  deployment:
+    enabled: false
+  externalSecrets:
+    enabled: false
+  fullnameOverride: cluster-config
+  pvc:
+    accessMode: ReadWriteMany
+    className: efs
+    enabled: true
+    name: azurefile-sync-share-default
+    storage: 100Gi

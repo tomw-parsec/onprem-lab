@@ -1,0 +1,5 @@
+apiVersion: v2
+name: common-chart
+description: Base Helm chart for the Cloud Media Platform Private Cloud
+type: application
+version: 6.2.0-pc

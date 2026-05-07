@@ -1,0 +1,105 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: asset-manager-higher-tier-optimize-and-convert
+spec:
+  templates:
+    - name: main
+      inputs:
+        parameters:
+          - name: inputDatasetId
+          - name: inputFileList
+          - name: outputFolder
+          - name: outputFileExtList
+          - name: outputFilenameNoExtension
+          - name: polygonTargetRatioOrTriangleCount
+          - name: polygonTargetStrategy
+          - name: doMerge
+          - name: doDeleteObjects
+          - name: separateOutputsByFolder
+      containerSet:
+        containers:
+          - name: main
+            image: {{ .Values.pixyzImage }}
+            command:
+              - /opt/entrypoint.sh
+            args:
+              - /scripts/optimize-and-convert.py
+              - '--inputFileList'
+              - '{{ "{{" }}inputs.parameters.inputFileList{{ "}}" }}'
+              - '--outputFolder'
+              - '{{ "{{" }}inputs.parameters.outputFolder{{ "}}" }}'
+              - '--outputFileExtList'
+              - '{{ "{{" }}inputs.parameters.outputFileExtList{{ "}}" }}'
+              - '--outputFilenameNoExtension'
+              - '{{ "{{" }}inputs.parameters.outputFilenameNoExtension{{ "}}" }}'
+              - '--polygonTargetStrategy'
+              - '{{ "{{" }}inputs.parameters.polygonTargetStrategy{{ "}}" }}'
+              - '--polygonTargetRatioOrTriangleCount'
+              - '{{ "{{" }}inputs.parameters.polygonTargetRatioOrTriangleCount{{ "}}" }}'
+              - '--doMerge'
+              - '{{ "{{" }}inputs.parameters.doMerge{{ "}}" }}'
+              - '--doDeleteObjects'
+              - '{{ "{{" }}inputs.parameters.doDeleteObjects{{ "}}" }}'
+              - '--separateOutputsByFolder'
+              - '{{ "{{" }}inputs.parameters.separateOutputsByFolder{{ "}}" }}'
+            securityContext:
+              runAsUser: 1001
+            env:
+              - name: DISPLAY
+                value: ':0'
+            resources:
+              limits:
+                cpu: '2'
+                memory: 32000Mi
+              requests:
+                cpu: '2'
+                memory: 32000Mi
+        volumeMounts:
+          - name: workspace
+            mountPath: /workspace
+            subPath: '{{ "{{" }}workflow.namespace{{ "}}" }}/{{ "{{" }}workflow.name{{ "}}" }}'
+          - name: pixyz-scripts
+            mountPath: /scripts
+          - name: pixyz-license
+            mountPath: /usr/share/PixyzSDK/licenses
+      volumes:
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: azurefile-sync-share-default
+        - name: pixyz-scripts
+          configMap:
+            name: pixyz-scripts
+        - name: pixyz-license
+          secret:
+            secretName: pixyz-license
+      retryStrategy:
+        limit: '3'
+        retryPolicy: Always
+  entrypoint: main
+  workflowMetadata:
+    labelsFrom:
+      id:
+        expression: workflow.parameters.inputDatasetId
+  arguments:
+    parameters:
+      - name: inputDatasetId
+        value: ''
+      - name: inputFileList
+        value: ''
+      - name: outputFolder
+        value: '.'
+      - name: outputFileExtList
+        value: 'glb'
+      - name: outputFilenameNoExtension
+        value: 'output'
+      - name: polygonTargetStrategy
+        value: 'ratio'
+      - name: polygonTargetRatioOrTriangleCount
+        value: '50'
+      - name: doMerge
+        value: 'False'
+      - name: doDeleteObjects
+        value: 'False'
+      - name: separateOutputsByFolder
+        value: 'False'

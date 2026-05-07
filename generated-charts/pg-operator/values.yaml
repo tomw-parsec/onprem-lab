@@ -1,0 +1,24 @@
+affinity: {}
+disableTelemetry: false
+fullnameOverride: ""
+image: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/percona/percona-postgresql-operator:2.8.0
+imagePullPolicy: Always
+imagePullSecrets:
+  - name: ecr-regcred
+logLevel: INFO
+logStructured: false
+nameOverride: ""
+nodeSelector: {}
+operatorImageRepository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/percona/percona-postgresql-operator
+podAnnotations: {}
+podLabels: {}
+replicaCount: 1
+resources:
+  limits:
+    cpu: 200m
+    memory: 500Mi
+  requests:
+    cpu: 100m
+    memory: 20Mi
+tolerations: []
+watchAllNamespaces: false

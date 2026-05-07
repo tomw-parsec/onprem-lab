@@ -1,0 +1,25 @@
+{{- if .Values.serviceMonitor.enabled }}
+{{- $name := include "cmp-helm-chart.fullname" .}}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  labels:
+    app: {{ $name }}
+    # This label is the default label in Kronus for determining which
+    # ServiceMonitors will be connected to Prometheus.
+    kronus.unity3d.com/monitoring: enabled
+    {{- include "cmp-helm-chart.labels" $ | nindent 4 }}
+  name: {{ $name }}
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ $name }}
+  {{- with .Values.serviceMonitor.namespaceSelector }}
+  namespaceSelector:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- with .Values.serviceMonitor.endpoints }}
+  endpoints:
+  {{- toYaml . | nindent 4 }}
+  {{- end }}
+{{- end }}

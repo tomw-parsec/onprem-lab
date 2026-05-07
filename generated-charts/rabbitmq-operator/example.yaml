@@ -1,0 +1,40 @@
+apiVersion: rabbitmq.com/v1beta1
+kind: RabbitmqCluster
+metadata:
+  name: example-rabbit
+spec:
+  replicas: 1
+---
+apiVersion: rabbitmq.com/v1beta1
+kind: Queue
+metadata:
+  name: test # name of this custom resource; does not have to the same as the actual queue name
+spec:
+  name: test-queue # name of the queue
+  rabbitmqClusterReference:
+    name: example-rabbit
+---
+apiVersion: rabbitmq.com/v1beta1
+kind: User
+metadata:
+  name: user-example
+spec:
+  tags:
+  - administrator
+  rabbitmqClusterReference:
+    name: example-rabbit
+---
+apiVersion: rabbitmq.com/v1beta1
+kind: Permission
+metadata:
+  name: user-example-permission
+spec:
+  vhost: "/"
+  userReference:
+    name: user-example
+  permissions:
+    configure: ".*"
+    write: ".*"
+    read: ".*"
+  rabbitmqClusterReference:
+    name: example-rabbit

@@ -1,0 +1,323 @@
+charts:
+    acfs-internal-api:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    alloy:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: -1
+    argo-workflows:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: -1
+    asset-cloud-storage-abstraction:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    asset-collaboration:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    asset-front-end:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    asset-lifecycle:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    asset-storage:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    authoring:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    automation:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    automation-manager:
+        deploy:
+            argocd:
+                syncOptions:
+                    - ServerSideApply=true
+            enabled: true
+            namespace: uam-onprem
+            wave: 2
+    builtins:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    bulk-operation-manager:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    catalog-reader:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    catalog-writer:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    cluster-config:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: -3
+    collection-service:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    common-chart:
+        deploy:
+            enabled: false
+            namespace: uam-onprem
+    data-connector:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    elasticsearch-eck:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: -1
+    elasticsearch-eck-operator:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: -2
+    event-processing:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    image-resizer:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    ingestor:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    istio-base:
+        deploy:
+            argocd:
+                ignoreDifferences:
+                    - group: admissionregistration.k8s.io
+                      jsonPointers:
+                        - /webhooks/0/failurePolicy
+                      kind: ValidatingWebhookConfiguration
+                      name: istiod-default-validator
+            enabled: false
+            namespace: uam-onprem
+            wave: -3
+    istio-cni:
+        deploy:
+            enabled: false
+            namespace: uam-onprem
+            wave: -2
+    istiod:
+        deploy:
+            argocd:
+                ignoreDifferences:
+                    - group: admissionregistration.k8s.io
+                      jsonPointers:
+                        - /webhooks/0/failurePolicy
+                      kind: ValidatingWebhookConfiguration
+                      name: istio-validator-uam-onprem
+            enabled: false
+            namespace: uam-onprem
+            wave: -2
+    item-notification:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    keycloak:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: -1
+    kube-prometheus-stack:
+        deploy:
+            argocd:
+                syncOptions:
+                    - ServerSideApply=true
+            enabled: true
+            helm:
+                templateApply: true
+            namespace: uam-onprem
+            wave: -3
+    linksharing:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    loki:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: -2
+    migration-coordinator:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    mini-usf:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    novu-api:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    novu-manager:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    novu-web:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    novu-worker:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    organization-management:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    pg-db:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: -1
+    pg-operator:
+        deploy:
+            argocd:
+                syncOptions:
+                    - ServerSideApply=true
+            enabled: true
+            namespace: uam-onprem
+            wave: -2
+    pmm:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: -2
+    psmdb-db:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: -1
+    psmdb-operator:
+        deploy:
+            argocd:
+                syncOptions:
+                    - ServerSideApply=true
+            enabled: true
+            namespace: uam-onprem
+            wave: -2
+    public-api:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    rabbitmq:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: -1
+    rabbitmq-operator:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: -2
+    rustfs:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: -1
+    secret-manager:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    template-manager:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    traefik:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: -2
+    uns:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    upc-onboarding:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 1
+    uvcs:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: -1
+    valkey:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: -1
+    workflow-engine:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    workflow-trigger:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    workspace-service:
+        deploy:
+            enabled: true
+            namespace: uam-onprem
+            wave: 0
+    ztunnel:
+        deploy:
+            enabled: false
+            namespace: uam-onprem
+            wave: -1

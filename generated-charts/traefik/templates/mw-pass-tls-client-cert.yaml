@@ -1,0 +1,9 @@
+{{- if and .Values.x509Auth .Values.x509Auth.enabled }}
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: pass-tls-client-cert
+spec:
+  passTLSClientCert:
+    pem: true
+{{- end }}

@@ -1,0 +1,45 @@
+{{- if .Values.autoscaling.keda.enabled -}}
+{{- $name := include "cmp-helm-chart.fullname" .}}
+{{- $cloudProvider := .Values.cloudProvider }}
+{{- if .Values.autoscaling.enabled -}}
+{{- fail "autoscaling.enabled must be disabled when using autoscaling.keda.enabled" }}
+{{- end }}
+{{- range $key, $value := .Values.autoscaling.keda.triggerAuths }}
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: {{ $value.name }}
+spec:
+  {{- if $value.isPubSubSyncServiceOnAzure }}
+  secretTargetRef:
+    - key: credentials.json
+      name: sync-gcp-credentials
+      parameter: GoogleApplicationCredentials
+  {{- else }}
+  podIdentity:
+    provider: {{ $value.podIdentityProvider }}
+    {{- if eq $cloudProvider "azure" }}
+    identityId: {{ $value.identityId }}
+    {{- end }}
+  {{- end }}
+---
+{{- end }}
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "cmp-helm-chart.labels" $ | nindent 4 }}
+spec:
+  scaleTargetRef:
+    name: {{ .Values.autoscaling.keda.scaleTargetRef | default $name }}
+  pollingInterval: {{ .Values.autoscaling.keda.pollingInterval | default 30 }}
+  minReplicaCount: {{ .Values.autoscaling.keda.minReplicas | default 1 }}
+  maxReplicaCount: {{ .Values.autoscaling.keda.maxReplicas | default 3 }}
+  {{- with .Values.autoscaling.keda.advanced }}
+  advanced:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  triggers:
+    {{- toYaml .Values.autoscaling.keda.triggers | nindent 4}}
+{{- end }}

@@ -1,0 +1,409 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: uns
+spec:
+  routes:
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/groups/[^/]+`) && (Method(`POST`)
+      || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-groups-groupkey-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/groups/[^/]+/subscribers`)
+      && (Method(`PUT`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-groups-groupkey-subscribers-put-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/groups/[^/]+/subscribers`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-groups-groupkey-subscribers-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/topics/[^/]+/notification/group`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-topics-topicid-notification-group-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/groups/[^/]+/subscribers/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-groups-groupkey-subscribers-subscriberid-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/topics/[^/]+/notification/emails`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-topics-topicid-notification-emails-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/topics/[^/]+/notification/users$`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-topics-topicid-notification-users-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/admin/topics/[^/]+/notification/users$`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-admin-topics-topicid-notification-users-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/topics/[^/]+/notification/organization`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-topics-topicid-notification-organization-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/topics/[^/]+/notification/project`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-topics-topicid-notification-project-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/admin/topics/[^/]+/notification/organization`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-admin-topics-topicid-notification-organization-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/admin/topics/[^/]+/notification/project`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-admin-topics-topicid-notification-project-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/admin/notifications/bulk/users$`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-admin-notifications-bulk-users-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/users/[0-9a-f\-]{36}/notifications/unseen`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-users-userid-notifications-unseen-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/users/[0-9a-f\-]{36}/notifications/feed`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-users-userid-notifications-feed-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/users/[0-9a-f\-]{36}/notifications/[^/]+/seen`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-users-userid-notifications-notificationid-seen-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/users/[0-9a-f\-]{36}/notifications/seen`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-users-userid-notifications-seen-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/notification-templates`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-notification-templates-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/admin/csv-signed-url`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-admin-csv-signed-url-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/oauth/slack/users/[0-9a-f\-]{36}/authorize`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-oauth-slack-users-userid-authorize-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/oauth/slack/access`) &&
+      Method(`GET`)
+    middlewares:
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-oauth-slack-access-get
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/oauth/[^/]+/users/[0-9a-f\-]{36}$`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-oauth-provider-users-userid-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/users/[0-9a-f\-]{36}$`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-users-userid-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/users/[0-9a-f\-]{36}/credentials/[^/]+`)
+      && (Method(`PUT`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-users-userid-credentials-provider-put-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/users/[0-9a-f\-]{36}/credentials/[^/]+/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-users-userid-credentials-provider-devicetoken-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/users/[0-9a-f\-]{36}/templates/[^/]+/preferences`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-users-userid-templates-templateid-preferences-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/users/[0-9a-f\-]{36}/preferences`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-users-userid-preferences-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/users/[0-9a-f\-]{36}/providers/[^/]+`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-users-userid-providers-providerid-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089
+  - kind: Rule
+    match: PathRegexp(`/backend/api/unity/notifications/v0/users/[0-9a-f\-]{36}/providers/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: uns-routes-replace-path
+    - name: backend-api-unity-notifications-v0-users-userid-providers-providerid-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: notification-service
+      port: 8089

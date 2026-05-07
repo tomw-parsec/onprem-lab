@@ -1,0 +1,2108 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: asset-solutions-internal
+spec:
+  routes:
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets`) &&
+      (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/count`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-count-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/batch/get`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-batch-get-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/labels/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-labels-labelname-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/autosubmit`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-autosubmit-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/autosubmit/disable`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-autosubmit-disable-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/submit`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-submit-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/fields`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-fields-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/search`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-search-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/search`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-search-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/assets/search`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-assets-search-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/aggregations/search`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-aggregations-search-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/assets/aggregations/search`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-assets-aggregations-search-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/status/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-status-targetstatus-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/labels`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-labels-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/labels/assign`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-labels-assign-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/labels/unassign`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-labels-unassign-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/download-urls`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-download-urls-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/collections`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-collections-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/collections`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-collections-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/collections`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-assets-assetid-collections-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/link/projects/[0-9a-f\-]{36}`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-link-projects-destinationprojectid-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/link/projects/[0-9a-f\-]{36}`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-link-projects-destinationprojectid-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/unlink`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-unlink-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/unlink`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-unlink-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/check`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-check-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/is-source-project`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-is-source-project-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/streaming-files`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-streaming-files-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/files/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-files-filepath-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files/[^/]+/content`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-content-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/files/[^/]+/finalize`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-files-filepath-finalize-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files/[^/]+/finalize`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-finalize-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files/[^/]+/url`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-url-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files/[^/]+/download-url`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-download-url-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files/[^/]+/upload-url`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-upload-url-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files/[^/]+/auto-tags`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-auto-tags-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files/[^/]+/fields`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-fields-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/collections`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-collections-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/collections`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-collections-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/collections/[^/]+`)
+      && (Method(`PUT`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-collections-collectionpath-put-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/collections/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-collections-collectionpath-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/collections/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-collections-collectionpath-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/collections/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-collections-collectionpath-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/collections/[^/]+/move`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-collections-collectionpath-move-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/collections/[^/]+/assets`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-collections-collectionpath-assets-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/collections/[^/]+/assets`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-collections-collectionpath-assets-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/collections/[^/]+/assets/count`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-collections-collectionpath-assets-count-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/collections/[^/]+/count`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-collections-collectionpath-count-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/service-accounts/me/organizations/[0-9a-f\-]{36}/projects$`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-service-accounts-me-organizations-organizationid-projects-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/service-accounts/[0-9a-f\-]{36}/organizations/[0-9a-f\-]{36}/projects$`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-service-accounts-serviceaccountid-organizations-organizationid-projects-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/users/me/organizations/[0-9a-f\-]{36}/projects$`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-users-me-organizations-organizationid-projects-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/users/[0-9a-f\-]{36}/organizations/[0-9a-f\-]{36}/projects$`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-users-userid-organizations-organizationid-projects-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/projects$`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-projects-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}$`) && (Method(`GET`)
+      || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/collections-count`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-collections-count-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/templates/fields/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-templates-fields-fieldname-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/templates/fields/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-templates-fields-fieldname-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/templates/fields/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-templates-fields-fieldname-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/templates/fields/[^/]+/accepted-values`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-templates-fields-fieldname-accepted-values-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/templates/fields/[^/]+/accepted-values`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-templates-fields-fieldname-accepted-values-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/templates/fields`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-templates-fields-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/templates/fields`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-templates-fields-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/transformations/start/3d-data-streaming`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-transformations-start-3d-data-streaming-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/transformations/start/higher-tier-optimize-and-convert`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-transformations-start-higher-tier-optimize-and-convert-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/transformations/start/free-tier-optimize-and-convert`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-transformations-start-free-tier-optimize-and-convert-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/transformations/start/asset-manager-thumbnail-generator`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-transformations-start-asset-manager-thumbnail-generator-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/transformations/start/asset-manager-glb-preview`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-transformations-start-asset-manager-glb-preview-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/transformations/start/asset-manager-metadata-extraction`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-transformations-start-asset-manager-metadata-extraction-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/transformations/start/asset-manager-video-transcoding`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-transformations-start-asset-manager-video-transcoding-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/transformations/start/[^/]+`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-transformations-start-workflowtype-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/transformations/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-transformations-transformationid-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/transformations`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-transformations-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/transformations/[^/]+/termination`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-transformations-transformationid-termination-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/pipeline-version`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-pipeline-version-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets-count`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-count-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files/[^/]+/reference`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-reference-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/check`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-check-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/fields`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-fields-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/metadata/history`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-metadata-history-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/metadata/rollback/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-metadata-rollback-sequencenumber-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/metadata/history`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-metadata-history-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/metadata/rollback/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-metadata-rollback-sequencenumber-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files/[^/]+/metadata/history`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-metadata-history-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files/[^/]+/metadata/rollback/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-metadata-rollback-sequencenumber-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/files-count`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-files-count-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files-count`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-count-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/projects$`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-projects-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/enable`) &&
+      (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-enable-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/labels`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-labels-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/labels`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-labels-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/labels/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-labels-labelname-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/labels/[^/]+/archive`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-labels-labelname-archive-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/labels/[^/]+/unarchive`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-labels-labelname-unarchive-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/assets/submit`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-assets-submit-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/status`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-status-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/references`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-references-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/references`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-references-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/references/recursive/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-references-recursive-direction-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/references/[^/]+`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-references-referenceid-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/references/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-references-referenceid-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/status`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-status-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/status/reachable`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-status-reachable-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/statusflows/[^/]+/assign`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-assetid-versions-assetversion-statusflows-statusflowid-assign-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/versions/bulk`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-versions-bulk-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/versions/bulk/criteria`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-versions-bulk-criteria-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/bulk/definitions`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-bulk-definitions-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/bulk`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-bulk-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/bulk/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-bulk-bulkid-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/bulk/[^/]+/cancel`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-bulk-bulkid-cancel-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/bulk/[^/]+/retry`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-bulk-bulkid-retry-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/bulk/[^/]+/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-bulk-bulkid-assets-assetid-versions-assetversion-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/entitlements`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-entitlements-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/vcs-integrations`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-vcs-integrations-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/vcs-integrations`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-vcs-integrations-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/vcs-integrations/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-vcs-integrations-vcsintegrationid-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/vcs-integrations/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-vcs-integrations-vcsintegrationid-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/vcs-integrations/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-vcs-integrations-vcsintegrationid-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/vcs-integrations/[^/]+/repositories`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-vcs-integrations-vcsintegrationid-repositories-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/vcs-integrations/[^/]+/repositories/[^/]+/branches`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-vcs-integrations-vcsintegrationid-repositories-repositoryname-branches-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/vcs-integrations/[^/]+/repositories/[^/]+/branches/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-vcs-integrations-vcsintegrationid-repositories-repositoryname-branches-branchname-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/vcs-mappings`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-vcs-mappings-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/vcs-mappings`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-vcs-mappings-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/vcs-mappings/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-vcs-mappings-vcsmappingid-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/vcs-mappings/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-vcs-mappings-vcsmappingid-patch-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/vcs-triggers/[^/]+`) && (Method(`POST`)
+      || Method(`OPTIONS`))
+    middlewares:
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-vcs-triggers-triggerid-post-options
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/libraries/[^/]+`) && (Method(`GET`)
+      || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-libraries-libraryid-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/libraries`) && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-libraries-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/libraries/[^/]+/assets/search`) && (Method(`POST`)
+      || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-libraries-libraryid-assets-search-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/libraries/[^/]+/assets/[0-9a-f\-]{24}/versions/search`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-libraries-libraryid-assets-assetid-versions-search-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/libraries/[^/]+/assets/aggregations/search`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-libraries-libraryid-assets-aggregations-search-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/libraries/[^/]+/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-libraries-libraryid-assets-assetid-versions-assetversion-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/libraries/[^/]+/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/download-urls`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-libraries-libraryid-assets-assetid-versions-assetversion-download-urls-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/libraries/[^/]+/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-libraries-libraryid-assets-assetid-versions-assetversion-datasets-datasetid-files-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/libraries/[^/]+/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}/datasets/[0-9a-f\-]{36}/files/[^/]+/download-url`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-libraries-libraryid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-download-url-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/libraries/[^/]+/collections`) && (Method(`GET`)
+      || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-libraries-libraryid-collections-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/libraries/[^/]+/collections/[^/]+/assets/count`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-libraries-libraryid-collections-collectionpath-assets-count-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/libraries/[^/]+/assets/count`) && (Method(`GET`)
+      || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-libraries-libraryid-assets-count-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/libraries/[^/]+/templates/fields`) &&
+      (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-libraries-libraryid-templates-fields-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/libraries/[^/]+/assets/[0-9a-f\-]{24}/labels`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-libraries-libraryid-assets-assetid-labels-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/libraries/[^/]+/labels`) && (Method(`GET`)
+      || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-libraries-libraryid-labels-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/assets/restore`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-assets-restore-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/trash/assets/[0-9a-f\-]{24}/versions/[0-9a-f\-]{36}`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-trash-assets-assetid-versions-assetversion-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/trash/assets`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-trash-assets-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/trash/assets/all`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-trash-assets-all-delete-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/projects/[0-9a-f\-]{36}/trash/assets/search`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-projects-projectid-trash-assets-search-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/organizations/[0-9a-f\-]{36}/trash/assets/search`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-organizations-organizationid-trash-assets-search-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/libraries/[^/]+/duplicate/projects/[0-9a-f\-]{36}`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-libraries-libraryid-duplicate-projects-destinationprojectid-post-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/libraries/jobs/duplication/[^/]+`) &&
+      (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-libraries-jobs-duplication-jobid-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080
+  - kind: Rule
+    match: PathRegexp(`/backend/api/assets/v1/libraries/jobs/duplication`) && (Method(`GET`)
+      || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: backend-api-assets-v1-libraries-jobs-duplication-get-options
+    - name: forward-auth
+    - name: remove-authorization-header
+    - name: security-headers
+    services:
+    - name: public-api
+      port: 8080

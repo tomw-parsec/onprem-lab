@@ -1,0 +1,30 @@
+{{- range .Values.users }}
+{{- if .enabled }}
+---
+apiVersion: rabbitmq.com/v1beta1
+kind: User
+metadata:
+  name: {{ include "rabbitmq.resourceName" (dict "Values" $.Values "resource" .) }}
+  labels:
+    {{- include "rabbitmq.labels" $ | nindent 4 }}
+    rabbitmq-cluster: {{ $.Values.cluster.name | quote }}
+    user-name: {{ .name | quote }}
+spec:
+  {{- with .spec.tags }}
+  tags:
+    {{- range . }}
+    - {{ . | quote }}
+    {{- end }}
+  {{- end }}
+  
+  {{- if .spec.importCredentialsSecret }}
+  importCredentialsSecret:
+    {{- with .spec.importCredentialsSecret.name }}
+    name: {{ . | quote }}
+    {{- end }}
+  {{- end }}
+  
+  rabbitmqClusterReference:
+    {{- include "rabbitmq.clusterReference" $ | nindent 4 }}
+{{- end }}
+{{- end }}

@@ -1,0 +1,240 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: workflow-engine
+spec:
+  routes:
+  - kind: Rule
+    match: PathRegexp(`/backend/api/workflow-engine/v1/organizations/[0-9a-f\-]{36}/jobs`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: workflow-engine-replace-path
+    - name: backend-api-workflow-engine-v1-organizations-organizationid-jobs-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: workflow-engine
+      port: 8000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/workflow-engine/v1/organizations/[0-9a-f\-]{36}/jobs/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: workflow-engine-replace-path
+    - name: backend-api-workflow-engine-v1-organizations-organizationid-jobs-jobid-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: workflow-engine
+      port: 8000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/workflow-engine/v1/organizations/[0-9a-f\-]{36}/jobs/[^/]+/retry`)
+      && (Method(`PUT`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: workflow-engine-replace-path
+    - name: backend-api-workflow-engine-v1-organizations-organizationid-jobs-jobid-retry-put-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: workflow-engine
+      port: 8000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/workflow-engine/v1/organizations/[0-9a-f\-]{36}/jobs/[^/]+/terminate`)
+      && (Method(`PUT`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: workflow-engine-replace-path
+    - name: backend-api-workflow-engine-v1-organizations-organizationid-jobs-jobid-terminate-put-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: workflow-engine
+      port: 8000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/workflow-engine/v1/organizations/[0-9a-f\-]{36}/built-in`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: workflow-engine-replace-path
+    - name: backend-api-workflow-engine-v1-organizations-organizationid-built-in-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: workflow-engine
+      port: 8000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/workflow-engine/v1/organizations/[0-9a-f\-]{36}/built-in/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: workflow-engine-replace-path
+    - name: backend-api-workflow-engine-v1-organizations-organizationid-built-in-templatename-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: workflow-engine
+      port: 8000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/workflow-engine/v1/organizations/[0-9a-f\-]{36}/built-in/[^/]+/trigger`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: workflow-engine-replace-path
+    - name: backend-api-workflow-engine-v1-organizations-organizationid-built-in-templatename-trigger-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: workflow-engine
+      port: 8000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/workflow-engine/v1/organizations/[0-9a-f\-]{36}/templates`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: workflow-engine-replace-path
+    - name: backend-api-workflow-engine-v1-organizations-organizationid-templates-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: workflow-engine
+      port: 8000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/workflow-engine/v1/organizations/[0-9a-f\-]{36}/templates/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: workflow-engine-replace-path
+    - name: backend-api-workflow-engine-v1-organizations-organizationid-templates-templateid-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: workflow-engine
+      port: 8000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/workflow-engine/v1/organizations/[0-9a-f\-]{36}/templates/[^/]+/trigger`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: workflow-engine-replace-path
+    - name: backend-api-workflow-engine-v1-organizations-organizationid-templates-templateid-trigger-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: workflow-engine
+      port: 8000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/workflow-engine/v1/organizations/[0-9a-f\-]{36}/built-in`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: workflow-engine-replace-path
+    - name: backend-api-workflow-engine-v1-organizations-organizationid-built-in-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: workflow-engine
+      port: 8000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/workflow-engine/v1/organizations/[0-9a-f\-]{36}/built-in/lint`)
+      && (Method(`PUT`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: workflow-engine-replace-path
+    - name: backend-api-workflow-engine-v1-organizations-organizationid-built-in-lint-put-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: workflow-engine
+      port: 8000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/workflow-engine/v1/organizations/[0-9a-f\-]{36}/built-in/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: workflow-engine-replace-path
+    - name: backend-api-workflow-engine-v1-organizations-organizationid-built-in-templatename-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: workflow-engine
+      port: 8000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/workflow-engine/v1/organizations/[0-9a-f\-]{36}/built-in/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: workflow-engine-replace-path
+    - name: backend-api-workflow-engine-v1-organizations-organizationid-built-in-templatename-delete-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: workflow-engine
+      port: 8000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/workflow-engine/v1/organizations/[0-9a-f\-]{36}/templates`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: workflow-engine-replace-path
+    - name: backend-api-workflow-engine-v1-organizations-organizationid-templates-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: workflow-engine
+      port: 8000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/workflow-engine/v1/organizations/[0-9a-f\-]{36}/templates/lint`)
+      && (Method(`PUT`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: workflow-engine-replace-path
+    - name: backend-api-workflow-engine-v1-organizations-organizationid-templates-lint-put-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: workflow-engine
+      port: 8000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/workflow-engine/v1/organizations/[0-9a-f\-]{36}/templates/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: workflow-engine-replace-path
+    - name: backend-api-workflow-engine-v1-organizations-organizationid-templates-templateid-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: workflow-engine
+      port: 8000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/workflow-engine/v1/organizations/[0-9a-f\-]{36}/templates/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: workflow-engine-replace-path
+    - name: backend-api-workflow-engine-v1-organizations-organizationid-templates-templateid-delete-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: workflow-engine
+      port: 8000

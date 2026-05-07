@@ -1,0 +1,34 @@
+{{- if .Values.clusterRoleBinding.create -}}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+{{- with .Values.clusterRoleBinding }}
+metadata:
+  name: {{ required "clusterRoleBinding.name must be provided" .name }}
+  labels:
+    {{- include "cmp-helm-chart.labels" $ | nindent 4 }}
+  annotations:
+  {{- range $key, $val := .annotations }}
+    {{ $key }}: {{ $val | quote }}
+  {{- end }}
+subjects:
+  {{- if not .subjects -}}
+  {{- fail "clusterRoleBinding.subjects must be provided" }}
+  {{- end }}
+
+  {{- range $index, $key := .subjects }}
+  - kind: {{ required "clusterRoleBinding.subjects.kind must be present in all the subjects items" $key.kind }}
+    name: {{ required "clusterRoleBinding.subjects.name must be present in all the subjects items" $key.name }}
+    namespace: {{ required "clusterRoleBinding.subjects.namespace must be present in all the subjects items" $key.namespace }}
+    {{- with $key.apiGroup }}
+    apiGroup: {{ .}}
+    {{- end }}
+  {{- end }}
+roleRef:
+  {{- if not .roleRef -}}
+  {{- fail "clusterRoleBinding.roleRef must be provided" }}
+  {{- end }}
+  kind: {{ required "clusterRoleBinding.roleRef.kind must be provided" .roleRef.kind }}
+  name: {{ required "clusterRoleBinding.roleRef.name must be provided" .roleRef.name }}
+  apiGroup: {{ required "clusterRoleBinding.roleRef.apiGroup must be provided" .roleRef.apiGroup }}
+{{- end }}
+{{- end }}

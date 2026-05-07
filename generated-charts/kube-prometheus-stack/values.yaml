@@ -1,0 +1,222 @@
+crds:
+  enabled: true
+  upgradeJob:
+    enabled: true
+    forceConflicts: true
+kube-prometheus-stack:
+  alertmanager:
+    enabled: false
+  global:
+    imagePullSecrets:
+      - name: ecr-regcred
+    imageRegistry: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem
+  grafana:
+    additionalDataSources:
+      - access: proxy
+        isDefault: false
+        name: Loki
+        type: loki
+        url: http://loki-gateway
+        version: 1
+    adminPassword: prom-operator
+    adminUser: admin
+    alerting:
+      rules.yaml:
+        apiVersion: 1
+        groups:
+          - folder: Custom
+            interval: 5m
+            name: custom-alerts
+            orgId: 1
+            rules:
+              - annotations:
+                  summary: Pod {{ "{{" }} $labels.namespace {{ "}}" }}/{{ "{{" }} $labels.pod {{ "}}" }} is crash looping
+                condition: C
+                data:
+                  - datasourceUid: prometheus
+                    model:
+                      expr: kube_pod_container_status_waiting_reason{reason="CrashLoopBackOff"}
+                      instant: true
+                      refId: A
+                    refId: A
+                    relativeTimeRange:
+                      from: 300
+                      to: 0
+                  - datasourceUid: __expr__
+                    model:
+                      expression: A
+                      reducer: last
+                      refId: B
+                      settings:
+                        mode: replaceNN
+                        replaceWithValue: 0
+                      type: reduce
+                    refId: B
+                  - datasourceUid: __expr__
+                    model:
+                      conditions:
+                        - evaluator:
+                            params:
+                              - 0
+                            type: gt
+                      expression: B
+                      refId: C
+                      type: threshold
+                    refId: C
+                execErrState: Error
+                for: 5m
+                labels:
+                  severity: critical
+                noDataState: OK
+                title: KubernetesPodCrashLooping
+                uid: kubernetes-pod-crash-looping
+              - annotations:
+                  summary: Node {{ "{{" }} $labels.instance {{ "}}" }} root disk usage is above 90%
+                condition: C
+                data:
+                  - datasourceUid: prometheus
+                    model:
+                      expr: (1 - node_filesystem_avail_bytes{job="node-exporter", fstype!~"tmpfs|devtmpfs", mountpoint="/"} / node_filesystem_size_bytes{job="node-exporter", fstype!~"tmpfs|devtmpfs", mountpoint="/"}) * 100
+                      instant: true
+                      refId: A
+                    refId: A
+                    relativeTimeRange:
+                      from: 300
+                      to: 0
+                  - datasourceUid: __expr__
+                    model:
+                      expression: A
+                      reducer: last
+                      refId: B
+                      settings:
+                        mode: replaceNN
+                        replaceWithValue: 0
+                      type: reduce
+                    refId: B
+                  - datasourceUid: __expr__
+                    model:
+                      conditions:
+                        - evaluator:
+                            params:
+                              - 90
+                            type: gt
+                      expression: B
+                      refId: C
+                      type: threshold
+                    refId: C
+                execErrState: Error
+                for: 5m
+                labels:
+                  severity: warning
+                noDataState: OK
+                title: HighNodeDiskUsage
+                uid: high-node-disk-usage
+              - annotations:
+                  summary: More than 50 Argo workflows are in Pending state
+                condition: C
+                data:
+                  - datasourceUid: prometheus
+                    model:
+                      expr: sum(argo_workflows_count{status="Pending"}) or vector(0)
+                      instant: true
+                      refId: A
+                    refId: A
+                    relativeTimeRange:
+                      from: 300
+                      to: 0
+                  - datasourceUid: __expr__
+                    model:
+                      expression: A
+                      reducer: last
+                      refId: B
+                      settings:
+                        mode: replaceNN
+                        replaceWithValue: 0
+                      type: reduce
+                    refId: B
+                  - datasourceUid: __expr__
+                    model:
+                      conditions:
+                        - evaluator:
+                            params:
+                              - 50
+                            type: gt
+                      expression: B
+                      refId: C
+                      type: threshold
+                    refId: C
+                execErrState: Error
+                for: 5m
+                labels:
+                  severity: warning
+                noDataState: OK
+                title: ArgoWorkflowsPending
+                uid: argo-workflows-pending
+              - annotations:
+                  summary: PersistentVolume {{ "{{" }} $labels.persistentvolumeclaim {{ "}}" }} in {{ "{{" }} $labels.namespace {{ "}}" }} is above 90% capacity
+                condition: C
+                data:
+                  - datasourceUid: prometheus
+                    model:
+                      expr: kubelet_volume_stats_used_bytes / kubelet_volume_stats_capacity_bytes * 100
+                      instant: true
+                      refId: A
+                    refId: A
+                    relativeTimeRange:
+                      from: 300
+                      to: 0
+                  - datasourceUid: __expr__
+                    model:
+                      expression: A
+                      reducer: last
+                      refId: B
+                      settings:
+                        mode: replaceNN
+                        replaceWithValue: 0
+                      type: reduce
+                    refId: B
+                  - datasourceUid: __expr__
+                    model:
+                      conditions:
+                        - evaluator:
+                            params:
+                              - 90
+                            type: gt
+                      expression: B
+                      refId: C
+                      type: threshold
+                    refId: C
+                execErrState: Error
+                for: 5m
+                labels:
+                  severity: warning
+                noDataState: OK
+                title: PVNearCapacity
+                uid: pv-near-capacity
+    grafana.ini:
+      server:
+        domain: onprem.private-cloud-workshop-eu-west-2.transformation.unity.com
+        root_url: https://%(domain)s/grafana/
+        serve_from_sub_path: true
+    image:
+      tag: 12.3.6
+    persistence:
+      accessModes:
+        - ReadWriteOnce
+      enabled: true
+      finalizers:
+        - kubernetes.io/pvc-protection
+      size: 20Gi
+      type: sts
+  prometheus:
+    prometheusSpec:
+      replicas: 2
+      retention: 30d
+      storageSpec:
+        volumeClaimTemplate:
+          spec:
+            accessModes:
+              - ReadWriteOnce
+            resources:
+              requests:
+                storage: 50Gi

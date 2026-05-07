@@ -1,0 +1,90 @@
+common-chart:
+  autoscaling:
+    enabled: true
+    maxReplicas: 10
+    metrics:
+      - resource:
+          name: memory
+          target:
+            averageUtilization: 90
+            type: Utilization
+        type: Resource
+      - resource:
+          name: cpu
+          target:
+            averageUtilization: 90
+            type: Utilization
+        type: Resource
+    minReplicas: 1
+  configMaps:
+    workflow-engine:
+      data:
+        API_ENDPOINT: http://workflow-engine-service.default:80/api/v1
+        API_V1_STR: /workflow-engine/v1
+        ARGO_SERVER: http://argo-workflows-server:2746
+        EMAIL_TEST_USER: testemail@unity3d.com
+        ENFORCE_PERMISSIONS: "False"
+        IS_CLUSTER_SCOPED: "False"
+        JOB_CONCURRENCY_3D_DATA_STREAMING_FREE: 1000
+        JOB_CONCURRENCY_ENTERPRISE: 1000
+        JOB_CONCURRENCY_FREE: 1000
+        JOB_CONCURRENCY_GLB_PREVIEW_FREE: 1000
+        JOB_CONCURRENCY_METADATA_EXTRACTION_FREE: 1000
+        JOB_CONCURRENCY_PRO: 1000
+        JOB_CONCURRENCY_THUMBNAIL_GENERATOR_FREE: 1000
+        JOB_CONCURRENCY_VIDEO_TRANSCODING_FREE: 1000
+        NAMESPACE: uam-onprem
+        PORT: 8000
+        POSTGRES_DB: workflows
+        POSTGRES_USER: assetsolutions
+        PROJECT_NAME: workflow-engine-service
+        SECRET_KEY: a3d93bb8ca99e1d20b26cef2a0729c4894d33b8214f3553357c354c8fcc74a54
+        SENTRY_DSN: ""
+        SERVER_HOST: http://workflow-engine-service.default:80
+        TIMEOUT: "600"
+        WORKSPACE_API_ADDRESS: https://stg.transformation.unity.com
+  deployment:
+    enabled: true
+    envFrom:
+      - configMapRef:
+          name: workflow-engine
+      - secretRef:
+          name: workflow-engine-secrets
+    livenessProbe:
+      httpGet:
+        path: /
+        port: 8000
+      initialDelaySeconds: 90
+    ports:
+      - containerPort: 8000
+        name: http
+        protocol: TCP
+    readinessProbe:
+      httpGet:
+        path: /
+        port: 8000
+      initialDelaySeconds: 90
+  externalSecrets:
+    enabled: false
+  fullnameOverride: workflow-engine
+  image:
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/docker/dt-workflow-engine
+    tag: v1.4.24
+  imagePullSecrets:
+    - name: ecr-regcred
+  resources:
+    limits:
+      cpu: 4
+      memory: 4Gi
+    requests:
+      cpu: 1
+      memory: 4Gi
+  service:
+    enabled: true
+    ports:
+      - name: http
+        port: 8000
+        protocol: TCP
+  serviceAccount:
+    create: true
+    name: workflow-engine

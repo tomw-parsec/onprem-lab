@@ -1,0 +1,112 @@
+annotations: {}
+auth:
+  fileRealm:
+    - secretName: elasticsearch-apps-credentials
+fullnameOverride: elastic-eck-cluster
+http:
+  tls:
+    selfSignedCertificate:
+      disabled: true
+image: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/elasticsearch/elasticsearch:8.19.9
+ingress:
+  annotations: {}
+  enabled: false
+  hosts:
+    - host: chart-example.local
+      path: /
+  labels: {}
+  pathType: Prefix
+  tls:
+    enabled: false
+labels: {}
+monitoring: {}
+nameOverride: elastic-eck-cluster
+nodeSets:
+  - config:
+      node.roles:
+        - master
+      node.store.allow_mmap: false
+    count: 3
+    name: master-nodes
+    podTemplate:
+      spec:
+        containers:
+          - name: elasticsearch
+            resources:
+              limits:
+                cpu: 500m
+                memory: 1Gi
+              requests:
+                cpu: 250m
+                memory: 1Gi
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                  - ALL
+        imagePullSecrets:
+          - name: ecr-regcred
+        securityContext:
+          fsGroup: 1000
+          runAsGroup: 1000
+          runAsNonRoot: true
+          runAsUser: 1000
+          seccompProfile:
+            type: RuntimeDefault
+    volumeClaimTemplates:
+      - metadata:
+          name: elasticsearch-data
+        spec:
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 5Gi
+  - config:
+      node.roles:
+        - data
+        - ingest
+      node.store.allow_mmap: false
+    count: 2
+    name: data-nodes
+    podTemplate:
+      spec:
+        containers:
+          - name: elasticsearch
+            resources:
+              limits:
+                cpu: "1"
+                memory: 2Gi
+              requests:
+                cpu: 500m
+                memory: 2Gi
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                  - ALL
+        imagePullSecrets:
+          - name: ecr-regcred
+        securityContext:
+          fsGroup: 1000
+          runAsGroup: 1000
+          runAsNonRoot: true
+          runAsUser: 1000
+          seccompProfile:
+            type: RuntimeDefault
+    volumeClaimTemplates:
+      - metadata:
+          name: elasticsearch-data
+        spec:
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 20Gi
+remoteClusterServer: {}
+remoteClusters: {}
+secureSettings: []
+transport: {}
+updateStrategy: {}
+version: 8.19.9
+volumeClaimDeletePolicy: DeleteOnScaledownOnly

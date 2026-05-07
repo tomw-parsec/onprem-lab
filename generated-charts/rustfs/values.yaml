@@ -1,0 +1,74 @@
+postSync:
+  accessKeyField: RUSTFS_ACCESS_KEY
+  buckets:
+    - name: argo-artifacts
+      region: us-east-1
+    - name: psmdb-backups
+      region: us-east-1
+  enabled: true
+  image: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/minio/mc:RELEASE.2025-08-13T08-35-41Z
+  imagePullSecrets:
+    - name: ecr-regcred
+  minioAlias: s3
+  minioEndpoint: http://rustfs-svc:9000
+  minioRegion: us-east-1
+  podSecurityContext:
+    fsGroup: 1000
+    fsGroupChangePolicy: OnRootMismatch
+    runAsGroup: 1000
+    runAsUser: 1000
+  resources:
+    limits:
+      cpu: 100m
+      memory: 128Mi
+    requests:
+      cpu: 50m
+      memory: 64Mi
+  secretKeyField: RUSTFS_SECRET_KEY
+  secretName: s3-api-storage-credentials
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+    runAsNonRoot: true
+    runAsUser: 1000
+    seccompProfile:
+      type: RuntimeDefault
+rustfs:
+  config:
+    rustfs:
+      log_level: error
+      log_rotation:
+        keep_files: 168
+        size: 25
+        time: hour
+  image:
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/rustfs/rustfs
+    tag: 1.0.0-alpha.85
+  imagePullSecrets:
+    - name: ecr-regcred
+  ingress:
+    enabled: false
+  initStep:
+    image:
+      repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/busybox
+      tag: 1.37.0
+  mode:
+    distributed:
+      enabled: true
+    standalone:
+      enabled: false
+  resources:
+    limits:
+      cpu: 100m
+      memory: 256Mi
+    requests:
+      cpu: 50m
+      memory: 64Mi
+  secret:
+    existingSecret: s3-api-storage-credentials
+  storageclass:
+    dataStorageSize: 10Gi
+    logStorageSize: 1Gi
+    name: gp3

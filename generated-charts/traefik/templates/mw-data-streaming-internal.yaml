@@ -1,0 +1,68 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-api-assets-data-streaming-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-instances-filter-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["ads","unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /api/assets/data-streaming/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/instances/filter
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-api-assets-data-streaming-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-instances-keys-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["ads","unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /api/assets/data-streaming/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/instances/keys
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-api-assets-data-streaming-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-instances-groups-groupid-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["ads","unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /api/assets/data-streaming/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/instances/groups/:groupId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: data-streaming-internal-replace-path
+spec:
+  replacePathRegex:
+    regex: ^/api/assets/data-streaming/(.*)(/instances/filter|/instances)(.*)
+    replacement: /api/assets/metadata/$1$3

@@ -1,0 +1,12 @@
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: studio-file-server
+spec:
+  routes:
+    - kind: Rule
+      match: PathPrefix(`/studio/files`)
+      services:
+        - name: file-server
+          port: 80

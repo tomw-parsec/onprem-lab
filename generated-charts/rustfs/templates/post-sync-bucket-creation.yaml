@@ -1,0 +1,87 @@
+{{- if .Values.postSync.enabled }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: rustfs-bucket-creation
+  labels:
+    app: rustfs-bucket-creation
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  ttlSecondsAfterFinished: 300
+  backoffLimit: 3
+  template:
+    metadata:
+      labels:
+        app: mc-client
+    spec:
+      restartPolicy: Never
+      {{- with .Values.postSync.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: mc
+          image: {{ .Values.postSync.image }}
+          imagePullPolicy: IfNotPresent
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              set -e
+              echo "Configuring MinIO client..."
+              
+              # Configure mc alias
+              mc alias set ${MINIO_ALIAS} ${MINIO_ENDPOINT} ${MINIO_ACCESS_KEY} ${MINIO_SECRET_KEY}
+              
+              echo "Checking and creating buckets..."
+              {{- range .Values.postSync.buckets }}
+              # Check if bucket {{ .name }} exists
+              if mc ls ${MINIO_ALIAS}/{{ .name }} >/dev/null 2>&1; then
+                echo "Bucket {{ .name }} already exists"
+              else
+                echo "Creating bucket {{ .name }}..."
+                mc mb ${MINIO_ALIAS}/{{ .name }} --region {{ .region | default "us-east-1" }}
+                echo "Bucket {{ .name }} created successfully"
+              fi
+              {{- end }}
+              
+              echo "Bucket creation job completed successfully"
+          env:
+            - name: HOME
+              value: /tmp
+            - name: MINIO_ALIAS
+              value: {{ .Values.postSync.minioAlias | quote }}
+            - name: MINIO_ENDPOINT
+              value: {{ .Values.postSync.minioEndpoint | quote }}
+            - name: MINIO_REGION
+              value: {{ .Values.postSync.minioRegion | quote }}
+            - name: MINIO_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.postSync.secretName }}
+                  key: {{ .Values.postSync.accessKeyField }}
+            - name: MINIO_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.postSync.secretName }}
+                  key: {{ .Values.postSync.secretKeyField }}
+          volumeMounts:
+            - name: mc-config
+              mountPath: /tmp
+          {{- with .Values.postSync.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.postSync.securityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+      volumes:
+        - name: mc-config
+          emptyDir: {}
+      {{- with .Values.postSync.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+{{- end }}

@@ -1,0 +1,92 @@
+common-chart:
+  autoscaling:
+    enabled: true
+    maxReplicas: 10
+    metrics:
+      - resource:
+          name: cpu
+          target:
+            averageUtilization: 75
+            type: Utilization
+        type: Resource
+      - resource:
+          name: memory
+          target:
+            averageUtilization: 75
+            type: Utilization
+        type: Resource
+    minReplicas: 1
+  configMaps:
+    novu-web:
+      data:
+        API_ROOT_URL: https://novu-api:3000/api
+        AWS_ACCESS_KEY_ID: stub
+        AWS_SECRET_ACCESS_KEY: stub
+        HUSKY: 0
+        LOG_LEVEL: DEBUG
+        NODE_ENV: production
+        NODE_OPTIONS: --max-old-space-size=4096
+        REACT_APP_API_URL: https://novu-api:3000/api
+        REACT_APP_DOCKER_HOSTED_ENV: "true"
+        S3_BUCKET_NAME: stub
+        S3_REGION: stub
+        SERVICE_NAME: novu-web
+  deployment:
+    args:
+      - pnpm
+      - start:static:build
+    enabled: true
+    envFrom:
+      - configMapRef:
+          name: novu-web
+    livenessProbe:
+      failureThreshold: 3
+      httpGet:
+        path: /
+        port: 4200
+      initialDelaySeconds: 20
+      periodSeconds: 5
+      timeoutSeconds: 2
+    ports:
+      - containerPort: 4200
+        name: novu-web
+    readinessProbe:
+      failureThreshold: 3
+      httpGet:
+        path: /
+        port: 4200
+      initialDelaySeconds: 20
+      periodSeconds: 5
+      timeoutSeconds: 2
+  externalSecrets:
+    enabled: false
+  fullnameOverride: novu-web
+  image:
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/unity-source/unity-services-novu-web
+    tag: 01a8f4b47e45e32be8ad1135149acf9a6bb0d529
+  imagePullSecrets:
+    - name: ecr-regcred
+  podSecurityContext:
+    fsGroup: 1000
+    runAsGroup: 1000
+    runAsNonRoot: true
+    runAsUser: 1000
+  resources:
+    limits:
+      cpu: 0.8
+      memory: 2Gi
+    requests:
+      cpu: 0.6
+      memory: 1Gi
+  service:
+    enabled: true
+    ports:
+      - name: novu-web
+        port: 4200
+        protocol: TCP
+        targetPort: 4200
+  serviceAccount:
+    create: true
+    name: novu-web
+  serviceMonitor:
+    enabled: false

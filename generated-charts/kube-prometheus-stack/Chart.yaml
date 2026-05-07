@@ -1,0 +1,7 @@
+apiVersion: v2
+name: private-cloud-kube-prometheus-stack
+version: '1.0'
+dependencies:
+  - name: kube-prometheus-stack
+    version: 80.4.2
+    repository: file://chart

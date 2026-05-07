@@ -1,0 +1,134 @@
+{
+  "name": "collaboration-service-notifications-mention",
+  "active": true,
+  "preferenceSettings": {
+    "email": true,
+    "sms": true,
+    "in_app": true,
+    "chat": true,
+    "push": true
+  },
+  "tags": [],
+  "triggers": [
+    {
+      "type": "event",
+      "identifier": "collaboration-service-notifications-mention",
+      "variables": [
+        {
+          "name": "annotationText",
+          "type": "String"
+        },
+        {
+          "name": "organizationId",
+          "type": "String"
+        },
+        {
+          "name": "projectId",
+          "type": "String"
+        },
+        {
+          "name": "assetId",
+          "type": "String"
+        },
+        {
+          "name": "assetVersion",
+          "type": "String"
+        },
+        {
+          "name": "rootAnnotationId",
+          "type": "String"
+        },
+        {
+          "name": "annotationId",
+          "type": "String"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "metadata": {
+        "timed": {
+          "weekDays": [],
+          "monthDays": []
+        }
+      },
+      "active": true,
+      "shouldStopOnFail": false,
+      "name": "In-App",
+      "filters": [],
+      "template": {
+        "cta": {
+          "type": "redirect",
+          "data": {
+            "url": "/home/organizations/{{organizationId}}/projects/{{projectId}}/assets?assetId={{assetId}}:{{assetVersion}}&tab=collaboration&{{#if rootAnnotationId}}&rootAnnotationId={{rootAnnotationId}}&annotationId={{annotationId}}{{else}}&rootAnnotationId={{annotationId}}{{/if}}"
+          }
+        },
+        "actor": {
+          "type": "none",
+          "data": null
+        },
+        "type": "in_app",
+        "active": true,
+        "subject": "",
+        "variables": [
+          {
+            "name": "organizationId",
+            "type": "String",
+            "required": false
+          },
+          {
+            "name": "projectId",
+            "type": "String",
+            "required": false
+          },
+          {
+            "name": "assetId",
+            "type": "String",
+            "required": false
+          },
+          {
+            "name": "rootAnnotationId",
+            "type": "Boolean",
+            "required": false,
+            "defaultValue": true
+          },
+          {
+            "name": "annotationId",
+            "type": "String",
+            "required": false
+          },
+          {
+            "name": "annotationText",
+            "type": "Boolean",
+            "required": false,
+            "defaultValue": true
+          },
+          {
+            "name": "actor",
+            "type": "Boolean",
+            "required": false,
+            "defaultValue": true
+          },
+          {
+            "name": "actor.firstName",
+            "type": "String",
+            "required": false
+          },
+          {
+            "name": "actor.lastName",
+            "type": "String",
+            "required": false
+          },
+          {
+            "name": "assetVersion",
+            "type": "String",
+            "required": false
+          }
+        ],
+        "content": "{{#if actor}}\n{{actor.firstName}} {{actor.lastName}}\n{{else}}\nSomeone \n{{/if}}\nmentioned you in a comment\n{{#if annotationText}}\n: \"{{annotationText}}\"\n{{else}}\n!\n{{/if}}",
+        "contentType": "editor"
+      }
+    }
+  ]
+}

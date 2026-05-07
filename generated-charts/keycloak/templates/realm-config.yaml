@@ -1,0 +1,893 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: realm-config
+data:
+  realm-config.json: |
+    {
+      "realm": "unity",
+      "enabled": true,
+      "sslRequired": "none",
+      "loginWithEmailAllowed": true,
+      "duplicateEmailsAllowed": false,
+      "resetPasswordAllowed": false,
+      "editUsernameAllowed": true,
+      "bruteForceProtected": false,
+      "eventsEnabled": true,
+      "eventsExpiration": 604800,
+      "eventsListeners": [
+        "jboss-logging"
+      ],
+      "enabledEventTypes": [
+        "UPDATE_CONSENT_ERROR",
+        "SEND_RESET_PASSWORD",
+        "GRANT_CONSENT",
+        "VERIFY_PROFILE_ERROR",
+        "UPDATE_TOTP",
+        "REMOVE_TOTP",
+        "REVOKE_GRANT",
+        "LOGIN_ERROR",
+        "CLIENT_LOGIN",
+        "RESET_PASSWORD_ERROR",
+        "IMPERSONATE_ERROR",
+        "CODE_TO_TOKEN_ERROR",
+        "CUSTOM_REQUIRED_ACTION",
+        "OAUTH2_DEVICE_CODE_TO_TOKEN_ERROR",
+        "RESTART_AUTHENTICATION",
+        "UPDATE_PROFILE_ERROR",
+        "IMPERSONATE",
+        "LOGIN",
+        "UPDATE_PASSWORD_ERROR",
+        "OAUTH2_DEVICE_VERIFY_USER_CODE",
+        "CLIENT_INITIATED_ACCOUNT_LINKING",
+        "USER_DISABLED_BY_PERMANENT_LOCKOUT",
+        "OAUTH2_EXTENSION_GRANT",
+        "TOKEN_EXCHANGE",
+        "REGISTER",
+        "LOGOUT",
+        "AUTHREQID_TO_TOKEN",
+        "DELETE_ACCOUNT_ERROR",
+        "CLIENT_REGISTER",
+        "IDENTITY_PROVIDER_LINK_ACCOUNT",
+        "USER_DISABLED_BY_TEMPORARY_LOCKOUT",
+        "UPDATE_PASSWORD",
+        "DELETE_ACCOUNT",
+        "FEDERATED_IDENTITY_LINK_ERROR",
+        "CLIENT_DELETE",
+        "IDENTITY_PROVIDER_FIRST_LOGIN",
+        "VERIFY_EMAIL",
+        "CLIENT_DELETE_ERROR",
+        "CLIENT_LOGIN_ERROR",
+        "RESTART_AUTHENTICATION_ERROR",
+        "REMOVE_FEDERATED_IDENTITY_ERROR",
+        "EXECUTE_ACTIONS",
+        "TOKEN_EXCHANGE_ERROR",
+        "PERMISSION_TOKEN",
+        "SEND_IDENTITY_PROVIDER_LINK_ERROR",
+        "EXECUTE_ACTION_TOKEN_ERROR",
+        "SEND_VERIFY_EMAIL",
+        "OAUTH2_EXTENSION_GRANT_ERROR",
+        "OAUTH2_DEVICE_AUTH",
+        "EXECUTE_ACTIONS_ERROR",
+        "REMOVE_FEDERATED_IDENTITY",
+        "OAUTH2_DEVICE_CODE_TO_TOKEN",
+        "IDENTITY_PROVIDER_POST_LOGIN",
+        "IDENTITY_PROVIDER_LINK_ACCOUNT_ERROR",
+        "UPDATE_EMAIL",
+        "OAUTH2_DEVICE_VERIFY_USER_CODE_ERROR",
+        "REGISTER_ERROR",
+        "REVOKE_GRANT_ERROR",
+        "LOGOUT_ERROR",
+        "UPDATE_EMAIL_ERROR",
+        "EXECUTE_ACTION_TOKEN",
+        "CLIENT_UPDATE_ERROR",
+        "UPDATE_PROFILE",
+        "AUTHREQID_TO_TOKEN_ERROR",
+        "FEDERATED_IDENTITY_LINK",
+        "CLIENT_REGISTER_ERROR",
+        "SEND_VERIFY_EMAIL_ERROR",
+        "SEND_IDENTITY_PROVIDER_LINK",
+        "RESET_PASSWORD",
+        "CLIENT_INITIATED_ACCOUNT_LINKING_ERROR",
+        "OAUTH2_DEVICE_AUTH_ERROR",
+        "UPDATE_CONSENT",
+        "REMOVE_TOTP_ERROR",
+        "VERIFY_EMAIL_ERROR",
+        "SEND_RESET_PASSWORD_ERROR",
+        "CLIENT_UPDATE",
+        "IDENTITY_PROVIDER_POST_LOGIN_ERROR",
+        "CUSTOM_REQUIRED_ACTION_ERROR",
+        "UPDATE_TOTP_ERROR",
+        "CODE_TO_TOKEN",
+        "VERIFY_PROFILE",
+        "GRANT_CONSENT_ERROR",
+        "IDENTITY_PROVIDER_FIRST_LOGIN_ERROR"
+      ],
+      "adminEventsEnabled": true,
+      "adminEventsDetailsEnabled": false,
+      "attributes": {
+        "cibaBackchannelTokenDeliveryMode": "poll",
+        "cibaAuthRequestedUserHint": "login_hint",
+        "oauth2DevicePollingInterval": "5",
+        "clientOfflineSessionMaxLifespan": "0",
+        "clientSessionIdleTimeout": "0",
+        "actionTokenGeneratedByUserLifespan.verify-email": "",
+        "actionTokenGeneratedByUserLifespan.idp-verify-account-via-email": "",
+        "clientOfflineSessionIdleTimeout": "0",
+        "actionTokenGeneratedByUserLifespan.execute-actions": "",
+        "cibaInterval": "5",
+        "realmReusableOtpCode": "false",
+        "cibaExpiresIn": "120",
+        "oauth2DeviceCodeLifespan": "600",
+        "parRequestUriLifespan": "60",
+        "clientSessionMaxLifespan": "0",
+        "frontendUrl": "",
+        "acr.loa.map": "{}",
+        "adminEventsExpiration": "604800",
+        "shortVerificationUri": "",
+        "actionTokenGeneratedByUserLifespan.reset-credentials": ""
+      },
+      "roles": {
+        "realm": [
+          {
+            "name": "default-roles-unity",
+            "description": "${role_default-roles}",
+            "composite": true,
+            "composites": {
+              "realm": [
+                "offline_access",
+                "uma_authorization"
+              ],
+              "client": {
+                "account": [
+                  "view-profile",
+                  "manage-account"
+                ]
+              }
+            },
+            "clientRole": false,
+            "attributes": {}
+          },
+          {
+            "name": "offline_access",
+            "description": "${role_offline-access}",
+            "composite": false,
+            "clientRole": false,
+            "attributes": {}
+          },
+          {
+            "name": "uma_authorization",
+            "description": "${role_uma_authorization}",
+            "composite": false,
+            "clientRole": false,
+            "attributes": {}
+          },
+          {
+            "name": "user.a08128f3-bed7-4f5b-b8f0-06cf82b5b951",
+            "description": "User Entities Viewer role [service accounts]",
+            "composite": false,
+            "clientRole": false,
+            "attributes": {}
+          },
+          {
+            "name": "global.33d7f320-a73d-4978-84e3-3de8f1d1ea45",
+            "description": "Service Account Entities Viewer role [service accounts]",
+            "composite": false,
+            "clientRole": false,
+            "attributes": {}
+          },
+          {
+            "name": "user.d971cfe6-24f2-45b5-9704-66a074acd576",
+            "description": "Unity User Viewer role [service accounts]",
+            "composite": false,
+            "clientRole": false,
+            "attributes": {}
+          }
+        ],
+        "client": {
+          "organization.Default": [
+            {
+              "name": "organization.6685d32d-f81a-4aeb-b95e-159c791a72d8",
+              "description": "Guest user type",
+              "composite": false,
+              "clientRole": true,
+              "attributes": {}
+            },
+            {
+              "name": "organization.072429ce-8400-4b65-ac72-4b96e3278931",
+              "description": "Owner user type",
+              "composite": false,
+              "clientRole": true,
+              "attributes": {}
+            },
+            {
+              "name": "organization.39943160-54da-49ac-b1c7-bf26adc65855",
+              "description": "User user type",
+              "composite": false,
+              "clientRole": true,
+              "attributes": {}
+            },
+            {
+              "name": "organization.009c9403-7516-40cb-8bc1-7f708ec307b7",
+              "description": "Asset Manager Search [service accounts]",
+              "composite": false,
+              "clientRole": true,
+              "attributes": {}
+            },
+            {
+              "name": "organization.c8b054a9-1940-4f05-9059-f3859f1704b3",
+              "description": "Asset Manager Admin [users]",
+              "composite": false,
+              "clientRole": true,
+              "attributes": {}
+            },
+            {
+              "name": "organization.d0d7803a-b0a1-4a71-9350-0712c3da7e59",
+              "description": "Asset Manager Admin [service accounts]",
+              "composite": false,
+              "clientRole": true,
+              "attributes": {}
+            }
+          ]
+        }
+      },
+      "clients": [
+        {
+          "clientId": "sdk",
+          "name": "",
+          "description": "",
+          "rootUrl": "",
+          "adminUrl": "",
+          "baseUrl": "",
+          "surrogateAuthRequired": false,
+          "enabled": true,
+          "alwaysDisplayInConsole": false,
+          "clientAuthenticatorType": "client-secret",
+          "redirectUris": [
+            "*"
+          ],
+          "webOrigins": [
+            "*"
+          ],
+          "notBefore": 0,
+          "bearerOnly": false,
+          "consentRequired": false,
+          "standardFlowEnabled": true,
+          "implicitFlowEnabled": false,
+          "directAccessGrantsEnabled": false,
+          "serviceAccountsEnabled": false,
+          "publicClient": true,
+          "frontchannelLogout": true,
+          "protocol": "openid-connect",
+          "attributes": {
+            "oidc.ciba.grant.enabled": "false",
+            "oauth2.device.authorization.grant.enabled": "false",
+            "backchannel.logout.session.required": "true",
+            "backchannel.logout.revoke.offline.tokens": "false",
+            "login_theme": "",
+            "display.on.consent.screen": false,
+            "frontchannel.logout.url": "",
+            "backchannel.logout.url": ""
+          },
+          "authenticationFlowBindingOverrides": {},
+          "fullScopeAllowed": true,
+          "nodeReRegistrationTimeout": -1,
+          "defaultClientScopes": [
+            "acr",
+            "unity-token-ids",
+            "profile",
+            "roles",
+            "email"
+          ],
+          "optionalClientScopes": [],
+          "access": {
+            "view": true,
+            "configure": true,
+            "manage": true
+          },
+          "authorizationServicesEnabled": false
+        },
+        {
+          "clientId": "dashboard",
+          "secret": "dashboardSecret",
+          "standardFlowEnabled": true,
+          "publicClient": true,
+          "redirectUris": [
+            "*"
+          ],
+          "webOrigins": [
+            "+"
+          ],
+          "defaultClientScopes": [
+            "acr",
+            "email",
+            "profile",
+            "unity-token-ids"
+          ]
+        },
+        {
+          "clientId": "mini-usf",
+          "secret": "${MINI_USF_CLIENT_SECRET}",
+          "standardFlowEnabled": false,
+          "serviceAccountsEnabled": true,
+          "defaultClientScopes": [
+            "acr",
+            "email",
+            "profile",
+            "offline_access",
+            "roles",
+            "unity-token-ids"
+          ]
+        },
+        {
+          "clientId": "organization.Default",
+          "standardFlowEnabled": false,
+          "serviceAccountsEnabled": false,
+          "authorizationServicesEnabled": true,
+          "defaultClientScopes": [
+            "acr",
+            "email",
+            "profile",
+            "offline_access",
+            "roles",
+            "unity-token-ids"
+          ]
+        }
+      ],
+      "users": [
+        {
+          "id": "3942a6b0-6fde-4343-a0ab-bfe2567dff62",
+          "username": "vpc-admin",
+          "enabled": true,
+          "emailVerified": false,
+          "firstName": "UPC",
+          "lastName": "Admin",
+          "requiredActions": ["UPDATE_PASSWORD"],
+          "realmRoles": ["default-roles-unity"]
+        },
+        {
+          "username": "service-account-mini-usf",
+          "emailVerified": false,
+          "createdTimestamp": 1716653276388,
+          "enabled": true,
+          "totp": false,
+          "serviceAccountClientId": "mini-usf",
+          "disableableCredentialTypes": [],
+          "requiredActions": [],
+          "realmRoles": [
+            "default-roles-unity"
+          ],
+          "clientRoles": {
+            "realm-management": [
+              "view-authorization",
+              "manage-users",
+              "manage-clients",
+              "view-clients",
+              "manage-authorization",
+              "create-client",
+              "view-users"
+            ]
+          },
+          "notBefore": 0,
+          "groups": []
+        }
+      ],
+      "defaultDefaultClientScopes": [
+        "profile",
+        "email",
+        "roles",
+        "web-origins",
+        "acr",
+        "unity-token-ids",
+        "basic"
+      ],
+      "clientScopes": [
+        {
+          "name": "basic",
+          "description": "OpenID Connect scope for add all basic claims to the token",
+          "protocol": "openid-connect",
+          "attributes": {
+            "include.in.token.scope": "false",
+            "display.on.consent.screen": "false",
+            "gui.order": "",
+            "consent.screen.text": ""
+          },
+          "protocolMappers": [
+            {
+              "name": "auth_time",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-usersessionmodel-note-mapper",
+              "consentRequired": false,
+              "config": {
+                "user.session.note": "AUTH_TIME",
+                "id.token.claim": "true",
+                "introspection.token.claim": "true",
+                "access.token.claim": "true",
+                "claim.name": "auth_time",
+                "jsonType.label": "long"
+              }
+            },
+            {
+              "name": "sub",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-sub-mapper",
+              "consentRequired": false,
+              "config": {
+                "access.token.claim": "true",
+                "introspection.token.claim": "true"
+              }
+            }
+          ]
+        },
+        {
+          "name": "unity-token-ids",
+          "description": "Client scope for Unity token IDs",
+          "protocol": "openid-connect",
+          "attributes": {
+            "include.in.token.scope": "false",
+            "display.on.consent.screen": "false"
+          },
+          "protocolMappers": [
+            {
+              "name": "genesisId",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-usermodel-property-mapper",
+              "consentRequired": false,
+              "config": {
+                "introspection.token.claim": "true",
+                "userinfo.token.claim": "true",
+                "user.attribute": "id",
+                "id.token.claim": "true",
+                "lightweight.claim": "false",
+                "access.token.claim": "true",
+                "claim.name": "genesisId",
+                "jsonType.label": "String"
+              }
+            },
+            {
+              "name": "uuid",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-usermodel-property-mapper",
+              "consentRequired": false,
+              "config": {
+                "introspection.token.claim": "true",
+                "userinfo.token.claim": "true",
+                "user.attribute": "id",
+                "id.token.claim": "true",
+                "lightweight.claim": "false",
+                "access.token.claim": "true",
+                "claim.name": "uuid",
+                "jsonType.label": "String"
+              }
+            },
+            {
+              "name": "enterpriseObjectId",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-usermodel-attribute-mapper",
+              "consentRequired": false,
+              "config": {
+                "introspection.token.claim": "true",
+                "userinfo.token.claim": "true",
+                "user.attribute": "enterpriseObjectId",
+                "id.token.claim": "true",
+                "lightweight.claim": "false",
+                "access.token.claim": "true",
+                "claim.name": "enterpriseObjectId",
+                "jsonType.label": "String"
+              }
+            }
+          ]
+        },
+        {
+          "name": "email",
+          "description": "OpenID Connect built-in scope: email",
+          "protocol": "openid-connect",
+          "attributes": {
+            "include.in.token.scope": "true",
+            "display.on.consent.screen": "true",
+            "consent.screen.text": "${emailScopeConsentText}"
+          },
+          "protocolMappers": [
+            {
+              "name": "email",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-usermodel-attribute-mapper",
+              "consentRequired": false,
+              "config": {
+                "introspection.token.claim": "true",
+                "userinfo.token.claim": "true",
+                "user.attribute": "email",
+                "id.token.claim": "true",
+                "access.token.claim": "true",
+                "claim.name": "email",
+                "jsonType.label": "String"
+              }
+            },
+            {
+              "name": "email verified",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-usermodel-property-mapper",
+              "consentRequired": false,
+              "config": {
+                "introspection.token.claim": "true",
+                "userinfo.token.claim": "true",
+                "user.attribute": "emailVerified",
+                "id.token.claim": "true",
+                "access.token.claim": "true",
+                "claim.name": "email_verified",
+                "jsonType.label": "boolean"
+              }
+            }
+          ]
+        },
+        {
+          "name": "acr",
+          "description": "OpenID Connect scope for add acr (authentication context class reference) to the token",
+          "protocol": "openid-connect",
+          "attributes": {
+            "include.in.token.scope": "false",
+            "display.on.consent.screen": "false"
+          },
+          "protocolMappers": [
+            {
+              "name": "acr loa level",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-acr-mapper",
+              "consentRequired": false,
+              "config": {
+                "id.token.claim": "true",
+                "introspection.token.claim": "true",
+                "access.token.claim": "true"
+              }
+            }
+          ]
+        },
+        {
+          "name": "offline_access",
+          "description": "OpenID Connect built-in scope: offline_access",
+          "protocol": "openid-connect",
+          "attributes": {
+            "consent.screen.text": "${offlineAccessScopeConsentText}",
+            "display.on.consent.screen": "true"
+          }
+        },
+        {
+          "name": "profile",
+          "description": "OpenID Connect built-in scope: profile",
+          "protocol": "openid-connect",
+          "attributes": {
+            "include.in.token.scope": "true",
+            "display.on.consent.screen": "true",
+            "consent.screen.text": "${profileScopeConsentText}"
+          },
+          "protocolMappers": [
+            {
+              "name": "zoneinfo",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-usermodel-attribute-mapper",
+              "consentRequired": false,
+              "config": {
+                "introspection.token.claim": "true",
+                "userinfo.token.claim": "true",
+                "user.attribute": "zoneinfo",
+                "id.token.claim": "true",
+                "access.token.claim": "true",
+                "claim.name": "zoneinfo",
+                "jsonType.label": "String"
+              }
+            },
+            {
+              "name": "nickname",
+            "protocol": "openid-connect",
+              "protocolMapper": "oidc-usermodel-attribute-mapper",
+              "consentRequired": false,
+              "config": {
+                "introspection.token.claim": "true",
+                "userinfo.token.claim": "true",
+                "user.attribute": "nickname",
+                "id.token.claim": "true",
+                "access.token.claim": "true",
+                "claim.name": "nickname",
+                "jsonType.label": "String"
+              }
+            },
+            {
+              "name": "profile",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-usermodel-attribute-mapper",
+              "consentRequired": false,
+              "config": {
+                "introspection.token.claim": "true",
+                "userinfo.token.claim": "true",
+                "user.attribute": "profile",
+                "id.token.claim": "true",
+                "access.token.claim": "true",
+                "claim.name": "profile",
+                "jsonType.label": "String"
+              }
+            },
+            {
+              "name": "gender",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-usermodel-attribute-mapper",
+              "consentRequired": false,
+              "config": {
+                "introspection.token.claim": "true",
+                "userinfo.token.claim": "true",
+                "user.attribute": "gender",
+                "id.token.claim": "true",
+                "access.token.claim": "true",
+                "claim.name": "gender",
+                "jsonType.label": "String"
+              }
+            },
+            {
+              "name": "family name",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-usermodel-attribute-mapper",
+              "consentRequired": false,
+              "config": {
+                "introspection.token.claim": "true",
+                "userinfo.token.claim": "true",
+                "user.attribute": "lastName",
+                "id.token.claim": "true",
+                "access.token.claim": "true",
+                "claim.name": "family_name",
+                "jsonType.label": "String"
+              }
+            },
+            {
+              "name": "username",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-usermodel-attribute-mapper",
+              "consentRequired": false,
+              "config": {
+                "introspection.token.claim": "true",
+                "userinfo.token.claim": "true",
+                "user.attribute": "username",
+                "id.token.claim": "true",
+                "access.token.claim": "true",
+                "claim.name": "preferred_username",
+                "jsonType.label": "String"
+              }
+            },
+            {
+              "name": "birthdate",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-usermodel-attribute-mapper",
+              "consentRequired": false,
+              "config": {
+                "introspection.token.claim": "true",
+                "userinfo.token.claim": "true",
+                "user.attribute": "birthdate",
+                "id.token.claim": "true",
+                "access.token.claim": "true",
+                "claim.name": "birthdate",
+                "jsonType.label": "String"
+              }
+            },
+            {
+              "name": "locale",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-usermodel-attribute-mapper",
+              "consentRequired": false,
+              "config": {
+                "introspection.token.claim": "true",
+                "userinfo.token.claim": "true",
+                "user.attribute": "locale",
+                "id.token.claim": "true",
+                "access.token.claim": "true",
+                "claim.name": "locale",
+                "jsonType.label": "String"
+              }
+            },
+            {
+              "name": "picture",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-usermodel-attribute-mapper",
+              "consentRequired": false,
+              "config": {
+                "introspection.token.claim": "true",
+                "userinfo.token.claim": "true",
+                "user.attribute": "picture",
+                "id.token.claim": "true",
+                "access.token.claim": "true",
+                "claim.name": "picture",
+                "jsonType.label": "String"
+              }
+            },
+            {
+              "name": "given name",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-usermodel-attribute-mapper",
+              "consentRequired": false,
+              "config": {
+                "introspection.token.claim": "true",
+                "userinfo.token.claim": "true",
+                "user.attribute": "firstName",
+                "id.token.claim": "true",
+                "access.token.claim": "true",
+                "claim.name": "given_name",
+                "jsonType.label": "String"
+              }
+            },
+            {
+              "name": "full name",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-full-name-mapper",
+              "consentRequired": false,
+              "config": {
+                "id.token.claim": "true",
+                "introspection.token.claim": "true",
+                "access.token.claim": "true",
+                "userinfo.token.claim": "true"
+              }
+            },
+            {
+              "name": "middle name",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-usermodel-attribute-mapper",
+              "consentRequired": false,
+              "config": {
+                "introspection.token.claim": "true",
+                "userinfo.token.claim": "true",
+                "user.attribute": "middleName",
+                "id.token.claim": "true",
+                "access.token.claim": "true",
+                "claim.name": "middle_name",
+                "jsonType.label": "String"
+              }
+            },
+            {
+              "name": "updated at",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-usermodel-attribute-mapper",
+              "consentRequired": false,
+              "config": {
+                "introspection.token.claim": "true",
+                "userinfo.token.claim": "true",
+                "user.attribute": "updatedAt",
+                "id.token.claim": "true",
+                "access.token.claim": "true",
+                "claim.name": "updated_at",
+                "jsonType.label": "long"
+              }
+            },
+            {
+              "name": "website",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-usermodel-attribute-mapper",
+              "consentRequired": false,
+              "config": {
+                "introspection.token.claim": "true",
+                "userinfo.token.claim": "true",
+                "user.attribute": "website",
+                "id.token.claim": "true",
+                "access.token.claim": "true",
+                "claim.name": "website",
+                "jsonType.label": "String"
+              }
+            }
+          ]
+        },
+        {
+          "name": "roles",
+          "description": "OpenID Connect scope for add user roles to the access token",
+          "protocol": "openid-connect",
+          "attributes": {
+            "include.in.token.scope": "false",
+            "display.on.consent.screen": "true",
+            "consent.screen.text": "${rolesScopeConsentText}"
+          },
+          "protocolMappers": [
+            {
+              "name": "realm roles",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-usermodel-realm-role-mapper",
+              "consentRequired": false,
+              "config": {
+                "introspection.token.claim": "true",
+                "multivalued": "true",
+                "user.attribute": "foo",
+                "access.token.claim": "true",
+                "claim.name": "realm_access.roles",
+                "jsonType.label": "String"
+              }
+            },
+            {
+              "name": "audience resolve",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-audience-resolve-mapper",
+              "consentRequired": false,
+              "config": {
+                "introspection.token.claim": "true",
+                "access.token.claim": "true"
+              }
+            },
+            {
+              "name": "client roles",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-usermodel-client-role-mapper",
+              "consentRequired": false,
+              "config": {
+                "introspection.token.claim": "true",
+                "multivalued": "true",
+                "userinfo.token.claim": "false",
+                "user.attribute": "foo",
+                "id.token.claim": "false",
+                "lightweight.claim": "false",
+                "access.token.claim": "true",
+                "claim.name": "resource_access.${client_id}.roles",
+                "jsonType.label": "String"
+              }
+            }
+          ]
+        }
+      ],
+      "identityProviders": [
+        {
+          "alias": "enterprise",
+          "displayName": "Enterprise IdP ",
+          "providerId": "oidc",
+          "enabled": true,
+          "updateProfileFirstLoginMode": "on",
+          "trustEmail": true,
+          "storeToken": true,
+          "addReadTokenRoleOnCreate": true,
+          "authenticateByDefault": false,
+          "linkOnly": false,
+          "config": {
+            "tokenUrl": "https://login.microsoftonline.com/TENANT_ID/oauth2/token",
+            "acceptsPromptNoneForwardFromClient": "false",
+            "jwksUrl": "https://login.microsoftonline.com/common/discovery/keys",
+            "isAccessTokenJWT": "false",
+            "filteredByClaim": "false",
+            "jwtX509HeadersEnabled": "false",
+            "backchannelSupported": "false",
+            "issuer": "https://sts.windows.net/TENANT_ID/",
+            "pkceMethod": "S256",
+            "loginHint": "false",
+            "clientAuthMethod": "client_secret_post",
+            "syncMode": "FORCE",
+            "clientSecret": "**********",
+            "allowedClockSkew": "0",
+            "defaultScope": "openid profile email",
+            "userInfoUrl": "https://login.microsoftonline.com/TENANT_ID/openid/userinfo",
+            "validateSignature": "true",
+            "hideOnLoginPage": "false",
+            "clientId": "ENTRA_CLIENT_ID",
+            "uiLocales": "false",
+            "disableNonce": "false",
+            "useJwksUrl": "true",
+            "sendClientIdOnLogout": "false",
+            "metadataDescriptorUrl": "https://login.microsoftonline.com/TENANT_ID/.well-known/openid-configuration",
+            "pkceEnabled": "true",
+            "authorizationUrl": "https://login.microsoftonline.com/TENANT_ID/oauth2/authorize",
+            "disableUserInfo": "false",
+            "logoutUrl": "https://login.microsoftonline.com/TENANT_ID/oauth2/logout",
+            "sendIdTokenOnLogout": "true",
+            "passMaxAge": "false"
+          }
+        }
+      ],
+      "components": {
+        "org.keycloak.userprofile.UserProfileProvider": [
+          {
+            "providerId": "declarative-user-profile",
+            "subComponents": {},
+            "config": {
+              "kc.user.profile.config": [
+                "{\"attributes\":[{\"name\":\"username\",\"displayName\":\"${username}\",\"validations\":{\"length\":{\"min\":3,\"max\":255},\"username-prohibited-characters\":{},\"up-username-not-idn-homograph\":{}},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"email\",\"displayName\":\"${email}\",\"validations\":{\"email\":{},\"length\":{\"max\":255}},\"required\":{\"roles\":[\"user\"]},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"firstName\",\"displayName\":\"${firstName}\",\"validations\":{\"length\":{\"max\":255},\"person-name-prohibited-characters\":{}},\"annotations\":{},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"lastName\",\"displayName\":\"${lastName}\",\"validations\":{\"length\":{\"max\":255},\"person-name-prohibited-characters\":{}},\"required\":{\"roles\":[\"user\"]},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"unityLocale\",\"displayName\":\"Locale\",\"validations\":{},\"annotations\":{},\"permissions\":{\"view\":[],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false}],\"groups\":[{\"name\":\"user-metadata\",\"displayHeader\":\"User metadata\",\"displayDescription\":\"Attributes, which refer to user metadata\"}],\"unmanagedAttributePolicy\":\"ENABLED\"}"
+              ]
+            }
+          }
+        ]
+      },
+      "accessTokenLifespan": 3600,
+      "ssoSessionIdleTimeout": 86400,
+      "ssoSessionMaxLifespan": 86400,
+      "offlineSessionIdleTimeout": 2592000,
+      "actionTokenGeneratedByAdminLifespan": 43200,
+      "oauth2DeviceCodeLifespan": 600,
+      "oauth2DevicePollingInterval": 5
+    }

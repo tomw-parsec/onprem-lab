@@ -1,0 +1,70 @@
+common-chart:
+  autoscaling:
+    enabled: false
+    maxReplicas: 10
+    minReplicas: 1
+  configMaps:
+    linksharing:
+      data:
+        ASPNETCORE_URLS: http://*:5000
+        NAMESPACE: uam-onprem
+        UCLINKS_LinkSharing__Domain: https://onprem.private-cloud-workshop-eu-west-2.transformation.unity.com/backend
+        UCLINKS_Redirection__AssetManagerDomainAndPath: https://onprem.private-cloud-workshop-eu-west-2.transformation.unity.com/home
+        UCLINKS_Redirection__Domain: onprem.private-cloud-workshop-eu-west-2.transformation.unity.com/backend
+        UCLINKS_Redis__ConfigurationOptions__AbortOnConnectFail: "true"
+        UCLINKS_Redis__ConfigurationOptions__Ssl: "false"
+  dbMigration:
+    args:
+      - LinkSharingService.dll
+      - --db-migration
+    command:
+      - dotnet
+    enabled: true
+    timeout: 30
+  deployment:
+    enabled: true
+    envFrom:
+      - configMapRef:
+          name: linksharing
+      - secretRef:
+          name: linksharing-external-secrets
+    livenessProbe:
+      httpGet:
+        path: /health
+        port: 5000
+    ports:
+      - containerPort: 5000
+        name: http
+        protocol: TCP
+    readinessProbe:
+      httpGet:
+        path: /health
+        port: 5000
+  disruptionBudget:
+    enabled: false
+  externalSecrets:
+    enabled: false
+  fullnameOverride: linksharing
+  image:
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/docker/dt-links
+    tag: 1.0.10-hardened
+  imagePullSecrets:
+    - name: ecr-regcred
+  resources:
+    limits:
+      cpu: 1
+      memory: 1Gi
+    requests:
+      cpu: 300m
+      memory: 200Mi
+  service:
+    enabled: true
+    ports:
+      - name: http
+        port: 5000
+        protocol: TCP
+  serviceAccount:
+    create: true
+    name: linksharing-sa
+  serviceMonitor:
+    enabled: false

@@ -1,0 +1,59 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: automation-progress-reporting-v2
+spec:
+  templates:
+    - name: progress-reporting
+      {{- if .Values.podSpecPatch }}
+      podSpecPatch: {{ toYaml .Values.podSpecPatch | indent 6 }} 
+      {{- end }}
+      inputs:
+        parameters:
+          - name: totalStepCount
+          - name: currentStepNumber
+          - name: job-id
+          - name: org-id
+          - name: pipeline-id
+          - name: workflowStatus
+            value: "{{`{{workflow.status}}`}}"
+          - name: step-uid
+            default: ""
+          - name: acquire-semaphore-id
+            default: ""
+          - name: release-semaphore-ids
+            default: '[]'
+      outputs: {}
+      {{- if .Values.nodeSelector }}
+      nodeSelector: {{ toYaml .Values.nodeSelector | nindent 8 }}
+      {{- end }}
+      metadata: {}
+      container:
+        name: report-progress
+        image: {{ .Values.automationPostStepExecutionImage }}
+        command:
+          - dotnet
+          - PostStepExecution.dll
+        args:
+          - |-
+            /PostStepExecutionOptions:RebusMessageList=[{
+              "Transport": "RabbitMQ",
+              "ConnectionString": "$(PROGRESS_REPORTING_SECRET_ENDPOINT)",
+              "MessageId": "{{`{{inputs.parameters.pipeline-id}}`}}-{{`{{inputs.parameters.job-id}}`}}",
+              "Message": "{\"JobProgressUpdate\": {\"Status\": \"{{`{{inputs.parameters.workflowStatus}}`}}\", \"EstimatedDuration\": {{`{{workflow.duration}}`}}, \"Progress\": \"{{`{{inputs.parameters.currentStepNumber}}`}}/{{`{{inputs.parameters.totalStepCount}}`}}\", \"OrganizationId\": \"{{`{{inputs.parameters.org-id}}`}}\", \"JobId\": \"{{`{{inputs.parameters.job-id}}`}}\", \"PipelineId\": \"{{`{{inputs.parameters.pipeline-id}}`}}\"}}",
+              "SessionId": "JobProgressUpdate",
+              "ContentType": "application/json",
+              "Version": "1.0",
+              "QueueName": "automation-workflow-progress-internal"
+            }]
+        env:
+          - name: PROGRESS_REPORTING_SECRET_ENDPOINT
+            valueFrom:
+              secretKeyRef:
+                name: automation-credentials
+                key: PROGRESS_REPORTING_CONNECTION_STRING
+        resources: {}
+      {{- if .Values.tolerations }}
+      tolerations: {{ toYaml .Values.tolerations | nindent 8 }}
+      {{- end }}
+  arguments: {}

@@ -1,0 +1,30 @@
+{{- if and .Values.clusterOperator.enabled .Values.clusterOperator.podMonitor.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: {{ include "rabbitmq-cluster-operator.fullname" . }}
+  labels:
+    {{- include "rabbitmq-cluster-operator.labels" . | nindent 4 }}
+    {{- with .Values.clusterOperator.podMonitor.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  {{- with .Values.clusterOperator.podMonitor.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  podMetricsEndpoints:
+  - port: {{ .Values.clusterOperator.podMonitor.port }}
+    {{- with .Values.clusterOperator.podMonitor.interval }}
+    interval: {{ . }}
+    {{- end }}
+    {{- with .Values.clusterOperator.podMonitor.scrapeTimeout }}
+    scrapeTimeout: {{ . }}
+    {{- end }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: rabbitmq-operator
+  namespaceSelector:
+    matchNames:
+    - {{ .Values.global.namespace | default .Release.Namespace }}
+{{- end }}

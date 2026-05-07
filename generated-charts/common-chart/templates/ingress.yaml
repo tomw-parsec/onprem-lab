@@ -1,0 +1,32 @@
+{{- range $key, $value := .Values.ingress }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $key }}
+  labels:
+    {{- include "cmp-helm-chart.labels" $ | nindent 4 }}
+  {{- with $value.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- with $value.finalizers }}
+  finalizers:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- if $value.tls }}
+  tls:
+    {{- range $value.tls }}
+    - hosts:
+        {{- range .hosts }}
+        - {{ . | quote }}
+        {{- end }}
+      secretName: {{ .secretName }}
+    {{- end }}
+  {{- end }}
+  rules:
+    {{- with $value.hosts }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+---
+{{- end }}

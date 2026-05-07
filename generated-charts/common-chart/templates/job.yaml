@@ -1,0 +1,55 @@
+{{- if .Values.job.enabled }}
+{{- $name := include "cmp-helm-chart.fullname" .}}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "cmp-helm-chart.fullname" . }}-{{ randAlphaNum 6 | lower }}
+  labels:
+    {{- include "cmp-helm-chart.labels" . | nindent 4 }}
+spec:
+  template:
+    metadata:
+      name: {{ include "cmp-helm-chart.fullname" . }}
+    spec:
+      restartPolicy: OnFailure
+      serviceAccountName: {{ include "cmp-helm-chart.serviceAccountName" . }}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: {{ $name }}
+          {{- if .Values.job.command }}
+          command:
+            {{- toYaml .Values.job.command | nindent 12 }}
+          {{- end }}
+          {{- with .Values.job.args }}
+          args:
+            {{- toYaml . | nindent 14 }}
+          {{- end }}
+          image: {{ include "cmp-helm-chart.image" . }}
+          imagePullPolicy: {{ include "cmp-helm-chart.imagePullPolicy" . }}
+          {{- with .Values.job.envFrom }}
+          envFrom:
+            {{- toYaml . | nindent 14 }}
+          {{- end }}
+          {{- with .Values.job.env }}
+          env:
+            {{- toYaml . | nindent 14 }}
+          {{- end }}
+        {{- if .Values.cloudSqlSidecar.enabled }}
+        {{- include "cmp-helm-chart.cloudSqlSidecar.container" . | nindent 8 }}
+        {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+{{- end  }}

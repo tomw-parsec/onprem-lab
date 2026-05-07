@@ -1,0 +1,154 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: status-update-tool-automation
+  labels:
+    automation/billable: 'false'
+    automation/job-id: placeholderAutomationJobId
+    automation/organization-id: placeholderAutomationOrgId
+    automation/pipeline-id: placeholderAutomationPipelineId
+    workflows.argoproj.io/creator: system-serviceaccount-argo-argo-server
+spec:
+  templates:
+    - name: usage-report
+      inputs:
+        parameters:
+          - name: job-id
+          - name: org-id
+          - name: template-id
+          - name: version
+      outputs: {}
+      {{- if .Values.nodeSelector }}
+      nodeSelector: {{ toYaml .Values.nodeSelector | nindent 8 }}
+      {{- end }}
+      metadata:
+        labels:
+          azure.workload.identity/use: 'true'
+      container:
+        name: service-bus-publisher
+        image: {{ .Values.serviceBusPublisherImage }}
+        command:
+          - echo
+          - "Usage report"
+        env:
+          - name: MESSAGEPUBLISHER_RebusConfig__ConnectionString
+            valueFrom:
+              secretKeyRef:
+                name: automation-credentials
+                key: SERVICE_BUS_CONNECTION_STRING
+          - name: MESSAGEPUBLISHER_RebusConfig__TransportType
+            value: RabbitMQ
+        resources: {}
+      {{- if .Values.tolerations }}
+      tolerations: {{ toYaml .Values.tolerations | nindent 8 }}
+      {{- end }}
+    - name: progress-update
+      inputs:
+        parameters:
+          - name: job-id
+          - name: org-id
+      outputs: {}
+      {{- if .Values.nodeSelector }}
+      nodeSelector: {{ toYaml .Values.nodeSelector | nindent 8 }}
+      {{- end }}
+      metadata: {}
+      container:
+        name: progress-update-publisher
+        image: {{ .Values.automationAmGrpcPublisherImage }}
+        command:
+          - dotnet
+          - AMGrpcPublisher.dll
+        args:
+          - >-
+            /AMGrpcConfig:JobProgressMessage:OrganizationId={{`{{inputs.parameters.org-id}}`}}
+          - /AMGrpcConfig:JobProgressMessage:JobId={{`{{inputs.parameters.job-id}}`}}
+          - /AMGrpcConfig:JobProgressMessage:Status=Failed
+          - /AMGrpcConfig:JobProgressMessage:Progress=99
+          - /AMGrpcConfig:JobProgressMessage:UploadOutput="EMPTY"
+        resources: {}
+      {{- if .Values.tolerations }}
+      tolerations: {{ toYaml .Values.tolerations | nindent 8 }}
+      {{- end }}
+    - name: progress-reporting-automation
+      inputs:
+        parameters:
+          - name: totalStepCount
+          - name: currentStepNumber
+          - name: job-id
+          - name: org-id
+          - name: pipeline-id
+      outputs: {}
+      {{- if .Values.nodeSelector }}
+      nodeSelector: {{ toYaml .Values.nodeSelector | nindent 8 }}
+      {{- end }}
+      metadata: {}
+      container:
+        name: report-progress
+        image: {{ .Values.automationPostStepExecutionImage }}
+        command:
+          - dotnet
+          - PostStepExecution.dll
+        args:
+          - |-
+            /PostStepExecutionOptions:RebusMessageList=[{
+              "Transport": "RabbitMQ",
+              "ConnectionString": "$(PROGRESS_REPORTING_SECRET_ENDPOINT)",
+              "MessageId": "{{`{{inputs.parameters.pipeline-id}}`}}-{{`{{inputs.parameters.job-id}}`}}",
+              "Message": "{\"JobProgressUpdate\": {\"Status\": \"{{`{{workflow.status}}`}}\", \"EstimatedDuration\": {{`{{workflow.duration}}`}}, \"Progress\": \"{{`{{inputs.parameters.currentStepNumber}}`}}/{{`{{inputs.parameters.totalStepCount}}`}}\", \"OrganizationId\": \"{{`{{inputs.parameters.org-id}}`}}\", \"JobId\": \"{{`{{inputs.parameters.job-id}}`}}\", \"PipelineId\": \"{{`{{inputs.parameters.pipeline-id}}`}}\"}}",
+              "SessionId": "JobProgressUpdate",
+              "ContentType": "application/json",
+              "Version": "1.0",
+              "QueueName": "automation-workflow-progress-internal"
+            }]
+        env:
+          - name: PROGRESS_REPORTING_SECRET_ENDPOINT
+            valueFrom:
+              secretKeyRef:
+                name: automation-credentials
+                key: PROGRESS_REPORTING_CONNECTION_STRING
+        resources: {}
+      {{- if .Values.tolerations }}
+      tolerations: {{ toYaml .Values.tolerations | nindent 8 }}
+      {{- end }}
+    - name: update-status
+      inputs: {}
+      outputs: {}
+      metadata: {}
+      dag:
+        tasks:
+          - name: usage-report-task-automation
+            template: usage-report
+            arguments:
+              parameters:
+                - name: job-id
+                  value: '{{`{{workflow.labels.automation/job-id}}`}}'
+                - name: org-id
+                  value: '{{`{{workflow.labels.automation/organization-id}}`}}'
+                - name: template-id
+                  value: '{{`{{workflow.labels.automation/pipeline-id}}`}}'
+                - name: version
+                  value: '2'
+          - name: progress-update-task
+            template: progress-update
+            arguments:
+              parameters:
+                - name: job-id
+                  value: '{{`{{workflow.labels.automation/job-id}}`}}'
+                - name: org-id
+                  value: '{{`{{workflow.labels.automation/organization-id}}`}}'
+            when: '{{`{{workflow.status}}`}} == Failed'
+          - name: progress-update-task-automation
+            template: progress-reporting-automation
+            arguments:
+              parameters:
+                - name: totalStepCount
+                  value: '100'
+                - name: currentStepNumber
+                  value: '100'
+                - name: job-id
+                  value: '{{`{{workflow.labels.automation/job-id}}`}}'
+                - name: org-id
+                  value: '{{`{{workflow.labels.automation/organization-id}}`}}'
+                - name: pipeline-id
+                  value: '{{`{{workflow.labels.automation/pipeline-id}}`}}'
+  arguments: {}

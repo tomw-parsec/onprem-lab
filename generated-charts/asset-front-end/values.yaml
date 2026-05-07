@@ -1,0 +1,68 @@
+common-chart:
+  autoscaling:
+    enabled: true
+    maxReplicas: 10
+    metrics:
+      - resource:
+          name: cpu
+          target:
+            averageUtilization: 90
+            type: Utilization
+        type: Resource
+      - resource:
+          name: memory
+          target:
+            averageUtilization: 90
+            type: Utilization
+        type: Resource
+    minReplicas: 1
+  configMaps:
+    asset-front-end:
+      data:
+        API_FQDN: onprem.private-cloud-workshop-eu-west-2.transformation.unity.com
+        AUTH_FQDN: onprem.private-cloud-workshop-eu-west-2.transformation.unity.com
+        AllowedHosts: '*'
+        FQDN_SET: "True"
+        PORT: 8080
+        TOKEN_FQDN: onprem.private-cloud-workshop-eu-west-2.transformation.unity.com
+  deployment:
+    enabled: true
+    envFrom:
+      - configMapRef:
+          name: asset-front-end
+    livenessProbe:
+      httpGet:
+        path: /home
+        port: 8080
+    ports:
+      - containerPort: 8080
+        name: http
+        protocol: TCP
+    readinessProbe:
+      httpGet:
+        path: /home
+        port: 8080
+  disruptionBudget:
+    enabled: true
+    minAvailable: 1
+  fullnameOverride: asset-front-end
+  image:
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/docker/asset-front-end
+    tag: 1.0.330-hardened
+  imagePullSecrets:
+    - name: ecr-regcred
+  resources:
+    limits:
+      memory: 1Gi
+    requests:
+      cpu: 100m
+      memory: 1Gi
+  service:
+    enabled: true
+    ports:
+      - name: http
+        port: 8080
+        protocol: TCP
+  serviceAccount:
+    create: true
+    name: asset-front-end

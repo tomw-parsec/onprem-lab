@@ -1,0 +1,33 @@
+{{- if .Values.roleBinding.create -}}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+{{- with .Values.roleBinding }}
+metadata:
+  name: {{ required "roleBinding.name must be provided" .name }}
+  labels:
+    {{- include "cmp-helm-chart.labels" $ | nindent 4 }}
+  annotations:
+  {{- range $key, $val := .annotations }}
+    {{ $key }}: {{ $val | quote }}
+  {{- end }}
+subjects:
+  {{- if not .subjects -}}
+  {{- fail "roleBinding.subjects must be provided" }}
+  {{- end }}
+
+  {{- range $index, $key := .subjects }}
+  - kind: {{ required "roleBinding.subjects.kind must be present in all the subjects items" $key.kind }}
+    name: {{ required "roleBinding.subjects.name must be present in all the subjects items" $key.name }}
+    {{- with $key.apiGroup }}
+    apiGroup: {{ .}}
+    {{- end }}
+  {{- end }}
+roleRef:
+  {{- if not .roleRef -}}
+  {{- fail "roleBinding.roleRef must be provided" }}
+  {{- end }}
+  kind: {{ required "roleBinding.roleRef.kind must be provided" .roleRef.kind }}
+  name: {{ required "roleBinding.roleRef.name must be provided" .roleRef.name }}
+  apiGroup: {{ required "roleBinding.roleRef.apiGroup must be provided" .roleRef.apiGroup }}
+{{- end }}
+{{- end }}

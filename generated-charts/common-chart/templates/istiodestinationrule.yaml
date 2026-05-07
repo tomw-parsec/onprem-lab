@@ -1,0 +1,26 @@
+﻿{{- if .Values.istio.destinationRule.enabled}}
+{{- $name := include "cmp-helm-chart.fullname" .}}
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+    name: {{ $name }}-destinationrule
+    namespace: {{ .Release.Namespace }}
+    labels:
+      {{- include "cmp-helm-chart.labels" . | nindent 4 }}
+spec:
+    host: {{ $name }}.{{ .Release.Namespace }}.svc.cluster.local
+    subsets:
+      {{- with .Values.istio.destinationRule.subsets }}
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
+    trafficPolicy:
+    {{- if .Values.istio.destinationRule.trafficPolicy.tls.mode}}
+      tls:
+        mode: {{ .Values.istio.destinationRule.trafficPolicy.tls.mode}}
+    {{- end}}
+    {{- if .Values.istio.destinationRule.trafficPolicy.upgradeToHttp2}}
+      connectionPool:
+        http:
+          h2UpgradePolicy: UPGRADE
+    {{- end}}
+{{- end}}

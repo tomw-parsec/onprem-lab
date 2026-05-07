@@ -1,0 +1,146 @@
+name: higher-tier-optimize-and-convert
+annotations:
+  supported_import_formats: '*.3dm *.3ds *.3dxml *.asm.* *.catpart *.catproduct *.cgr *.dae *.dwg *.dxf *.fbx *.gds *.glb *.gltf *.iam *.ifc *.iges *.igs *.ipt *.jt *.neu.* *.nwc *.nwd *.obj *.par *.plmxml *.prc *.prt.* *.psm *.pvs *.pvz *.pwd *.pxz *.rfa *.rvm *.rvt *.sab *.sat *.sldasm *.sldprt *.step *.stepx *.stepz *.stl *.stp *.stpx *.stpxz *.stpz *.u3d *.usd *.usda *.usdc *.usdz *.vda *.vrml *.wrl *.xas.* *.xpr.*'
+  supported_export_formats: '*.pxz *.fbx *.3dxml *.dae *.stl *.jt *.obj *.gltf *.glb *.usdz *.usda *.usdc *.wrl *.vrml *.prc *.pdf'
+spec:
+  name: higher-tier-optimize-and-convert
+  priority: 30
+  storage_size: 0
+  timeout_minutes: 30
+  parameters:
+    - name: projectId
+      required: true
+      type: str
+      description: the project Id
+      metadata:
+        picker: assetManagerProjectPicker
+    - name: assetId
+      required: true
+      type: str
+      description: the asset Id
+      metadata:
+        picker: assetManagerAssetPicker
+        projectField: projectId
+    - name: assetVersionId
+      required: true
+      type: str
+      description: the asset version Id
+      metadata:
+        picker: assetManagerVersionPicker
+        projectField: projectId
+        assetField: assetId
+    - name: inputDatasetId
+      required: true
+      type: str
+      description: the input dataset Id
+      metadata:
+        picker: assetManagerDatasetPicker
+        projectField: projectId
+        versionField: assetVersionId
+        assetField: assetId
+    - name: outputDatasetId
+      required: true
+      type: str
+      description: the output dataset Id
+      metadata:
+        picker: assetManagerDatasetPicker
+        projectField: projectId
+        versionField: assetVersionId
+        assetField: assetId
+    - name: inputFileList
+      description: List of files to process (JSON fromat)
+      type: list
+      required: false
+      defaultValue: ""
+      metadata:
+        picker: assetManagerFilePicker
+        projectField: projectId
+        versionField: assetVersionId
+        assetField: assetId
+        datasetField: inputDatasetId
+    - name: exportFormats
+      description: List of export file extensions to use for the 3d output file (JSON format)
+      type: list
+      required: false
+      defaultValue: "[\"glb\"]"
+    - name: outputFileName
+      description: Output filename (without extension) to use for the 3d output file
+      type: str
+      required: false
+      defaultValue: "output"
+    - name: strategy
+      description: Strategy to decimate the 3d file between ratio or triangleCount
+      type: str
+      required: false
+      defaultValue: "ratio"
+    - name: target
+      description: Target triangle count or ratio for the output 3d file
+      type: int
+      required: false
+      defaultValue: 50
+    - name: mergeOptimization
+      description: Enable scene structure optimization
+      type: bool
+      required: false
+      defaultValue: false
+    - name: meshCleaning
+      description: Enable optimizations that will remove objects
+      type: bool
+      required: false
+      defaultValue: false
+    - name: outputBasedOnVersionId
+      description: Output Dataset Version Id to base the new output dataset version on
+      type: str
+      required: false
+      defaultValue: ""
+    - name: separateOutputsByFolder
+      description: Enable the folder creation for each output chosen
+      type: bool
+      required: false
+      defaultValue: false
+  steps:
+    - name: download
+      action:
+        id: app.assetmanager.download_shared_mount
+        arguments:
+          destinationPath: inputs
+          projectId: '{{projectId}}'
+          assetId: '{{assetId}}'
+          assetVersionId: '{{assetVersionId}}'
+          datasetId: '{{inputDatasetId}}'
+    - name: optimize-and-convert
+      resources:
+        requests:
+          cpu: 2
+          nvidia.com/gpu: 1
+        limits:
+          cpu: 2
+          nvidia.com/gpu: 1
+      template:
+        name: asset-manager-higher-tier-optimize-and-convert
+        depends: download
+        entrypoint: "main"
+        arguments:
+          inputDatasetId: "{{inputDatasetId}}"
+          inputFileList: "{{inputFileList}}"
+          outputFolder: "."
+          outputFileExtList: "{{exportFormats}}"
+          outputFilenameNoExtension: "{{outputFileName}}"
+          polygonTargetStrategy: "{{strategy}}"
+          polygonTargetRatioOrTriangleCount: "{{target}}"
+          doMerge: "{{mergeOptimization}}"
+          doDeleteObjects: "{{meshCleaning}}"
+          separateOutputsByFolder: "{{separateOutputsByFolder}}"
+    - name: upload
+      depends: optimize-and-convert
+      action:
+        id: app.assetmanager.upload_shared_mount
+        arguments:
+          sourcePath: out
+          projectId: '{{projectId}}'
+          assetId: '{{assetId}}'
+          assetVersionId: '{{assetVersionId}}'
+          datasetId: '{{outputDatasetId}}'
+          outputBasedOnVersionId: '{{outputBasedOnVersionId}}'
+          sendAMGrpcSuccess: true
+          setOutputDatasetTag: false

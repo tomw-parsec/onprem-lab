@@ -1,0 +1,99 @@
+{{- if .Values.cronJob.enabled }}
+{{- $name := include "cmp-helm-chart.fullname" .}}
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "cmp-helm-chart.fullname" . }}
+  labels:
+    {{- include "cmp-helm-chart.labels" . | nindent 4 }}
+spec:
+  schedule: {{ required "cronJob.schedule must be provided" .Values.cronJob.schedule | quote }}
+  {{- with .Values.cronJob.concurrencyPolicy }}
+    {{- if not (or (eq . "Allow") (eq . "Forbid") (eq . "Replace")) -}}
+      {{- fail "cronJob.concurrencyPolicy must be one of the following values: Allow, Forbid, Replace" }}
+    {{- end }}
+  {{- end }}
+  concurrencyPolicy: {{ .Values.cronJob.concurrencyPolicy | default "Allow" }}
+  jobTemplate:
+    {{- if .Values.podAnnotations }}
+    metadata:
+      annotations:
+        {{- toYaml .Values.podAnnotations | nindent 8 }}
+    {{- end }}
+    spec:
+      template:
+        spec:
+          {{- with .Values.imagePullSecrets }}
+          imagePullSecrets:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.cronJob.initContainers }}
+          initContainers:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.cronJob.restartPolicy }}
+            {{- if not (or (eq . "OnFailure") (eq . "Never")) -}}
+              {{- fail "cronJob.restartPolicy must be one of the following values: OnFailure, Never" }}
+            {{- end }}
+          {{- end }}
+          restartPolicy: {{ required "cronJob.restartPolicy must be provided" .Values.cronJob.restartPolicy }}
+          containers:
+            - name: {{ $name }}
+            {{- with .Values.cronJob.args }}
+              args:
+                {{- toYaml . | nindent 14 }}
+                {{- end }}
+              image: {{ include "cmp-helm-chart.image" . }}
+              imagePullPolicy: {{ include "cmp-helm-chart.imagePullPolicy" . }}
+              {{- with .Values.cronJob.envFrom }}
+              envFrom:
+                {{- toYaml . | nindent 14 }}
+              {{- end }}
+              {{- with .Values.cronJob.env }}
+              env:
+                {{- toYaml . | nindent 14 }}
+              {{- end }}
+              {{- with .Values.cronJob.volumeMounts }}
+              volumeMounts:
+                {{- toYaml . | nindent 14 }}
+              {{- end }}
+              {{- with .Values.cronJob.livenessProbe }}
+              livenessProbe:
+                {{- toYaml . | nindent 14 }}
+              {{- end }}
+              {{- with .Values.cronJob.readinessProbe }}
+              readinessProbe:
+                {{- toYaml . | nindent 16 }}
+              {{- end }}
+              resources:
+                {{- toYaml .Values.resources | nindent 16 }}
+        {{- if .Values.sidecarContainers.enabled }}
+          {{- toYaml .Values.sidecarContainers.containers | nindent 12 }}
+        {{- end }}
+        {{- if .Values.cloudSqlSidecar.enabled }}
+        {{- include "cmp-helm-chart.cloudSqlSidecar.container" . | nindent 12 }}
+        {{- end }}
+          {{- with .Values.volumes }}
+          volumes:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+            {{- if .Values.cloudSqlSidecar.enabled }}
+            {{- include "cmp-helm-chart.cloudSqlSidecar.volume" . | nindent 12 }}
+            {{- end }}
+          {{- with .Values.nodeSelector }}
+          nodeSelector:
+          {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.hostname }}
+          hostname:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.affinity }}
+          affinity:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.tolerations }}
+          tolerations:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+{{- end  }}

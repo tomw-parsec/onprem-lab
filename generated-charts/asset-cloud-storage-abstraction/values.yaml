@@ -1,0 +1,114 @@
+common-chart:
+  autoscaling:
+    enabled: true
+    maxReplicas: 10
+    metrics:
+      - resource:
+          name: cpu
+          target:
+            averageUtilization: 90
+            type: Utilization
+        type: Resource
+      - resource:
+          name: memory
+          target:
+            averageUtilization: 90
+            type: Utilization
+        type: Resource
+    minReplicas: 1
+  configMaps:
+    asset-cloud-storage-abstraction:
+      data:
+        ActiveVersionsMongoDbSettings__CollectionName: AssetStorage
+        ActiveVersionsMongoDbSettings__DatabaseName: ActiveVersions
+        AllowedHosts: '*'
+        AssetStorageDataAccessMigrationsSettings__Implementation: MongoDb
+        AssetStorageMongoDbDataAccessSettings__MaxConnections: "4"
+        AssetStorageMongoDbDataAccessSettings__WaitQueueSize: "10000"
+        DataAccessSettings__Implementation: MongoDb
+        DefaultStorageRestSettings__BaseUrl: http://workspace:5000
+        DefaultStorageRestSettings__DefaultHttpVersion: "1.1"
+        DefaultStorageRestSettings__DefaultTokenDurationMilliseconds: "60000"
+        DefaultStorageRestSettings__KeySize: "4096"
+        DefaultStorageRestSettings__MaxNumberOfRetries: "3"
+        DefaultStorageRestSettings__PrivateKeyPath: /mnt/dt-storage/storage-key.pem
+        DefaultStorageRestSettings__TokenUserId: amc_0000000000000
+        DefaultStorageSettings__Implementation: Rest
+        ELASTIC_APM_ENABLED: "false"
+        EventProcessingRabbitMqSettings__HostName: rabbitmq-asset-solutions
+        EventProcessingRabbitMqSettings__Port: "5672"
+        EventProcessingSettings__Implementation: RabbitMQ
+        Kestrel__EndPoints__Http1__Protocols: Http1
+        Kestrel__EndPoints__Http1__Url: http://0.0.0.0:9029
+        Kestrel__EndPoints__Http2__Protocols: Http2
+        Kestrel__EndPoints__Http2__Url: http://0.0.0.0:8029
+        MigrationsReportingMongoDbDataAccessSettings__DatabaseName: ProgressReporting
+        MigrationsReportingSettings__Implementation: MongoDb
+        MongoDbDataAccessSettings__CollectionName: ChangeSets
+        MongoDbDataAccessSettings__DatabaseName: PlasticStorage
+        NAMESPACE: uam-onprem
+        Serilog__MinimumLevel__Default: Information
+        Serilog__Using: Serilog.Sinks.Console
+        ServiceActiveVersionsSettings__Implementation: MongoDb
+        StorageAbstractionApplicationSettings__Implementation: Plastic
+  deployment:
+    enabled: true
+    envFrom:
+      - secretRef:
+          name: asset-cloud-storage-abstraction
+      - configMapRef:
+          name: asset-cloud-storage-abstraction
+    livenessProbe:
+      httpGet:
+        path: /health
+        port: 9029
+    ports:
+      - containerPort: 9029
+        name: http
+        protocol: TCP
+      - containerPort: 8029
+        name: grpc
+        protocol: TCP
+    readinessProbe:
+      httpGet:
+        path: /health
+        port: 9029
+    volumeMounts:
+      - mountPath: /mnt/dt-storage/storage-key.pem
+        name: storage-key
+        readOnly: true
+        subPath: storage-key.pem
+  disruptionBudget:
+    enabled: true
+    minAvailable: 1
+  externalSecrets:
+    enabled: false
+  fullnameOverride: asset-cloud-storage-abstraction
+  image:
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/asset-cloud-storage-abstraction
+    tag: 2026.14.1598-hardened
+  imagePullSecrets:
+    - name: ecr-regcred
+  resources:
+    limits:
+      memory: 500Mi
+    requests:
+      cpu: 100m
+      memory: 500Mi
+  service:
+    enabled: true
+    ports:
+      - name: http
+        port: 9029
+        protocol: TCP
+      - name: grpc
+        port: 8029
+        protocol: TCP
+  serviceAccount:
+    create: true
+    name: asset-cloud-storage-abstraction
+  volumes:
+    - name: storage-key
+      secret:
+        defaultMode: 420
+        secretName: asset-cloud-storage-abstraction

@@ -1,0 +1,70 @@
+affinity: {}
+auth:
+  aclConfig: "# Users and permissions can be defined here\n# Example:\n# user default off\n# user default on >defaultpassword ~*  &* +@all \n"
+  enabled: false
+dataStorage:
+  accessModes:
+    - ReadWriteOnce
+  annotations: {}
+  className: ""
+  enabled: false
+  keepPvc: false
+  labels: {}
+  persistentVolumeClaimName: ""
+  requestedSize: ""
+  volumeName: valkey-data
+deploymentStrategy: RollingUpdate
+env: {}
+extraSecretValkeyConfigs: false
+extraStorage: []
+extraValkeyConfigs: []
+extraValkeySecrets:
+  - mountPath: /secrets
+    name: valkey-users
+fullnameOverride: ""
+image:
+  pullPolicy: IfNotPresent
+  repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/valkey/valkey
+  tag: 8.1.4
+imagePullSecrets:
+  - name: ecr-regcred
+initResources: {}
+metrics:
+  enabled: false
+  exporter:
+    extraExporterSecrets: []
+nameOverride: ""
+networkPolicy: {}
+nodeSelector: {}
+podAnnotations: {}
+podLabels: {}
+podSecurityContext:
+  fsGroup: 1000
+  runAsGroup: 1000
+  runAsUser: 1000
+  seccompProfile:
+    type: RuntimeDefault
+replicaCount: 1
+resources: {}
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
+  runAsUser: 1000
+service:
+  annotations: {}
+  port: 6379
+  type: ClusterIP
+serviceAccount:
+  annotations: {}
+  automount: false
+  create: true
+  name: ""
+tolerations: []
+topologySpreadConstraints: {}
+valkeyConfig: |
+  aclfile /secrets/users.acl
+valkeyLogLevel: notice

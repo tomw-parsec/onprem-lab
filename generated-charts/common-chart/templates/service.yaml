@@ -1,0 +1,27 @@
+{{- if .Values.service.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "cmp-helm-chart.fullname" . }}
+  labels:
+    {{- include "cmp-helm-chart.labels" . | nindent 4 }}
+  {{- if .Values.service.annotations }}
+  annotations:
+  {{- range $key, $val := .Values.service.annotations }}
+    {{ $key }}: {{ $val | quote }}
+  {{- end }}
+  {{- end }}
+spec:
+  {{- with .Values.service.type }}
+    {{- if not (or (eq . "ClusterIP") (eq . "NodePort") (eq . "LoadBalancer") (eq . "ExternalName")) -}}
+      {{- fail "service.type must be one of the following values: ClusterIP, NodePort, LoadBalancer or ExternalName" }}
+    {{- end }}
+  {{- end }}
+  type: {{ required "service.type must be provided" .Values.service.type }}
+  {{- with .Values.service.ports }}
+  ports:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  selector:
+    {{- include "cmp-helm-chart.selectorLabels" . | nindent 4 }}
+{{- end  }}

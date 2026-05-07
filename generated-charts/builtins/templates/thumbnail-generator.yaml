@@ -1,0 +1,225 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: built-in-thumbnail-generator
+  labels:
+    workflow-engine/job-id: legacyJobId
+    workflow-engine/organization-id: placeholderOrgId
+    workflow-engine/template-id: placeholderTemplateId
+spec:
+  templates:
+    - name: main
+      inputs:
+        parameters:
+          - name: inputDatasetId
+          - name: inputDatasetVersionId
+          - name: outputDatasetId
+          - name: useEnvLight
+          - name: resolution
+          - name: inputFileList
+          - name: customEnvLight
+          - name: envLightRotation
+          - name: views
+          - name: outputFolder
+          - name: outputPrefix
+          - name: outputSuffix
+          - name: outputFileExt
+          - name: turntableNbFrames
+          - name: turntableSaveAsIndividualImages
+          - name: turntableSaveAsImageStripe
+          - name: turntableSaveAsAnimation
+          - name: backgroundColorRGBA
+          - name: forceConvertZUpToYUp
+          - name: outputBasedOnVersionId
+      outputs:
+        parameters:
+          - name: upload-results
+            valueFrom:
+              path: /workspace/workspace-index-upload.json
+      metadata: {}
+      containerSet:
+        containers:
+          - name: download-dataset
+            image: {{ .Values.storageToolImage }}
+            command:
+              - dotnet
+              - StorageTool.dll
+            args:
+              - /Mode=download
+              - /Host={{ .Values.workspaceServiceHost }}
+              - /DataSetId={{ "{{" }}inputs.parameters.inputDatasetId{{ "}}" }}
+              - /DataSetVersionId={{ "{{" }}inputs.parameters.inputDatasetVersionId{{ "}}" }}
+              - /SourcePath=/workspace/inputs
+            resources: {}
+          - name: thumbnail-generator
+            image: {{ .Values.pixyzImage }}
+            command:
+              - /opt/entrypoint.sh
+            args:
+              - /scripts/thumbnail_generator.py
+              - '--useEnvLight'
+              - '{{ "{{" }}inputs.parameters.useEnvLight{{ "}}" }}'
+              - '--resolution'
+              - '{{ "{{" }}inputs.parameters.resolution{{ "}}" }}'
+              - '--inputFileList'
+              - '{{ "{{" }}inputs.parameters.inputFileList{{ "}}" }}'
+              - '--customEnvLight'
+              - '{{ "{{" }}inputs.parameters.customEnvLight{{ "}}" }}'
+              - '--envLightRotation'
+              - '{{ "{{" }}inputs.parameters.envLightRotation{{ "}}" }}'
+              - '--views'
+              - '{{ "{{" }}inputs.parameters.views{{ "}}" }}'
+              - '--outputFolder'
+              - '{{ "{{" }}inputs.parameters.outputFolder{{ "}}" }}'
+              - '--outputPrefix'
+              - '{{ "{{" }}inputs.parameters.outputPrefix{{ "}}" }}'
+              - '--outputSuffix'
+              - '{{ "{{" }}inputs.parameters.outputSuffix{{ "}}" }}'
+              - '--outputFileExt'
+              - '{{ "{{" }}inputs.parameters.outputFileExt{{ "}}" }}'
+              - '--turntableNbFrames'
+              - '{{ "{{" }}inputs.parameters.turntableNbFrames{{ "}}" }}'
+              - '--turntableSaveAsIndividualImages'
+              - '{{ "{{" }}inputs.parameters.turntableSaveAsIndividualImages{{ "}}" }}'
+              - '--turntableSaveAsImageStripe'
+              - '{{ "{{" }}inputs.parameters.turntableSaveAsImageStripe{{ "}}" }}'
+              - '--turntableSaveAsAnimation'
+              - '{{ "{{" }}inputs.parameters.turntableSaveAsAnimation{{ "}}" }}'
+              - '--backgroundColorRGBA'
+              - '{{ "{{" }}inputs.parameters.backgroundColorRGBA{{ "}}" }}'
+              - '--forceConvertZUpToYUp'
+              - '{{ "{{" }}inputs.parameters.forceConvertZUpToYUp{{ "}}" }}'
+            env:
+              - name: DISPLAY
+                value: ':0'
+            dependencies:
+              - download-dataset
+          - name: upload-dataset
+            image: {{ .Values.storageToolImage }}
+            env:
+              - name: STORAGETOOL_AssetManagerClient__IngestorServiceAddress
+                value: {{ .Values.assetCloudIngestorHost }}
+              - name: STORAGETOOL_AssetManagerClient__OrganizationManagementServiceAddress
+                value: {{ .Values.assetCloudOrganizationManagementHost }}
+              - name: STORAGETOOL_AssetManagerClient__WorkflowTriggerServiceAddress
+                value: {{ .Values.assetCloudWorkflowTriggerHost }}
+            command:
+              - dotnet
+              - StorageTool.dll
+            args:
+              - /Mode=upload
+              - /Host={{ .Values.workspaceServiceHost }}
+              - /DataSetId={{ "{{" }}inputs.parameters.outputDatasetId{{ "}}" }}
+              - /SourcePath=/workspace/out
+              - /ArtifactFilePath=/workspace/workspace-index-upload.json
+              - /DataSetSourceVersionId={{ "{{" }}inputs.parameters.outputBasedOnVersionId{{ "}}" }}
+            resources: {}
+            dependencies:
+              - thumbnail-generator
+          - name: main
+            image: {{ .Values.amGrpcPublisherImage }}
+            env:
+              - name: AM_GRPC_PUBLISHER_AssetManagerClient__IngestorServiceAddress
+                value: {{ .Values.assetCloudIngestorHost }}
+              - name: AM_GRPC_PUBLISHER_AssetManagerClient__OrganizationManagementServiceAddress
+                value: {{ .Values.assetCloudOrganizationManagementHost }}
+              - name: AM_GRPC_PUBLISHER_AssetManagerClient__WorkflowTriggerServiceAddress
+                value: {{ .Values.assetCloudWorkflowTriggerHost }}
+            command:
+              - dotnet
+              - AMGrpcPublisher.dll
+            args:
+              - >-
+                /AMGrpcConfig:JobProgressMessage:OrganizationId={{ "{{" }}workflow.labels.workflow-engine/organization-id{{ "}}" }}
+              - >-
+                /AMGrpcConfig:JobProgressMessage:JobId={{ "{{" }}workflow.labels.workflow-engine/job-id{{ "}}" }}
+              - /AMGrpcConfig:JobProgressMessage:Status=Succeeded
+              - /AMGrpcConfig:JobProgressMessage:Progress=100
+              - >-
+                /AMGrpcConfig:JobProgressMessage:UploadOutput=/workspace/workspace-index-upload.json
+            resources: {}
+            dependencies:
+              - upload-dataset
+        volumeMounts:
+          - name: pixyz-scripts
+            mountPath: /scripts
+          - name: workspace
+            mountPath: /workspace
+          - name: pixyz-license
+            mountPath: /usr/share/PixyzSDK/licenses
+          - name: x11unix
+            mountPath: /tmp/.X11-unix
+          - name: appconfig
+            mountPath: /var/run/appconfig
+          - name: nvidia
+            mountPath: /usr/local/nvidia
+      volumes:
+        - name: workspace
+          emptyDir: {}
+        - name: pixyz-scripts
+          configMap:
+            name: pixyz-scripts
+        - name: pixyz-license
+          secret:
+            secretName: pixyz-license
+        - name: x11unix
+          hostPath:
+            path: /tmp/.X11-unix
+        - name: appconfig
+          hostPath:
+            path: /var/run/appconfig/
+        - name: nvidia
+          hostPath:
+            path: /mnt/stateful_partition/home/kubernetes/bin/nvidia
+      retryStrategy:
+        limit: '3'
+        retryPolicy: Always
+  entrypoint: main
+  workflowMetadata:
+    labelsFrom:
+      id:
+        expression: workflow.parameters.inputDatasetId
+      version:
+        expression: workflow.parameters.inputDatasetVersionId
+  arguments:
+    parameters:
+      - name: inputDatasetId
+        value: ''
+      - name: inputDatasetVersionId
+        value: ''
+      - name: outputDatasetId
+        value: ''
+      - name: useEnvLight
+        value: '1'
+      - name: resolution
+        value: '1024 1024'
+      - name: inputFileList
+        value: ''
+      - name: customEnvLight
+        value: ''
+      - name: envLightRotation
+        value: '81'
+      - name: views
+        value: 'front left top persFrontLeftTop'
+      - name: outputFolder
+        value: '.'
+      - name: outputPrefix
+        value: 'preview'
+      - name: outputSuffix
+        value: ''
+      - name: outputFileExt
+        value: 'png'
+      - name: turntableNbFrames
+        value: '0'
+      - name: turntableSaveAsIndividualImages
+        value: '0'
+      - name: turntableSaveAsImageStripe
+        value: '0'
+      - name: turntableSaveAsAnimation
+        value: '1'
+      - name: outputBasedOnVersionId
+        value: ''
+      - name: backgroundColorRGBA
+        value: ''
+      - name: forceConvertZUpToYUp
+        value: '0'

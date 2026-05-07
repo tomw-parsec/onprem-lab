@@ -1,0 +1,94 @@
+{
+  "name": "asset-manager-asset-created",
+  "active": true,
+  "preferenceSettings": {
+    "email": true,
+    "sms": true,
+    "in_app": true,
+    "chat": true,
+    "push": true
+  },
+  "tags": [],
+  "triggers": [
+    {
+      "type": "event",
+      "identifier": "asset-manager-asset-created",
+      "variables": [
+        {
+          "name": "projectUrl",
+          "type": "String"
+        },
+        {
+          "name": "projectName",
+          "type": "String"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "metadata": {
+        "timed": {
+          "weekDays": [],
+          "monthDays": []
+        },
+        "amount": 1,
+        "unit": "minutes",
+        "digestKey": "projectName",
+        "type": "regular",
+        "backoffAmount": null,
+        "backoff": false
+      },
+      "active": true,
+      "shouldStopOnFail": false,
+      "name": "Digest",
+      "filters": [],
+      "template": {
+        "type": "digest",
+        "active": true,
+        "subject": "",
+        "variables": [],
+        "content": "",
+        "contentType": "editor"
+      }
+    },
+    {
+      "metadata": {
+        "timed": {
+          "weekDays": [],
+          "monthDays": []
+        }
+      },
+      "active": true,
+      "shouldStopOnFail": false,
+      "filters": [
+        {
+          "children": []
+        }
+      ],
+      "template": {
+        "cta": {
+          "data": {
+            "url": "{{projectUrl}}"
+          },
+          "type": "redirect"
+        },
+        "actor": {
+          "type": "none",
+          "data": null
+        },
+        "type": "in_app",
+        "active": true,
+        "content": "{{#equals step.total_count 1}}\n        {{#each step.events}}\n                {{#if collectionPath}}\n                    User '{{userName}}' has created the new asset '{{assetName}}' in the collection '{{collectionPath}}' in the project '{{projectName}}'.\n                {{else}}\n                    User '{{userName}}' has created the new asset '{{assetName}}' in the project '{{projectName}}'.\n                {{/if}}\n        {{/each}}\n{{else}}\n        {{ step.total_count }} assets were created in the project '{{projectName}}'.\n{{/equals}}",
+        "contentType": "editor",
+        "variables": [
+          {
+            "name": "projectUrl",
+            "type": "String",
+            "required": false
+          }
+        ]
+      }
+    }
+  ]
+}

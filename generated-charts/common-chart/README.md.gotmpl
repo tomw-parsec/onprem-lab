@@ -1,0 +1,67 @@
+{{ template "chart.header" . }}
+{{ template "chart.deprecationWarning" . }}
+
+{{ template "chart.badgesSection" . }}
+
+{{ template "chart.description" . }}
+
+{{ template "chart.homepageLine" . }}
+
+{{ template "chart.maintainersSection" . }}
+
+{{ template "chart.sourcesSection" . }}
+
+{{ template "chart.requirementsSection" . }}
+
+## External Secrets
+
+The External Secrets Operator can be easily configured to use Azure Key Vault as a secret provider.
+
+```yaml
+cmp-helm-chart:
+  externalSecrets:
+    azureVaultURL: "https://my-kv.vault.azure.net/"
+    secrets:
+      service-abc-external-secrets:
+        data:
+          - secretKey: ENV_VAR_1
+            remoteRef:
+              key: key-vault-secret-1
+              property: FOO
+          - secretKey: ENV_VAR_2
+            remoteRef:
+              key: key-vault-secret-1
+              property: BAR
+          - secretKey: ACCESS_TOKEN
+            remoteRef:
+              key: key-vault-secret-2
+```
+
+The snippet above shows how to configure the External Secrets Operator to:
+- Read secrets from the `my-kv` Azure Key Vault.
+- Creates a single [SecretStore](https://external-secrets.io/latest/api/secretstore/) for accessing the `my-kv` Azure Key Vault.
+- Creates a list of [ExternalSecret](https://external-secrets.io/latest/api/externalsecret/) (`cmp-helm-chart.externalSecrets.secrets`) for fetching and transform the secret's data and saved it as a Kubernetes Secret.
+- Maps the `key-vault-secret-1` secret's `FOO` and `BAR` property to the `ENV_VAR_1` and `ENV_VAR_2` keys in the Kubernetes Secret.
+- Maps the `key-vault-secret-2` secret's value to the `ACCESS_TOKEN` key in the Kubernetes Secret.
+
+**Notes:** If the `property` field is not specified, the entire secret value will be saved in the Kubernetes Secret. Use this for secrets that are not JSON objects.
+
+### Resulting Kubernetes Secret
+
+```yaml
+# service-abc-external-secrets
+apiVersion: v1
+kind: Secret
+metadata:
+  name: service-abc-external-secrets
+  namespace: default
+type: Opaque
+data:
+  ENV_VAR_1: <base64-encoded-value> # FOO property from key-vault-secret-1
+  ENV_VAR_2: <base64-encoded-value> # BAR property from key-vault-secret-1
+  ACCESS_TOKEN: <base64-encoded-value> # key-vault-secret-2
+```
+
+{{ template "chart.valuesSection" . }}
+
+{{ template "helm-docs.versionFooter" . }}

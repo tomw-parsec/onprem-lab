@@ -1,0 +1,68 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Values.job.name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: {{ include "novu-manager.name" . }}
+spec:
+  backoffLimit: {{ .Values.job.backoffLimit | default 9999 }}
+  template:
+    spec:
+      serviceAccountName: {{ .Values.serviceAccount.name }}
+      restartPolicy: Never
+      {{- if .Values.pullSecrets }}
+      imagePullSecrets:
+        {{- toYaml .Values.pullSecrets | nindent 12 }}
+      {{- end }}
+      containers:
+        - name: novu-manager
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              while true; do
+                python /app/novu-manager.py && break || sleep 60;
+              done
+          env:
+            - name: NOVU_BASE_URL
+              value: "{{ .Values.env.NOVU_BASE_URL }}"
+            - name: NOVU_EMAIL
+              value: "{{ .Values.env.NOVU_EMAIL }}"
+            - name: NOVU_PASSWORD
+              value: "{{ .Values.env.NOVU_PASSWORD }}"
+            - name: NOVU_ORG_NAME
+              value: "{{ .Values.env.NOVU_ORG_NAME }}"
+            - name: NOVU_ENV_NAME
+              value: "{{ .Values.env.NOVU_ENV_NAME }}"
+            - name: AZURE_KEY_VAULT_URL
+              value: "{{ .Values.env.AZURE_KEY_VAULT_URL }}"
+            - name: AZURE_SECRET_NAME
+              value: "{{ .Values.env.AZURE_SECRET_NAME }}"
+            - name: AZURE_CLIENT_ID
+              value: "{{ .Values.env.AZURE_CLIENT_ID }}"
+            - name: AZURE_TENANT_ID
+              value: "{{ .Values.env.AZURE_TENANT_ID }}"
+            - name: AZURE_FEDERATED_TOKEN_FILE
+              value: "/var/run/secrets/azure/tokens/azure-identity-token"
+            - name: NOVU_NAMESPACE
+              value: "{{ .Values.env.NOVU_NAMESPACE }}"
+          volumeMounts:
+            - name: novu-scripts
+              mountPath: /app
+            - name: azure-identity-token
+              mountPath: /var/run/secrets/azure/tokens
+              readOnly: true
+      volumes:
+        - name: novu-scripts
+          configMap:
+            name: {{ include "novu-manager.fullname" . }}-scripts
+        - name: azure-identity-token
+          projected:
+            defaultMode: 420
+            sources:
+              - serviceAccountToken:
+                  audience: api://AzureADTokenExchange
+                  expirationSeconds: 3600
+                  path: azure-identity-token

@@ -1,0 +1,59 @@
+kind: Job
+apiVersion: batch/v1
+metadata:
+  name: "{{ .Release.Name }}"
+spec:
+  ttlSecondsAfterFinished: 100
+  template:
+    metadata:
+      name: "{{ .Release.Name }}"
+      annotations:
+        sidecar.istio.io/inject: "false"
+    spec:
+      restartPolicy: Never
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+      - name: post-install-job
+        image: "{{ .Values.curlImage }}"
+        command: ["sh", "/helpers/update-workflow-engine-template.sh"]
+        env:
+        - name: WORKFLOW_ENGINE_URL
+          value: "http://workflow-engine:8000"
+        - name: TEMPLATES_DIRECTORY
+          value: "/templates"
+        volumeMounts:
+          - name: workflow-engine-templates
+            mountPath: /templates
+          - name: update-workflow-engine-template-script
+            mountPath: /helpers
+      volumes:
+        - name: workflow-engine-templates
+          configMap:
+            name: workflow-engine-templates
+        - name: update-workflow-engine-template-script
+          configMap:
+            name: update-workflow-engine-template-script
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: workflow-engine-templates
+data:
+  {{- (.Files.Glob "workflow-engine-templates/**.yaml").AsConfig | nindent 2 }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pixyz-scripts
+data:
+  {{- (.Files.Glob "pixyz-scripts/**.py").AsConfig | nindent 2 }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: update-workflow-engine-template-script
+data:
+  {{- (.Files.Glob ".helpers/update-workflow-engine-template.sh").AsConfig | nindent 2 }}

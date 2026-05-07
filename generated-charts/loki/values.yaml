@@ -1,0 +1,44 @@
+global:
+  image:
+    registry: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem
+loki:
+  backend:
+    replicas: 0
+  deploymentMode: SingleBinary
+  gateway:
+    basicAuth:
+      enabled: false
+    service:
+      type: NodePort
+  image:
+    tag: 3.6.3
+  imagePullSecrets:
+    - name: ecr-regcred
+  loki:
+    auth_enabled: false
+    commonConfig:
+      replication_factor: 1
+    compactor:
+      delete_request_store: filesystem
+      retention_enabled: true
+    limits_config:
+      retention_period: 336h
+    schemaConfig:
+      configs:
+        - from: "2024-04-01"
+          index:
+            period: 24h
+            prefix: loki_index_
+          object_store: filesystem
+          schema: v13
+          store: tsdb
+    storage:
+      type: filesystem
+  read:
+    replicas: 0
+  singleBinary:
+    persistence:
+      size: 50Gi
+    replicas: 1
+  write:
+    replicas: 0

@@ -1,0 +1,20 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: rustfs
+spec:
+  routes:
+    - kind: Rule
+      match: PathPrefix(`/rustfs`)
+      services:
+        - name: rustfs-svc
+          port: 9000
+    # Route for S3 presigned URLs: bucket name is the first path segment (path-style access).
+    # The public endpoint for presigned URL generation is https://domain (no path prefix), so
+    # presigned URLs take the form /studio-assets/{key}. No prefix stripping — that would
+    # invalidate the S3 signature.
+    - kind: Rule
+      match: PathPrefix(`/studio-assets`)
+      services:
+        - name: rustfs-svc
+          port: 9000

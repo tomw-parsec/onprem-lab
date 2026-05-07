@@ -1,0 +1,104 @@
+clusterOperator:
+  deployment:
+    replicas: 1
+    terminationGracePeriodSeconds: 10
+  enabled: true
+  image:
+    pullPolicy: IfNotPresent
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/rabbitmqoperator/cluster-operator
+    tag: 2.17.2
+  metrics:
+    enabled: true
+    port: 9782
+  podLabels:
+    app.kubernetes.io/component: rabbitmq-operator
+    app.kubernetes.io/part-of: rabbitmq
+  podMonitor:
+    annotations: {}
+    enabled: true
+    interval: 30s
+    labels:
+      release: kube-prometheus-stack
+    port: metrics
+    scrapeTimeout: 10s
+  rbac:
+    create: true
+  resources:
+    limits:
+      cpu: 200m
+      memory: 500Mi
+    requests:
+      cpu: 200m
+      memory: 500Mi
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
+  serviceAccount:
+    create: true
+    name: rabbitmq-cluster-operator
+  serviceMonitor:
+    annotations: {}
+    enabled: true
+    endpoints:
+      detailed: true
+      tls:
+        enabled: false
+        insecureSkipVerify: true
+    interval: 15s
+    labels:
+      release: kube-prometheus-stack
+    namespaceSelector:
+      any: true
+    scrapeTimeout: 14s
+commonLabels: []
+global:
+  imagePullSecrets:
+    - name: ecr-regcred
+messagingTopologyOperator:
+  deployment:
+    replicas: 1
+    terminationGracePeriodSeconds: 10
+  enabled: true
+  image:
+    pullPolicy: Always
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/rabbitmqoperator/messaging-topology-operator
+    tag: 1.18.1
+  podLabels:
+    app.kubernetes.io/component: rabbitmq-operator
+    app.kubernetes.io/part-of: rabbitmq
+  rbac:
+    create: true
+  resources:
+    limits:
+      cpu: 300m
+      memory: 500Mi
+    requests:
+      cpu: 100m
+      memory: 100Mi
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
+  serviceAccount:
+    create: true
+    name: messaging-topology-operator
+  skipCreateAdmissionWebhookConfig: false
+  webhook:
+    cert:
+      mountPath: /tmp/k8s-webhook-server/serving-certs
+      secretName: webhook-server-cert
+    existingCABundle: ""
+    existingSecret: ""
+    port: 9443
+    service:
+      name: webhook-service
+      port: 443

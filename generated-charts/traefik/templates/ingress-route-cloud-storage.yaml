@@ -1,0 +1,66 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: api-cloud-storage-v1-organizations-organizationid-usage-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["ads","unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"organizationId","resourceType":"organization","read":"cmp.cloud_storage.read_usage"}]'
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /api/cloud-storage/v1/organizations/:organizationId/usage
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: api-cloud-storage-v1-organizations-organizationid-entitlements-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["ads","unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"organizationId","resourceType":"organization","read":"cmp.cloud_storage.read_entitlements"}]'
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /api/cloud-storage/v1/organizations/:organizationId/entitlements
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: workspace-service
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: PathRegexp(`/backend/api/cloud-storage/v1/organizations/[0-9a-f\-]{36}/usage`) && (Method(`GET`) || Method(`OPTIONS`))
+      services:
+        - name: workspace
+          port: 5000
+      middlewares: 
+      - name: cors
+      - name: strip-backend-prefix
+      - name: api-cloud-storage-v1-organizations-organizationid-usage-get-options
+      - name: forward-auth
+      - name: security-headers
+    - kind: Rule
+      match: PathRegexp(`/backend/api/cloud-storage/v1/organizations/[0-9a-f\-]{36}/entitlements`) && (Method(`GET`) || Method(`OPTIONS`))
+      services:
+        - name: workspace
+          port: 5000
+      middlewares: 
+      - name: cors
+      - name: strip-backend-prefix
+      - name: api-cloud-storage-v1-organizations-organizationid-entitlements-get-options
+      - name: forward-auth
+      - name: security-headers

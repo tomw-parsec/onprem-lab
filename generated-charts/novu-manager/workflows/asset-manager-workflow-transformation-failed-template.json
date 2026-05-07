@@ -1,0 +1,100 @@
+{
+  "name": "asset-manager-transformation-failed",
+  "active": true,
+  "preferenceSettings": {
+    "email": true,
+    "sms": true,
+    "in_app": true,
+    "chat": true,
+    "push": true
+  },
+  "tags": [],
+  "triggers": [
+    {
+      "type": "event",
+      "identifier": "asset-manager-workflow-transformation-failed",
+      "variables": [
+        {
+          "name": "assetName",
+          "type": "String"
+        },
+        {
+          "name": "AssetEditUrl",
+          "type": "String"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "metadata": {
+        "timed": {
+          "weekDays": [],
+          "monthDays": []
+        },
+        "amount": 1,
+        "unit": "minutes",
+        "type": "regular",
+        "backoffAmount": null,
+        "backoff": false
+      },
+      "active": true,
+      "shouldStopOnFail": false,
+      "filters": [
+        {
+          "children": []
+        }
+      ],
+      "template": {
+        "type": "digest",
+        "active": true,
+        "content": "",
+        "contentType": "editor",
+        "variables": []
+      }
+    },
+    {
+      "metadata": {
+        "timed": {
+          "weekDays": [],
+          "monthDays": []
+        }
+      },
+      "active": true,
+      "shouldStopOnFail": false,
+      "filters": [
+        {
+          "children": []
+        }
+      ],
+      "template": {
+        "cta": {
+          "data": {
+            "url": "{{{AssetEditUrl}}}"
+          },
+          "type": "redirect"
+        },
+        "actor": {
+          "type": "none",
+          "data": null
+        },
+        "type": "in_app",
+        "active": true,
+        "content": "1 or more transformations failed in '{{assetName}}'",
+        "contentType": "editor",
+        "variables": [
+          {
+            "name": "assetName",
+            "type": "String",
+            "required": false
+          },
+          {
+            "name": "AssetEditUrl",
+            "type": "String",
+            "required": false
+          }
+        ]
+      }
+    }
+  ]
+}

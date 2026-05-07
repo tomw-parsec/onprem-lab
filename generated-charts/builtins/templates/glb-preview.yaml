@@ -1,0 +1,151 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: built-in-glb-preview
+  labels:
+    workflow-engine/job-id: legacyJobId
+    workflow-engine/organization-id: placeholderOrgId
+    workflow-engine/template-id: placeholderTemplateId
+spec:
+  templates:
+    - name: main
+      inputs: 
+        parameters:
+          - name: inputDatasetId
+          - name: inputDatasetVersionId
+          - name: outputDatasetId
+          - name: inputFileList
+          - name: outputFilenameNoExtension
+          - name: useKTX2Texture
+          - name: useDracoCompression
+          - name: outputBasedOnVersionId
+      outputs: 
+        parameters:
+          - name: upload-results
+            valueFrom:
+              path: /workspace/workspace-index-upload.json
+          - name: glbpreview-results
+            valueFrom:
+              path: /workspace/out/{{ "{{" }}inputs.parameters.outputFilenameNoExtension{{ "}}" }}_glb_preview.json
+      metadata: {}
+      containerSet:
+        containers:
+          - name: storage-download
+            image: {{ .Values.storageToolImage }}
+            command:
+              - dotnet
+              - StorageTool.dll
+            args:
+              - /Mode=download
+              - '/Host={{ .Values.workspaceServiceHost }}'
+              - /DataSetId={{ "{{" }}inputs.parameters.inputDatasetId{{ "}}" }}
+              - /DataSetVersionId={{ "{{" }}inputs.parameters.inputDatasetVersionId{{ "}}" }}
+              - /SourcePath=/workspace/inputs
+            env:
+              - name: STORAGETOOL_AssetManagerClient__IngestorServiceAddress
+                value: {{ .Values.assetCloudIngestorHost }}
+              - name: STORAGETOOL_AssetManagerClient__OrganizationManagementServiceAddress
+                value: {{ .Values.assetCloudOrganizationManagementHost }}
+              - name: STORAGETOOL_AssetManagerClient__WorkflowTriggerServiceAddress
+                value: {{ .Values.assetCloudWorkflowTriggerHost }}
+            resources: {}
+          - name: pixyz-generate-glb-preview
+            image: {{ .Values.pixyzImage }}
+            command:
+              - /opt/entrypoint.sh
+            args:
+              - /scripts/glb_preview.py
+              - '--inputFileList'
+              - '{{ "{{" }}inputs.parameters.inputFileList{{ "}}" }}'
+              - '--outputFilenameNoExtension'
+              - '{{ "{{" }}inputs.parameters.outputFilenameNoExtension{{ "}}" }}'
+              - '--useKTX2Texture'
+              - '{{ "{{" }}inputs.parameters.useKTX2Texture{{ "}}" }}'
+              - '--useDracoCompression'
+              - '{{ "{{" }}inputs.parameters.useDracoCompression{{ "}}" }}'
+            dependencies:
+              - storage-download
+          - name: upload-dataset
+            image: {{ .Values.storageToolImage }}
+            command:
+              - dotnet
+              - StorageTool.dll
+            args:
+              - /Mode=upload
+              - /Host={{ .Values.workspaceServiceHost }}
+              - /DataSetId={{ "{{" }}inputs.parameters.outputDatasetId{{ "}}" }}
+              - /SourcePath=/workspace/out
+              - /ArtifactFilePath=/workspace/workspace-index-upload.json
+              - /DataSetSourceVersionId={{ "{{" }}inputs.parameters.outputBasedOnVersionId{{ "}}" }}
+            env:
+              - name: STORAGETOOL_AssetManagerClient__IngestorServiceAddress
+                value: {{ .Values.assetCloudIngestorHost }}
+              - name: STORAGETOOL_AssetManagerClient__OrganizationManagementServiceAddress
+                value: {{ .Values.assetCloudOrganizationManagementHost }}
+              - name: STORAGETOOL_AssetManagerClient__WorkflowTriggerServiceAddress
+                value: {{ .Values.assetCloudWorkflowTriggerHost }}
+            resources: {}
+            dependencies:
+               - pixyz-generate-glb-preview
+          - name: main
+            image: {{ .Values.amGrpcPublisherImage }}
+            command:
+              - dotnet
+              - AMGrpcPublisher.dll
+            args:
+              - >-
+                /AMGrpcConfig:JobProgressMessage:OrganizationId={{ "{{" }}workflow.labels.workflow-engine/organization-id{{ "}}" }}
+              - >-
+                /AMGrpcConfig:JobProgressMessage:JobId={{ "{{" }}workflow.labels.workflow-engine/job-id{{ "}}" }}
+              - /AMGrpcConfig:JobProgressMessage:Status=Succeeded
+              - /AMGrpcConfig:JobProgressMessage:Progress=100
+              - >-
+                /AMGrpcConfig:JobProgressMessage:UploadOutput=/workspace/workspace-index-upload.json
+            env:
+              - name: AM_GRPC_PUBLISHER_AssetManagerClient__IngestorServiceAddress
+                value: {{ .Values.assetCloudIngestorHost }}
+              - name: AM_GRPC_PUBLISHER_AssetManagerClient__OrganizationManagementServiceAddress
+                value: {{ .Values.assetCloudOrganizationManagementHost }}
+              - name: AM_GRPC_PUBLISHER_AssetManagerClient__WorkflowTriggerServiceAddress
+                value: {{ .Values.assetCloudWorkflowTriggerHost }}
+            resources: {}
+            dependencies:
+              - upload-dataset
+        volumeMounts:
+          - name: workspace
+            mountPath: /workspace
+          - name: pixyz-scripts
+            mountPath: /scripts
+          - name: pixyz-license
+            mountPath: /usr/share/PixyzSDK/licenses
+      volumes:
+        - name: workspace
+          emptyDir: {}
+        - name: pixyz-scripts
+          configMap:
+            name: pixyz-scripts
+        - name: pixyz-license
+          secret:
+            secretName: pixyz-license
+      retryStrategy:
+        limit: '3'
+        retryPolicy: Always
+  entrypoint: main
+  arguments:
+    parameters:
+      - name: inputDatasetId
+        value: ''
+      - name: inputDatasetVersionId
+        value: ''
+      - name: outputDatasetId
+        value: ''
+      - name: inputFileList
+        value: ''
+      - name: outputFilenameNoExtension
+        value: ''
+      - name: useKTX2Texture
+        value: '1'
+      - name: useDracoCompression
+        value: '1'
+      - name: outputBasedOnVersionId
+        value: ''    

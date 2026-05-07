@@ -1,0 +1,56 @@
+alpineImage: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/alpine:3.23.3
+amGrpcPublisherImage: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/docker/automation_am_grpc_publisher:1.0.5
+argoSpatializerImagePath: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/docker/dt-argo-spatializer
+argoStorageCleanupImage: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/docker/dt-argo-storage-cleanup:1.0.5
+assetCloudIngestorHost: http://asset-cloud-ingestor:8081
+assetCloudOrganizationManagementHost: http://asset-cloud-organization-management:8024
+assetCloudWorkflowTriggerHost: http://asset-cloud-workflow-trigger:8027
+authoringServiceHost: http://authoring:5000
+automationAmGrpcPublisherImage: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/docker/automation_am_grpc_publisher:1.0.5
+automationPostStepExecutionImage: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/docker/automation_post_step_execution:v0.0.2
+builtinPythonImage: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/docker/workflow_built_in_python:3.11
+containerRegistry: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem
+curlImage: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/curlimages/curl:8.9.1
+glbPreview:
+  resources:
+    limits:
+      cpu: "8"
+      memory: 64000Mi
+    requests:
+      cpu: "8"
+      memory: 16000Mi
+helloWorld:
+  persistentVolumeClaimName: efs-claim
+  resources:
+    limits:
+      cpu: "2"
+      memory: 16000Mi
+    requests:
+      cpu: "2"
+      memory: 16000Mi
+imagePullSecrets:
+  - name: ecr-regcred
+metadataExtraction:
+  resources:
+    limits:
+      cpu: "2"
+      memory: 16000Mi
+    requests:
+      cpu: "2"
+      memory: 16000Mi
+pixyz3ddsImage: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/docker/workflow_built-in_pixyz_engine_gpu:2025.3.0.0-3DDS.3
+pixyzImage: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/docker/uca/pixyz-wine-poc:0.0.1
+readWriteManyStorageClass: efs
+serviceBusPublisherImage: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/docker/uc-service-bus-publisher:v0.0.2
+storageToolImage: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/docker/dt-argo-storage-tool:0.0.26
+thumbnailGenerator:
+  resources:
+    limits:
+      cpu: "2"
+      memory: 16000Mi
+      nvidia.com/gpu: "1"
+    requests:
+      cpu: "2"
+      memory: 16000Mi
+      nvidia.com/gpu: "1"
+workspaceServiceHost: http://workspace:5000

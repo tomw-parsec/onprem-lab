@@ -1,0 +1,30 @@
+{{- if .Values.pv.enabled }}
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: {{ default (include "cmp-helm-chart.fullname" .) .Values.pv.name }}
+  labels:
+    {{- include "cmp-helm-chart.labels" $ | nindent 4 }}
+spec:  
+  capacity:
+    storage: {{ required "pv.storage is required" .Values.pv.storage }}
+  {{- with .Values.pv.volumeMode }}
+  volumeMode: {{ . }}
+  {{- end }}
+  {{- with .Values.pv.reclaimPolicy }}
+  persistentVolumeReclaimPolicy: {{ . }}
+  {{- end }}
+  accessModes:
+    {{- with .Values.pv.accessMode }}
+      {{- if not (or (eq . "ReadWriteOnce") (eq . "ReadOnlyMany") (eq . "ReadWriteMany") (eq . "ReadWriteOncePod")) -}}
+        {{- fail "pv.accessMode must be one of these values: ReadWriteOnce, ReadOnlyMany, ReadWriteMany or ReadWriteOncePod" }}
+      {{- end }}
+    {{- end }}
+    - {{ required "pv.accessMode is required" .Values.pv.accessMode }}  
+  storageClassName: {{ default "" .Values.pv.className | quote }}
+  {{- with .Values.pv.nfs }}
+  nfs:
+    server: {{ required "nfs.server is required" .server }}
+    path: {{ default "/" .path | quote }}
+  {{- end }}
+{{- end }}

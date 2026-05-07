@@ -1,0 +1,1269 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: automation-internal-private
+spec:
+  entryPoints:
+  - traefik
+  routes:
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+/versions`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-versions-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+/versions`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-versions-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+/versions/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-versions-appversion-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+/versions/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-versions-appversion-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+/versions/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-versions-appversion-delete-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+/versions/[^/]+/config`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-versions-appversion-config-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+/versions/[^/]+/status/[^/]+`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-versions-appversion-status-targetstatus-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+/versions/[^/]+/publish`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-versions-appversion-publish-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+/versions/[^/]+/actions`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-versions-appversion-actions-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+/versions/[^/]+/actions/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-versions-appversion-actions-actionid-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+/versions/[^/]+/actions/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-versions-appversion-actions-actionid-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+/versions/[^/]+/actions/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-versions-appversion-actions-actionid-delete-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+/versions/[^/]+/events`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-versions-appversion-events-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+/versions/[^/]+/events/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-versions-appversion-events-eventid-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+/versions/[^/]+/events/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-versions-appversion-events-eventid-delete-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+/versions/[^/]+/events/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-versions-appversion-events-eventid-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/configurations/profiles`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-configurations-profiles-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/configurations/profiles/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-configurations-profiles-profileid-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/pipelines`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-pipelines-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/pipelines`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-pipelines-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/pipelines/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-pipelines-pipelineid-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/pipelines/[^/]+/versions`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-pipelines-pipelineid-versions-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/pipelines/[^/]+/versions/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-pipelines-pipelineid-versions-pipelineversion-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/pipelines/[^/]+/versions/[^/]+/trigger`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-pipelines-pipelineid-versions-pipelineversion-trigger-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/pipelines/[^/]+/versions/[^/]+/status/[^/]+`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-pipelines-pipelineid-versions-pipelineversion-status-targetstatus-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/pipelines/[^/]+/versions/[^/]+/publish/[^/]+`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-pipelines-pipelineid-versions-pipelineversion-publish-targetvisibility-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/pipelines/[^/]+/versions/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-pipelines-pipelineid-versions-pipelineversion-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/pipelines/[^/]+/versions/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-pipelines-pipelineid-versions-pipelineversion-delete-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/pipelines/[^/]+/versions`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-pipelines-pipelineid-versions-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/pipelines`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-pipelines-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/pipelines`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-pipelines-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/pipelines/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-pipelines-pipelineid-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/pipelines/[^/]+/versions`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-pipelines-pipelineid-versions-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/pipelines/[^/]+/versions/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-pipelines-pipelineid-versions-pipelineversion-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/pipelines/[^/]+/versions/[^/]+/trigger`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-pipelines-pipelineid-versions-pipelineversion-trigger-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/pipelines/[^/]+/versions/[^/]+/status/[^/]+`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-pipelines-pipelineid-versions-pipelineversion-status-targetstatus-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/pipelines/[^/]+/versions/[^/]+/publish/[^/]+`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-pipelines-pipelineid-versions-pipelineversion-publish-targetvisibility-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/pipelines/[^/]+/versions/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-pipelines-pipelineid-versions-pipelineversion-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/pipelines/[^/]+/versions/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-pipelines-pipelineid-versions-pipelineversion-delete-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/pipelines/[^/]+/versions`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-pipelines-pipelineid-versions-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/automations`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-automations-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/automations`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-automations-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/automations/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-automations-automationid-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/automations/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-automations-automationid-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/automations/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-automations-automationid-delete-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/automations`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-automations-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/automations`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-automations-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/automations/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-automations-automationid-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/automations/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-automations-automationid-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/automations/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-automations-automationid-delete-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/jobs`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-jobs-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/jobs/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-jobs-jobid-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/jobs/[^/]+/resume`)
+      && (Method(`PUT`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-jobs-jobid-resume-put-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/jobs/[^/]+/terminate`)
+      && (Method(`PUT`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-jobs-jobid-terminate-put-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/jobs`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-jobs-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/jobs/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-jobs-jobid-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/jobs/[^/]+/resume`)
+      && (Method(`PUT`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-jobs-jobid-resume-put-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/jobs/[^/]+/terminate`)
+      && (Method(`PUT`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-jobs-jobid-terminate-put-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/admin/apps`) && (Method(`GET`)
+      || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-admin-apps-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/admin/organizations/[0-9a-f\-]{36}/apps`)
+      && (Method(`PUT`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-admin-organizations-organizationid-apps-put-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/admin/apps/[^/]+/versions/[^/]+/certify`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-admin-apps-appid-versions-appversion-certify-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/admin/apps/[^/]+/unitymade`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-admin-apps-appid-unitymade-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/admin/pipelines/[^/]+/versions/[^/]+/certify`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-admin-pipelines-pipelineid-versions-pipelineversion-certify-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/admin/pipelines/[^/]+/versions/[^/]+/flags`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-admin-pipelines-pipelineid-versions-pipelineversion-flags-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/admin/pipeline-templates/[^/]+/flags`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-admin-pipeline-templates-pipelinetemplateid-flags-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/admin/impersonation/apps/[^/]+/add`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-admin-impersonation-apps-appid-add-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/admin/impersonation/apps/[^/]+/remove`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-admin-impersonation-apps-appid-remove-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/admin/impersonation/apps`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-admin-impersonation-apps-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/bots`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-bots-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/bots`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-bots-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/bots/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-bots-botid-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/bots/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-bots-botid-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/bots/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-bots-botid-delete-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/bots`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-bots-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/bots`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-bots-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/bots/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-bots-botid-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/bots/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-bots-botid-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/projects/[0-9a-f\-]{36}/bots/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-projects-projectid-bots-botid-delete-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+/pipeline-templates`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-pipeline-templates-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+/pipeline-templates`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-pipeline-templates-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+/pipeline-templates/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-pipeline-templates-pipelinetemplateid-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+/pipeline-templates/[^/]+`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-pipeline-templates-pipelinetemplateid-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/apps/[^/]+/pipeline-templates/[^/]+`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-apps-appid-pipeline-templates-pipelinetemplateid-delete-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/pipeline-templates`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-pipeline-templates-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/organizations/[0-9a-f\-]{36}/pipeline-templates/[^/]+`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-organizations-organizationid-pipeline-templates-pipelinetemplateid-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/admin/queue-states`) && (Method(`GET`)
+      || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-admin-queue-states-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/admin/organizations/[0-9a-f\-]{36}/queue-state`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-admin-organizations-organizationid-queue-state-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/admin/organizations/[0-9a-f\-]{36}/queue-state`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-admin-organizations-organizationid-queue-state-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/admin/queued-jobs`) && (Method(`GET`)
+      || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-admin-queued-jobs-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/admin/data-protection`) &&
+      (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-admin-data-protection-delete-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/admin/resource-isolation-options`)
+      && (Method(`POST`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-admin-resource-isolation-options-post-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/admin/resource-isolation-options`)
+      && (Method(`PATCH`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-admin-resource-isolation-options-patch-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/admin/resource-isolation-options`)
+      && (Method(`DELETE`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-admin-resource-isolation-options-delete-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000
+  - kind: Rule
+    match: PathRegexp(`/backend/api/automation/v1alpha1/admin/resource-isolation-options`)
+      && (Method(`GET`) || Method(`OPTIONS`))
+    middlewares:
+    - name: cors
+    - name: strip-backend-prefix
+    - name: automation-internal-v1alpha-replace-path
+    - name: backend-api-automation-v1alpha1-admin-resource-isolation-options-get-options
+    - name: forward-auth
+    - name: security-headers
+    services:
+    - name: automation
+      port: 5000

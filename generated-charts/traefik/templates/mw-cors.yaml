@@ -1,0 +1,30 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: cors
+spec:
+  headers:
+    accessControlAllowCredentials: true
+    accessControlAllowHeaders:
+    - authorization
+    - content-type
+    - unity-client-version
+    - unity-client-mode
+    - x-client-id
+    - x-digital-twins-appid
+    - x-digital-twins-clienttrace
+    - x-unity-cloud-appid
+    - x-unity-cloud-clienttrace
+    - x-unity-cloud-api-source
+    accessControlAllowMethods:
+    - PUT
+    - GET
+    - POST
+    - HEAD
+    - PATCH
+    - DELETE
+    - OPTIONS
+    accessControlAllowOriginList:
+    - '*'
+    accessControlMaxAge: 100
+    addVaryHeader: true

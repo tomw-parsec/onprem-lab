@@ -1,0 +1,41 @@
+{{- range .Values.queues }}
+{{- if .enabled }}
+---
+apiVersion: rabbitmq.com/v1beta1
+kind: Queue
+metadata:
+  name: {{ include "rabbitmq.resourceName" (dict "Values" $.Values "resource" .) }}
+  labels:
+    {{- include "rabbitmq.labels" $ | nindent 4 }}
+    rabbitmq-cluster: {{ $.Values.cluster.name | quote }}
+    queue-name: {{ .spec.name | default .name | quote }}
+spec:
+  name: {{ .spec.name | default .name | quote }}
+  
+  {{- with .spec.vhost }}
+  vhost: {{ . | quote }}
+  {{- end }}
+  
+  {{- with .spec.type }}
+  type: {{ . | quote }}
+  {{- end }}
+  
+  {{- with .spec.durable }}
+  durable: {{ . }}
+  {{- end }}
+  
+  {{- with .spec.autoDelete }}
+  autoDelete: {{ . }}
+  {{- end }}
+  
+  {{- if .spec.arguments }}
+  arguments:
+    {{- range $key, $value := .spec.arguments }}
+    {{ $key }}: {{ $value }}
+    {{- end }}
+  {{- end }}
+  
+  rabbitmqClusterReference:
+    {{- include "rabbitmq.clusterReference" $ | nindent 4 }}
+{{- end }}
+{{- end }}

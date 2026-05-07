@@ -1,0 +1,9 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: replace-path-regex-api-v1
+  namespace: asset-solutions
+spec:
+  replacePathRegex:
+    regex: ^/[^/]+/[^/]+(/.*)$
+    replacement: /api/v1${1}

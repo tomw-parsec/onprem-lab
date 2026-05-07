@@ -1,0 +1,3148 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.create"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-count-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.projects.get"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/count
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-patch-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","update":"amc.assets.update","read":"amc.assets.read","delete":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.read","amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","update":"amc.assets.update","read":"amc.assets.read","delete":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.read","amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-delete-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","update":"amc.assets.update","read":"amc.assets.read","delete":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.read","amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-labels-labelname-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.read","amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/labels/:labelName
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.create"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.read","amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-autosubmit-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/autosubmit
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-autosubmit-disable-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/autosubmit/disable
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-submit-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/submit
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-fields-delete-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","delete":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/fields
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-search-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.list"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.list","amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/search
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-search-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.list"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.list","amc.assets.read","amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/search
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-assets-search-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/assets/search
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-aggregations-search-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.list"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.list","amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/aggregations/search
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-assets-aggregations-search-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/assets/aggregations/search
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-status-targetstatus-patch-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","update":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/status/:targetStatus
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-labels-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.list"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/labels
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-labels-assign-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.asset_labels.assign"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/labels/assign
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-labels-unassign-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.asset_labels.unassign"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/labels/unassign
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-download-urls-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.download"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/download-urls
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-collections-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/collections
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-collections-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/collections
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-assets-assetid-collections-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/assets/:assetId/collections
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-link-projects-destinationprojectid-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.create"},{"authorizationType":"permissions","resourceId":"destinationProjectId","resourceType":"project","create":"amc.assets.create"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/link/projects/:destinationProjectId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-link-projects-destinationprojectid-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.download"},{"authorizationType":"permissions","resourceId":"destinationProjectId","resourceType":"project","create":"amc.assets.create"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/link/projects/:destinationProjectId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-unlink-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/unlink
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-unlink-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/unlink
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-check-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/check
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-is-source-project-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/is-source-project
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.update","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/files
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.update","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/files
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/files/:filePath
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-files-filepath-patch-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","update":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/files/:filePath
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-patch-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","update":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/files/:filePath
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-content-patch-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","update":"amc.assets.update","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/files/:filePath/content
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-files-filepath-finalize-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/files/:filePath/finalize
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-finalize-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/files/:filePath/finalize
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-url-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.download"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/files/:filePath/url
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-download-url-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.download"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/files/:filePath/download-url
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-upload-url-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.download"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/files/:filePath/upload-url
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-auto-tags-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/files/:filePath/auto-tags
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-fields-delete-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","delete":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/files/:filePath/fields
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-collections-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.collections.list","create":"amc.collections.create"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/collections
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-collections-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.collections.list","create":"amc.collections.create"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/collections
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-collections-collectionpath-put-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.collections.read","update":"amc.collections.update","delete":"amc.collections.delete"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/collections/:collectionPath
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-collections-collectionpath-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.collections.read","update":"amc.collections.update","delete":"amc.collections.delete"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/collections/:collectionPath
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-collections-collectionpath-delete-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.collections.read","update":"amc.collections.update","delete":"amc.collections.delete"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/collections/:collectionPath
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-collections-collectionpath-patch-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.collections.read","update":"amc.collections.update","delete":"amc.collections.delete"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/collections/:collectionPath
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-collections-collectionpath-move-patch-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","update":"amc.collections.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/collections/:collectionPath/move
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-collections-collectionpath-assets-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.collections.add_asset","update":"amc.collections.remove_asset"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/collections/:collectionPath/assets
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-collections-collectionpath-assets-patch-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.collections.add_asset","update":"amc.collections.remove_asset"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/collections/:collectionPath/assets
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-collections-collectionpath-assets-count-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.collections.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/collections/:collectionPath/assets/count
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-collections-collectionpath-count-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.collections.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/collections/:collectionPath/count
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-service-accounts-me-organizations-organizationid-projects-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"organizationId","resourceType":"organization","resourceIdType":"genesisId","read":"amc.projects.list"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/service-accounts/me/organizations/:organizationId/projects
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-templates-fields-fieldname-patch-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/templates/fields/:fieldName
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-templates-fields-fieldname-delete-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/templates/fields/:fieldName
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-templates-fields-fieldname-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/templates/fields/:fieldName
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-templates-fields-fieldname-accepted-values-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/templates/fields/:fieldName/accepted-values
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-templates-fields-fieldname-accepted-values-delete-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/templates/fields/:fieldName/accepted-values
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-templates-fields-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/templates/fields
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-templates-fields-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/templates/fields
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-transformations-start-3d-data-streaming-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.transformations.start"}]'
+      X-Route-Entitlement: '[{"resourceId":"projectId","resourceType":"project","productCodes":["EDITION-ENT","EDITION-IND","UCP-ENT","EDITION-ENT-FLO","EDITION-IND-FLO"]}]'
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/transformations/start/3d-data-streaming
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-transformations-start-higher-tier-optimize-and-convert-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.consumertransformations.start"}]'
+      X-Route-Entitlement: '[{"resourceId":"projectId","resourceType":"project","productCodes":["EDITION-ENT","EDITION-IND","UCP-ENT","EDITION-ENT-FLO","EDITION-IND-FLO","UCP-PRO","EDITION-PRO"]}]'
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/transformations/start/higher-tier-optimize-and-convert
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-transformations-start-free-tier-optimize-and-convert-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.consumertransformations.start"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/transformations/start/free-tier-optimize-and-convert
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-transformations-start-asset-manager-thumbnail-generator-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.consumertransformations.start"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"accessToken":{"type":"genesis","useAsBearerAuthentication":false}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/transformations/start/asset-manager-thumbnail-generator
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-transformations-start-asset-manager-glb-preview-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.consumertransformations.start"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"accessToken":{"type":"genesis","useAsBearerAuthentication":false}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/transformations/start/asset-manager-glb-preview
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-transformations-start-asset-manager-metadata-extraction-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.consumertransformations.start"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"accessToken":{"type":"genesis","useAsBearerAuthentication":false}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/transformations/start/asset-manager-metadata-extraction
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-transformations-start-asset-manager-video-transcoding-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.consumertransformations.start"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"accessToken":{"type":"genesis","useAsBearerAuthentication":false}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/transformations/start/asset-manager-video-transcoding
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-transformations-start-workflowtype-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.transformations.start"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/transformations/start/:workflowType
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-transformations-transformationid-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.transformations.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/transformations/:transformationId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-transformations-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.transformations.list"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/transformations
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-transformations-transformationid-termination-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.transformations.end"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/transformations/:transformationId/termination
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.update","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.update","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-count-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets-count
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-patch-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","update":"amc.assets.update","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","update":"amc.assets.update","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-delete-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","delete":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/files/:filePath
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-reference-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/files/:filePath/reference
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-check-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/check
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-fields-delete-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","delete":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/fields
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-metadata-history-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"accessToken":{"type":"genesis","useAsBearerAuthentication":false}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/metadata/history
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-metadata-rollback-sequencenumber-patch-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","update":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"accessToken":{"type":"genesis","useAsBearerAuthentication":false}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/metadata/rollback/:sequenceNumber
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-metadata-history-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"accessToken":{"type":"genesis","useAsBearerAuthentication":false}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/metadata/history
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-metadata-rollback-sequencenumber-patch-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","update":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"accessToken":{"type":"genesis","useAsBearerAuthentication":false}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/metadata/rollback/:sequenceNumber
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-metadata-history-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"accessToken":{"type":"genesis","useAsBearerAuthentication":false}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/files/:filePath/metadata/history
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-metadata-rollback-sequencenumber-patch-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","update":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"accessToken":{"type":"genesis","useAsBearerAuthentication":false}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/files/:filePath/metadata/rollback/:sequenceNumber
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-files-count-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"accessToken":{"type":"genesis","useAsBearerAuthentication":false}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/files-count
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-datasets-datasetid-files-count-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"accessToken":{"type":"genesis","useAsBearerAuthentication":false}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/files-count
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-users-me-organizations-organizationid-projects-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"organizationId","resourceType":"organization","resourceIdType":"genesisId","read":"amc.projects.list"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"},"accessToken":{"type":"genesis","useAsBearerAuthentication":false}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/users/me/organizations/:organizationId/projects
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-users-userid-organizations-organizationid-projects-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"organizationId","resourceType":"organization","resourceIdType":"genesisId","read":"amc.users.projects.list"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"},"accessToken":{"type":"genesis","useAsBearerAuthentication":false}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/users/:userId/organizations/:organizationId/projects
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-projects-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"organizationId","resourceType":"organization","resourceIdType":"genesisId","create":"unity.projects.create"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"},"accessToken":{"type":"genesis","useAsBearerAuthentication":false}}]'
+      X-Route-IncludeGenesisSAToken: '[{"resourceId":"organizationId","resourceType":"organization","resourceIdType":"genesisId","create":"unity.projects.create"}]'
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/projects
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.projects.get"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-collections-count-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.collections.list"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/collections-count
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-projects-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/projects
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-enable-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"unity.projects.create"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/enable
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-labels-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/labels
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-labels-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/labels
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-labels-labelname-patch-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/labels/:labelName
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-labels-labelname-archive-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"organizationId","resourceType":"organization","resourceIdType":"genesisId","create":"amc.labels.archive"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/labels/:labelName/archive
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-labels-labelname-unarchive-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"organizationId","resourceType":"organization","resourceIdType":"genesisId","create":"amc.labels.unarchive"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/labels/:labelName/unarchive
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-references-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.create","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/references
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-references-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.create","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/references
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-references-recursive-direction-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/references/recursive/:direction
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-references-referenceid-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.update","delete":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/references/:referenceId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-references-referenceid-delete-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.update","delete":"amc.assets.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/references/:referenceId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-status-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/status
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-status-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.statusflow.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/status
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-status-reachable-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.status.list"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/status/reachable
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-assetid-versions-assetversion-statusflows-statusflowid-assign-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.statusflow.assign"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/:assetId/versions/:assetVersion/statusflows/:statusFlowId/assign
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-versions-bulk-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.bulkoperation.create"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/versions/bulk
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-versions-bulk-criteria-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.bulkoperation.create"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/versions/bulk/criteria
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-bulk-definitions-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/bulk/definitions
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-bulk-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/bulk
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-bulk-bulkid-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/bulk/:bulkId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-bulk-bulkid-cancel-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/bulk/:bulkId/cancel
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-bulk-bulkid-retry-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/bulk/:bulkId/retry
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-bulk-bulkid-assets-assetid-versions-assetversion-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/bulk/:bulkId/assets/:assetId/versions/:assetVersion
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-entitlements-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/entitlements
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-vcs-integrations-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/vcs-integrations
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-vcs-integrations-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/vcs-integrations
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-vcs-integrations-vcsintegrationid-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/vcs-integrations/:vcsIntegrationId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-vcs-integrations-vcsintegrationid-delete-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/vcs-integrations/:vcsIntegrationId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-vcs-integrations-vcsintegrationid-patch-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/vcs-integrations/:vcsIntegrationId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-vcs-integrations-vcsintegrationid-repositories-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/vcs-integrations/:vcsIntegrationId/repositories
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-vcs-integrations-vcsintegrationid-repositories-repositoryname-branches-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/vcs-integrations/:vcsIntegrationId/repositories/:repositoryName/branches
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-vcs-integrations-vcsintegrationid-repositories-repositoryname-branches-branchname-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/vcs-integrations/:vcsIntegrationId/repositories/:repositoryName/branches/:branchName
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-vcs-mappings-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.update","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/vcs-mappings
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-vcs-mappings-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.assets.update","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/vcs-mappings
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-vcs-mappings-vcsmappingid-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","update":"amc.assets.update","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/vcs-mappings/:vcsMappingId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-vcs-mappings-vcsmappingid-patch-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","update":"amc.assets.update","read":"amc.assets.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/vcs-mappings/:vcsMappingId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-vcs-triggers-triggerid-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"],"allowMissingAuthHeader":true}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/vcs-triggers/:triggerId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-libraries-libraryid-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"organizationId":{"type":"genesisId","projectId":"libraryId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/libraries/:libraryId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-libraries-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/libraries
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-libraries-libraryid-assets-search-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"organizationId":{"type":"genesisId","projectId":"libraryId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/libraries/:libraryId/assets/search
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-libraries-libraryid-assets-assetid-versions-search-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"organizationId":{"type":"genesisId","projectId":"libraryId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/libraries/:libraryId/assets/:assetId/versions/search
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-libraries-libraryid-assets-aggregations-search-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"organizationId":{"type":"genesisId","projectId":"libraryId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/libraries/:libraryId/assets/aggregations/search
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-libraries-libraryid-assets-assetid-versions-assetversion-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"organizationId":{"type":"genesisId","projectId":"libraryId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/libraries/:libraryId/assets/:assetId/versions/:assetVersion
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-libraries-libraryid-assets-assetid-versions-assetversion-download-urls-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"organizationId":{"type":"genesisId","projectId":"libraryId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/libraries/:libraryId/assets/:assetId/versions/:assetVersion/download-urls
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-libraries-libraryid-assets-assetid-versions-assetversion-datasets-datasetid-files-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"organizationId":{"type":"genesisId","projectId":"libraryId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/libraries/:libraryId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/files
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-libraries-libraryid-assets-assetid-versions-assetversion-datasets-datasetid-files-filepath-download-url-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"organizationId":{"type":"genesisId","projectId":"libraryId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/libraries/:libraryId/assets/:assetId/versions/:assetVersion/datasets/:datasetId/files/:filePath/download-url
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-libraries-libraryid-collections-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"organizationId":{"type":"genesisId","projectId":"libraryId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/libraries/:libraryId/collections
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-libraries-libraryid-collections-collectionpath-assets-count-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"organizationId":{"type":"genesisId","projectId":"libraryId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/libraries/:libraryId/collections/:collectionPath/assets/count
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-libraries-libraryid-assets-count-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"organizationId":{"type":"genesisId","projectId":"libraryId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/libraries/:libraryId/assets/count
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-libraries-libraryid-templates-fields-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"organizationId":{"type":"genesisId","projectId":"libraryId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/libraries/:libraryId/templates/fields
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-libraries-libraryid-assets-assetid-labels-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"organizationId":{"type":"genesisId","projectId":"libraryId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/libraries/:libraryId/assets/:assetId/labels
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-libraries-libraryid-labels-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"organizationId":{"type":"genesisId","projectId":"libraryId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/libraries/:libraryId/labels
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-assets-restore-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","create":"amc.trashcan.update"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/assets/restore
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-trash-assets-assetid-versions-assetversion-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.trashcan.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/trash/assets/:assetId/versions/:assetVersion
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-trash-assets-delete-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","delete":"amc.trashcan.delete"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/trash/assets
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-trash-assets-all-delete-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","delete":"amc.trashcan.delete"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/trash/assets/all
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-projects-projectid-trash-assets-search-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"projectId","resourceType":"project","read":"amc.trashcan.read","create":"amc.trashcan.read"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"project","resourceId":"projectId"},"organizationId":{"type":"genesisId","projectId":"projectId"},"resourcePermissions":["amc.assets.list","amc.assets.download","amc.assets.update"]}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/projects/:projectId/trash/assets/search
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-organizations-organizationid-trash-assets-search-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"serviceAccount":true,"jwt":["unity"]}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"entitlements":{"resourceType":"organization","resourceId":"organizationId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/organizations/:organizationId/trash/assets/search
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-libraries-libraryid-duplicate-projects-destinationprojectid-post-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"jwt":["unity"],"serviceAccount":true}]'
+      X-Route-Authorization: '[{"authorizationType":"permissions","resourceId":"destinationProjectId","resourceType":"project","create":"amc.assets.create"}]'
+      X-Route-Entitlement: ''
+      X-Route-Include: '[{"organizationId":{"type":"genesisId","projectId":"destinationProjectId"}}]'
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/libraries/:libraryId/duplicate/projects/:destinationProjectId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-libraries-jobs-duplication-jobid-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"jwt":["unity"],"serviceAccount":true}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/libraries/jobs/duplication/:jobId
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: backend-assets-v1-libraries-jobs-duplication-get-options
+spec:
+  headers:
+    customRequestHeaders:
+      Unity-Organization: ''
+      X-Organization-Id: ''
+      X-Request-Id: ''
+      X-Route-Authentication: '[{"jwt":["unity"],"serviceAccount":true}]'
+      X-Route-Authorization: '[false]'
+      X-Route-Entitlement: ''
+      X-Route-Include: ''
+      X-Route-IncludeGenesisSAToken: ''
+      X-Route-PathTemplate: /assets/v1/libraries/jobs/duplication
+      X-User: ''
+      X-User-Type: ''
+      X-User-Version: ''
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: public-routes-replace-path
+spec:
+  replacePathRegex:
+    regex: ^/assets/(.*)
+    replacement: /api/assets/$1

@@ -1,0 +1,193 @@
+name: asset-manager-thumbnail-generator
+annotations:
+  supported_formats: 3dm 3ds 3dxml asm catpart catproduct cgr dae dwg dxf fbx gds glb gltf iam ifc iges igs ipt jt neu nwc nwd obj par plmxml prc prt psm pwd pxz rfa rvm rvm rvt sab sat sldasm sldprt step stepx stepz stl stp stpx stpxz stpz u3d usd usda usdc usdz vda vrml wrl xas xpr
+
+spec:
+  name: asset-manager-thumbnail-generator
+  priority: 80
+  storage_size: 0
+  timeout_minutes: 30
+  parameters:
+    - name: projectId
+      required: true
+      type: str
+      description: the project Id
+      metadata:
+        picker: assetManagerProjectPicker
+    - name: assetId
+      required: true
+      type: str
+      description: the asset Id
+      metadata:
+        picker: assetManagerAssetPicker
+        projectField: projectId
+    - name: assetVersionId
+      required: true
+      type: str
+      description: the asset version Id
+      metadata:
+        picker: assetManagerVersionPicker
+        projectField: projectId
+        assetField: assetId
+    - name: inputDatasetId
+      required: true
+      type: str
+      description: the input dataset Id
+      metadata:
+        picker: assetManagerDatasetPicker
+        projectField: projectId
+        versionField: assetVersionId
+        assetField: assetId
+    - name: outputDatasetId
+      required: true
+      type: str
+      description: the output dataset Id
+      metadata:
+        picker: assetManagerDatasetPicker
+        projectField: projectId
+        versionField: assetVersionId
+        assetField: assetId
+    - name: outputBasedOnVersionId
+      required: false
+      defaultValue: ''
+      type: str
+      description: the output dataset version Id to use as the base content for the workflow output (files with the same name will get replaced with the new ones)
+    - name: inputFileList
+      type: list
+      required: false
+      defaultValue: ""
+      description: the list of files to process from the input dataset
+      metadata:
+        picker: assetManagerFilePicker
+        projectField: projectId
+        versionField: assetVersionId
+        assetField: assetId
+        datasetField: inputDatasetId
+    - name: useEnvLight
+      type: int
+      required: false
+      defaultValue: 1
+      description: if the scene needs to use an environment light
+    - name: customEnvLight
+      type: str
+      required: false
+      defaultValue: ""
+      description: if the scene needs to use a user custom HDR file has the environment map lightning
+    - name: envLightRotation
+      type: int
+      required: false
+      defaultValue: 81
+      description: if a rotation in degree needs to be applied to the environment map
+    - name: resolution
+      type: str
+      required: false
+      defaultValue: "1024 1024"
+      description: the output resolution of the thumbnails
+    - name: views
+      type: str
+      required: false
+      defaultValue: "front left top persFrontLeftTop"
+      description: the different views to render thumbnails
+    - name: outputFolder
+      type: str
+      required: false
+      defaultValue: "."
+      description: the output folder name
+    - name: outputPrefix
+      type: str
+      required: false
+      defaultValue: "preview"
+      description: the output file prefix to use
+    - name: outputSuffix
+      type: str
+      required: false
+      defaultValue: ""
+      description: the output file suffix to use
+    - name: outputFileExt
+      type: str
+      required: false
+      defaultValue: "png"
+      description: the output file extension type to use
+    - name: turntableNbFrames
+      type: int
+      required: false
+      defaultValue: 0
+      description: the number of frames we want to generate for the turn table of the scene
+    - name: turntableSaveAsIndividualImages
+      type: int
+      required: false  
+      defaultValue: 0
+      description: if we need to save individual files of each frames of the turn table of the scene
+    - name: turntableSaveAsImageStripe
+      type: int
+      required: false
+      defaultValue: 0
+      description: if we need to save all the frames of the turn table of the scene in one large image stripe
+    - name: turntableSaveAsAnimation
+      type: int
+      required: false
+      defaultValue: 1
+      description: if we need to save a webp animation of the turn table of the scene
+    - name: backgroundColorRGBA
+      type: str
+      required: false
+      defaultValue: ""
+      description: the color of the background (RGBA) to use
+    - name: forceConvertZUpToYUp
+      type: int
+      required: false
+      defaultValue: 0
+      description: if we need to convert the Z-Up to a Y-Up orientation of the objests in the scene
+  steps:
+    - name: download
+      action:
+        id: app.assetmanager.download_shared_mount
+        arguments:
+          destinationPath: inputs
+          projectId: '{{projectId}}'
+          assetId: '{{assetId}}'
+          assetVersionId: '{{assetVersionId}}'
+          datasetId: '{{inputDatasetId}}'
+    - name: thumbnail-generator-am
+      depends: download
+      resources:
+        requests:
+          cpu: 2
+          nvidia.com/gpu: 1
+        limits:
+          cpu: 2
+          nvidia.com/gpu: 1
+      template:
+        name: asset-manager-thumbnail-generator
+        entrypoint: "main"
+        arguments:
+          inputDatasetId: "{{inputDatasetId}}"
+          useEnvLight: "{{useEnvLight}}"
+          resolution: "{{resolution}}"
+          inputFileList: "{{inputFileList}}"
+          customEnvLight: "{{customEnvLight}}"
+          envLightRotation: "{{envLightRotation}}"
+          views: "{{views}}"
+          outputFolder: "{{outputFolder}}"
+          outputPrefix: "{{outputPrefix}}"
+          outputSuffix: "{{outputSuffix}}"
+          outputFileExt: "{{outputFileExt}}"
+          turntableNbFrames: "{{turntableNbFrames}}"
+          turntableSaveAsIndividualImages: "{{turntableSaveAsIndividualImages}}"
+          turntableSaveAsImageStripe: "{{turntableSaveAsImageStripe}}"
+          turntableSaveAsAnimation: "{{turntableSaveAsAnimation}}"
+          backgroundColorRGBA: "{{backgroundColorRGBA}}"
+          forceConvertZUpToYUp: "{{forceConvertZUpToYUp}}"
+    - name: upload
+      depends: thumbnail-generator-am
+      action:
+        id: app.assetmanager.upload_shared_mount
+        arguments:
+          sourcePath: out
+          projectId: '{{projectId}}'
+          assetId: '{{assetId}}'
+          assetVersionId: '{{assetVersionId}}'
+          datasetId: '{{outputDatasetId}}'
+          outputBasedOnVersionId: '{{outputBasedOnVersionId}}'
+          sendAMGrpcSuccess: true
+          setOutputDatasetTag: false

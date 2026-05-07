@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+    name: asset-solutions
+    namespace: uam-onprem
+    annotations:
+        argocd.argoproj.io/sync-wave: "-3"
+    finalizers:
+        - resources-finalizer.argocd.argoproj.io
+spec:
+    project: default
+    source:
+        repoURL: https://github.com/tomw-parsec/onprem-lab
+        path: onprem/lab-cluster1/asset-solutions
+        targetRevision: main
+        helm:
+            valueFiles:
+                - values.yaml
+    destination:
+        server: https://kubernetes.default.svc
+        namespace: uam-onprem
+    syncPolicy:
+        automated:
+            prune: true
+            selfHeal: true

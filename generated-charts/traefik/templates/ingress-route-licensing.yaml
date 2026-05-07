@@ -1,0 +1,21 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: unity-licensing-server
+spec:
+  routes:
+  - kind: Rule
+    match: PathPrefix(`/licensing`)
+    middlewares:
+    - name: force-https-proto
+    services:
+    - name: unity-licensing-server
+      port: 8080
+  - kind: Rule
+    match: PathPrefix(`/licensing/v1/entitlement/externalUserEntitlements`)
+    middlewares:
+    - name: block-external-user-entitlements
+    - name: force-https-proto
+    services:
+    - name: unity-licensing-server
+      port: 8080

@@ -1,0 +1,41 @@
+{{- range .Values.policies }}
+{{- if .enabled }}
+---
+apiVersion: rabbitmq.com/v1beta1
+kind: Policy
+metadata:
+  name: {{ include "rabbitmq.resourceName" (dict "Values" $.Values "resource" .) }}
+  labels:
+    {{- include "rabbitmq.labels" $ | nindent 4 }}
+    rabbitmq-cluster: {{ $.Values.cluster.name | quote }}
+    policy-name: {{ .spec.name | default .name | quote }}
+spec:
+  name: {{ .spec.name | default .name | quote }}
+  
+  {{- with .spec.vhost }}
+  vhost: {{ . | quote }}
+  {{- end }}
+  
+  {{- with .spec.pattern }}
+  pattern: {{ . | quote }}
+  {{- end }}
+  
+  {{- with .spec.applyTo }}
+  applyTo: {{ . | quote }}
+  {{- end }}
+  
+  {{- with .spec.priority }}
+  priority: {{ . }}
+  {{- end }}
+  
+  {{- if .spec.definition }}
+  definition:
+    {{- range $key, $value := .spec.definition }}
+    {{ $key }}: {{ $value }}
+    {{- end }}
+  {{- end }}
+  
+  rabbitmqClusterReference:
+    {{- include "rabbitmq.clusterReference" $ | nindent 4 }}
+{{- end }}
+{{- end }}

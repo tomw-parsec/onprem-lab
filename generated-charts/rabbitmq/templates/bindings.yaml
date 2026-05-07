@@ -1,0 +1,43 @@
+{{- range .Values.bindings }}
+{{- if .enabled }}
+---
+apiVersion: rabbitmq.com/v1beta1
+kind: Binding
+metadata:
+  name: {{ include "rabbitmq.resourceName" (dict "Values" $.Values "resource" .) }}
+  labels:
+    {{- include "rabbitmq.labels" $ | nindent 4 }}
+    rabbitmq-cluster: {{ $.Values.cluster.name | quote }}
+    binding-name: {{ .name | quote }}
+spec:
+  {{- with .spec.vhost }}
+  vhost: {{ . | quote }}
+  {{- end }}
+  
+  {{- with .spec.source }}
+  source: {{ . | quote }}
+  {{- end }}
+  
+  {{- with .spec.destination }}
+  destination: {{ . | quote }}
+  {{- end }}
+  
+  {{- with .spec.destinationType }}
+  destinationType: {{ . | quote }}
+  {{- end }}
+  
+  {{- with .spec.routingKey }}
+  routingKey: {{ . | quote }}
+  {{- end }}
+  
+  {{- if .spec.arguments }}
+  arguments:
+    {{- range $key, $value := .spec.arguments }}
+    {{ $key }}: {{ $value }}
+    {{- end }}
+  {{- end }}
+  
+  rabbitmqClusterReference:
+    {{- include "rabbitmq.clusterReference" $ | nindent 4 }}
+{{- end }}
+{{- end }}

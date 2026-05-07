@@ -1,0 +1,51 @@
+name: glb-preview
+annotations:
+  supported_formats: 3dm 3ds 3dxml asm catpart catproduct cgr dae dwg dxf fbx gds glb gltf iam ifc iges igs ipt jt neu nwc nwd obj par plmxml prc prt psm pwd pxz rfa rvm rvm rvt sab sat sldasm sldprt step stepx stepz stl stp stpx stpxz stpz u3d usd usda usdc usdz vda vrml wrl xas xpr
+
+spec:
+  name: glb-preview
+  priority: 50
+  storage_size: 0
+  timeout_minutes: 30
+  parameters:
+    - name: input
+      type: Dataset
+      required: true
+    - name: output
+      type: Dataset
+      required: true
+    - name: inputFileList
+      type: str
+      required: false
+      defaultValue: ""
+    - name: outputFilenameNoExtension
+      type: str
+      required: false
+      defaultValue: "preview"
+      regex: "^[a-zA-Z0-9_\\-\\.]+$"
+    - name: useKTX2Texture
+      type: str
+      required: false
+      defaultValue: "1"
+    - name: useDracoCompression
+      type: str
+      required: false
+      defaultValue: "1"
+    - name: outputBasedOnVersionId
+      type: str
+      required: false
+      defaultValue: ""
+  steps:
+    - name: built-in-glb-preview
+      template:
+        name: built-in-glb-preview
+        entrypoint: "main"
+        arguments:
+          inputDatasetId: "{{input.id}}"
+          inputDatasetVersionId: "{{input.version}}"
+          inputFileList: "{{inputFileList}}"
+          outputDatasetId: "{{output.id}}"
+          outputFilenameNoExtension: "{{outputFilenameNoExtension}}"
+          useKTX2Texture: "{{useKTX2Texture}}"
+          useDracoCompression: "{{useDracoCompression}}"
+          outputBasedOnVersionId: "{{outputBasedOnVersionId}}"

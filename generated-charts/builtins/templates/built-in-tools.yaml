@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind:  WorkflowTemplate
+metadata:
+  name: built-in-tools
+spec:
+  templates:
+    - name: error-handler
+      inputs: {}
+      outputs: {}
+      metadata: {}
+      script:
+        name: error-handler
+        image: '{{ .Values.alpineImage }}'
+        command:
+          - echo
+        args:
+          - "send to sentry >>"
+  arguments: {}

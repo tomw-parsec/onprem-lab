@@ -1,0 +1,254 @@
+annotations: {}
+backup:
+  containerSecurityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
+  enabled: true
+  image:
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/percona/percona-backup-mongodb
+    tag: 2.11.0
+  pitr:
+    compressionLevel: 6
+    compressionType: gzip
+    enabled: false
+    oplogOnly: false
+  storages:
+    rustfs:
+      s3:
+        bucket: psmdb-backups
+        credentialsSecret: s3-api-storage-credentials
+        endpointUrl: http://rustfs-svc:9000
+        region: us-east-1
+      type: s3
+  tasks:
+    - enabled: true
+      name: daily-rustfs-backup
+      retention:
+        count: 10
+        deleteFromStorage: true
+        type: count
+      schedule: 0 0 * * *
+      storageName: rustfs
+  volumeMounts: []
+crVersion: 1.21.1
+enableVolumeExpansion: false
+finalizers:
+  - percona.com/delete-psmdb-pods-in-order
+fullnameOverride: ""
+image:
+  repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/percona/percona-server-mongodb
+  tag: 7.0.24-13
+imagePullPolicy: Always
+imagePullSecrets:
+  - name: ecr-regcred
+initContainerSecurityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+  runAsGroup: 1001
+  runAsNonRoot: true
+  runAsUser: 1001
+  seccompProfile:
+    type: RuntimeDefault
+logcollector:
+  containerSecurityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
+  enabled: true
+  image:
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/percona/fluentbit
+    tag: 4.0.1
+  resources:
+    requests:
+      cpu: 200m
+      memory: 100M
+multiCluster:
+  enabled: false
+nameOverride: ""
+pause: false
+pmm:
+  containerSecurityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+    runAsNonRoot: true
+    runAsUser: 1002
+    seccompProfile:
+      type: RuntimeDefault
+  enabled: true
+  image:
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/percona/pmm-client
+    tag: 3.6.0
+  serverHost: pmm-monitoring-service
+replsets:
+  rs0:
+    affinity:
+      antiAffinityTopologyKey: kubernetes.io/hostname
+    arbiter:
+      affinity:
+        antiAffinityTopologyKey: kubernetes.io/hostname
+      enabled: false
+      resources:
+        limits:
+          cpu: 600m
+          memory: 1Gi
+        requests:
+          cpu: 300m
+          memory: 1Gi
+      size: 1
+    configuration: |
+      operationProfiling:
+        slowOpThresholdMs: 200
+        mode: slowOp
+        rateLimit: 100
+    containerSecurityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+          - ALL
+      runAsGroup: 1001
+      runAsUser: 1001
+      seccompProfile:
+        type: RuntimeDefault
+    expose:
+      enabled: false
+      type: ClusterIP
+    hidden:
+      affinity:
+        antiAffinityTopologyKey: kubernetes.io/hostname
+      enabled: false
+      podDisruptionBudget:
+        maxUnavailable: 1
+      resources:
+        limits:
+          cpu: 600m
+          memory: 1Gi
+        requests:
+          cpu: 300m
+          memory: 1Gi
+      size: 2
+      volumeSpec:
+        pvc:
+          resources:
+            requests:
+              storage: 3Gi
+    name: rs0
+    nonvoting:
+      affinity:
+        antiAffinityTopologyKey: kubernetes.io/hostname
+      enabled: false
+      podDisruptionBudget:
+        maxUnavailable: 1
+      resources:
+        limits:
+          cpu: 600m
+          memory: 1Gi
+        requests:
+          cpu: 300m
+          memory: 1Gi
+      size: 3
+      volumeSpec:
+        pvc:
+          resources:
+            requests:
+              storage: 3Gi
+    podDisruptionBudget:
+      maxUnavailable: 1
+    podSecurityContext:
+      fsGroup: 1001
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
+    resources:
+      limits:
+        cpu: 600m
+        memory: 1Gi
+      requests:
+        cpu: 300m
+        memory: 1Gi
+    serviceAccountName: psmdb-operator
+    size: 3
+    volumeSpec:
+      pvc:
+        resources:
+          requests:
+            storage: 10Gi
+secrets:
+  users: psmdb-secrets
+sharding:
+  balancer:
+    enabled: true
+  configrs:
+    affinity:
+      antiAffinityTopologyKey: kubernetes.io/hostname
+    expose:
+      enabled: false
+      type: ClusterIP
+    podDisruptionBudget:
+      maxUnavailable: 1
+    resources:
+      limits:
+        cpu: 600m
+        memory: 1Gi
+      requests:
+        cpu: 300m
+        memory: 1Gi
+    size: 3
+    volumeSpec:
+      pvc:
+        resources:
+          requests:
+            storage: 3Gi
+  enabled: false
+  mongos:
+    affinity:
+      antiAffinityTopologyKey: kubernetes.io/hostname
+    expose:
+      enabled: false
+      type: ClusterIP
+    podDisruptionBudget:
+      maxUnavailable: 1
+    resources:
+      limits:
+        cpu: 600m
+        memory: 1Gi
+      requests:
+        cpu: 300m
+        memory: 1Gi
+    size: 3
+unmanaged: false
+unsafeFlags:
+  backupIfUnhealthy: false
+  mongosSize: false
+  replsetSize: false
+  terminationGracePeriod: false
+  tls: false
+updateStrategy: SmartUpdate
+upgradeOptions:
+  apply: disabled
+  schedule: 0 2 * * *
+  setFCV: false
+  versionServiceEndpoint: https://check.percona.com
+users:
+  - db: admin
+    name: asset-manager
+    passwordSecretRef:
+      key: password
+      name: psmdb-asset-manager-password
+    roles:
+      - db: admin
+        name: userAdminAnyDatabase
+      - db: admin
+        name: readWriteAnyDatabase

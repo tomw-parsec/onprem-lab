@@ -1,0 +1,142 @@
+common-chart:
+  autoscaling:
+    enabled: true
+    maxReplicas: 10
+    metrics:
+      - resource:
+          name: cpu
+          target:
+            averageUtilization: 90
+            type: Utilization
+        type: Resource
+      - resource:
+          name: memory
+          target:
+            averageUtilization: 90
+            type: Utilization
+        type: Resource
+    minReplicas: 1
+  configMaps:
+    public-api:
+      data:
+        AllowedOrigins: '*'
+        AmplitudeSettings__Enabled: "false"
+        AssetCatalogReaderClientsSettings__Implementation: Grpc
+        AssetCatalogReaderClientsSettings__common-asset-catalog__BaseUrl: http://asset-cloud-asset-catalog-reader:8017
+        AssetCatalogWriterClientSettings__Implementation: Grpc
+        AssetCatalogWriterClientsSettings__common-asset-catalog__BaseUrl: http://asset-catalog-writer:8016
+        AssetLifecycleClientGrpcSettings__BaseUrl: http://asset-cloud-asset-lifecycle:8018
+        AssetLifecycleClientSettings__Implementation: Grpc
+        AssetManagerClientSettings__BaseUrl: http://asset-manager:8080
+        AssetStorageClientGrpcSettings__BaseUrl: http://pro-art-asset-storage:8015
+        AssetStorageClientSettings__Implementation: Grpc
+        AssetSubmissionSettings__CutoffDateTimestamp: "1717113599"
+        AuthEntityManagerClientSettings__BaseUrl: http://asset-cloud-auth-entity-manager:8081
+        AutoTaggerClientSettings__BaseUrl: http://auto-tagger:8019
+        BulkOperationsClientGrpcSettings__BaseUrl: http://asset-cloud-bulk-operation-manager:8031
+        BulkOperationsClientSettings__Implementation: Grpc
+        CollaborationServiceClientGrpcSettings__BaseUrl: http://asset-cloud-collaboration-service:8028
+        CollaborationServiceClientSettings__Implementation: Grpc
+        CollectionServiceClientSettings__BaseUrl: http://asset-cloud-collection-service:8020
+        CollectionServiceClientSettings__CatalogServiceId: common-asset-catalog
+        CollectionServiceClientSettings__Implementation: Grpc
+        CompositeAssetCloudCacheSettings__InstanceName: public-api
+        DistributedCacheImplementationSettings__Implementation: Redis
+        ELASTIC_APM_ENABLED: "false"
+        FeatureFlagSettings__AutoPreviews: "true"
+        FeatureFlagSettings__DisableJwsValidation: "true"
+        FeatureFlagSettings__EnableAssetReferences: "true"
+        FeatureFlagSettings__EnableSeatEntitlementValidation: "false"
+        FeatureFlagSettings__EnableSyncReferenceValidity: "true"
+        FeatureFlagSettings__SendNotifications: "true"
+        GrpcSettings__KeepAlivePingDelayInSeconds: "60"
+        GrpcSettings__KeepAlivePingTimeoutInSeconds: "30"
+        HealthCheckEndpoint: http://localhost:8080/health
+        InMemoryAssetCloudCacheSettings__InstanceName: public-api
+        InMemoryAssetCloudCacheSettings__IsReadOnly: "false"
+        IngestorClientSettings__Implementation: Grpc
+        IngestorClientSettings__SkipSourceProjectValidation: "false"
+        IngestorClientsSettings__pro-art-asset-storage__BaseUrl: http://asset-cloud-ingestor:8081
+        IngestorGrpcSettings__BaseUrl: http://asset-cloud-ingestor:8081
+        IngestorSettings__Implementation: Grpc
+        IngestorSettings__SkipSourceProjectValidation: "false"
+        Kestrel__EndPoints__Http__Url: http://0.0.0.0:8080
+        MigrationCoordinatorClientGrpcSettings__BaseUrl: http://asset-cloud-migration-coordinator-service:8033
+        MigrationCoordinatorClientSettings__Implementation: Grpc
+        NAMESPACE: uam-onprem
+        NotificationRabbitMQSettings__HostName: rabbitmq-asset-solutions
+        NotificationRabbitMQSettings__Port: "5672"
+        NotificationRabbitMQSettings__Queue: amc-notification-create
+        NotificationServiceSettings__Implementation: RabbitMQ
+        OrganizationManagementClientSettings__BaseUrl: http://asset-cloud-organization-management:8024
+        OrganizationManagementClientSettings__Implementation: Grpc
+        OrganizationManagementServiceClientGrpcSettings__BaseUrl: http://asset-cloud-organization-management:8024
+        OrganizationManagementServiceClientSettings__Implementation: Grpc
+        PrimaryCacheImplementationSettings__Implementation: InMemory
+        RedisCacheSettings__DefaultDatabase: "1"
+        RedisCacheSettings__InstanceName: public-api
+        RedisCacheSettings__IsReadOnly: "false"
+        RedisCacheSettings__sslEnabled: "false"
+        RedisStreamClientSettings__DefaultDatabase: "1"
+        RedisStreamClientSettings__Enabled: "true"
+        RedisStreamClientSettings__GroupName: asset-cloud-api-group
+        RedisStreamClientSettings__SetName: asset-cloud-api-set
+        RedisStreamClientSettings__StreamName: asset-cloud-api-stream
+        RedisStreamClientSettings__sslEnabled: "false"
+        SecondaryCacheImplementationSettings__Implementation: Redis
+        Serilog__MinimumLevel__Default: Information
+        Serilog__Using: Serilog.Sinks.Console
+        SwaggerUISettings__EnableTryItOut: "false"
+        TemplateManagerGrpcSettings__BaseUrl: http://asset-cloud-template-manager:8026
+        TemplateManagerSettings__Implementation: Grpc
+        UriResolverClientSettings__BaseUrl: http://uri-resolver:8081
+        VcsIntegrationClientSettings__BaseUrl: http://asset-cloud-data-connector:8032
+        WorkflowTriggerClientSettings__BaseUrl: http://asset-cloud-workflow-trigger:8027
+        WorkflowTriggerMessageSettings__Implementation: Grpc
+        WorkflowTriggerServiceBusSettings__Mode: Topic
+        WorkflowTriggerServiceBusSettings__Topic: workflow-status-updates
+  deployment:
+    enabled: true
+    envFrom:
+      - secretRef:
+          name: public-api
+      - configMapRef:
+          name: public-api
+    livenessProbe:
+      httpGet:
+        path: /health
+        port: 8080
+    ports:
+      - containerPort: 8080
+        name: http
+        protocol: TCP
+    readinessProbe:
+      httpGet:
+        path: /health
+        port: 8080
+  disruptionBudget:
+    enabled: true
+    minAvailable: 1
+  externalSecrets:
+    enabled: false
+  fullnameOverride: public-api
+  image:
+    repository: 533267074868.dkr.ecr.eu-west-1.amazonaws.com/uam-onprem/public-api
+    tag: 2026.14.1598-hardened
+  imagePullSecrets:
+    - name: ecr-regcred
+  resources:
+    limits:
+      memory: 2Gi
+    requests:
+      cpu: 200m
+      memory: 1Gi
+  service:
+    enabled: true
+    ports:
+      - name: http
+        port: 8080
+        protocol: TCP
+  serviceAccount:
+    create: true
+    name: public-api

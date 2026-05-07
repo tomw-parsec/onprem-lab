@@ -1,0 +1,24 @@
+{{- if .Values.clusterRole.create -}}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+{{- with .Values.clusterRole }}
+metadata:
+  name: {{ required "clusterRole.name must be provided" .name }}
+  labels:
+    {{- include "cmp-helm-chart.labels" $ | nindent 4 }}
+  annotations:
+  {{- range $key, $val := .annotations }}
+    {{ $key }}: {{ $val | quote }}
+  {{- end }}
+rules:
+  {{- if not .rules -}}
+    {{- fail "clusterRole.rules must be provided" }}
+  {{- end }}
+  {{- range $index, $key := .rules }}
+  - apiGroups: {{ required "clusterRole.rules.apiGroups must be present in all the rules items" $key.apiGroups | toYaml | nindent 6 }}
+    resources: {{ required "clusterRole.rules.resources must be present in all the rules items" $key.resources | toYaml | nindent 6 }}
+    verbs: {{ required "clusterRole.rules.verbs must be present in all the rules items" $key.verbs | toYaml | nindent 6 }}
+  {{- end -}}
+
+{{- end }}
+{{- end }}

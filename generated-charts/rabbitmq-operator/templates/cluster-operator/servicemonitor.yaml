@@ -1,0 +1,72 @@
+{{- if and .Values.clusterOperator.enabled .Values.clusterOperator.serviceMonitor.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ include "rabbitmq-cluster-operator.fullname" . }}
+  labels:
+    {{- include "rabbitmq-cluster-operator.labels" . | nindent 4 }}
+    {{- with .Values.clusterOperator.serviceMonitor.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  {{- with .Values.clusterOperator.serviceMonitor.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  endpoints:
+  - port: prometheus
+    scheme: http
+    interval: {{ .Values.clusterOperator.serviceMonitor.interval }}
+    scrapeTimeout: {{ .Values.clusterOperator.serviceMonitor.scrapeTimeout }}
+  {{- if .Values.clusterOperator.serviceMonitor.endpoints.tls.enabled }}
+  - port: prometheus-tls
+    scheme: https
+    interval: {{ .Values.clusterOperator.serviceMonitor.interval }}
+    scrapeTimeout: {{ .Values.clusterOperator.serviceMonitor.scrapeTimeout }}
+    tlsConfig:
+      insecureSkipVerify: {{ .Values.clusterOperator.serviceMonitor.endpoints.tls.insecureSkipVerify }}
+      {{- with .Values.clusterOperator.serviceMonitor.endpoints.tls.ca }}
+      ca:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.clusterOperator.serviceMonitor.endpoints.tls.serverName }}
+      serverName: {{ . }}
+      {{- end }}
+  {{- end }}
+  {{- if .Values.clusterOperator.serviceMonitor.endpoints.detailed }}
+  - port: prometheus
+    scheme: http
+    path: /metrics/detailed
+    params:
+      family:
+        - queue_coarse_metrics
+        - queue_metrics
+    interval: {{ .Values.clusterOperator.serviceMonitor.interval }}
+    scrapeTimeout: {{ .Values.clusterOperator.serviceMonitor.scrapeTimeout }}
+  {{- if .Values.clusterOperator.serviceMonitor.endpoints.tls.enabled }}
+  - port: prometheus-tls
+    scheme: https
+    path: /metrics/detailed
+    params:
+      family:
+        - queue_coarse_metrics
+        - queue_metrics
+    interval: {{ .Values.clusterOperator.serviceMonitor.interval }}
+    scrapeTimeout: {{ .Values.clusterOperator.serviceMonitor.scrapeTimeout }}
+    tlsConfig:
+      insecureSkipVerify: {{ .Values.clusterOperator.serviceMonitor.endpoints.tls.insecureSkipVerify }}
+      {{- with .Values.clusterOperator.serviceMonitor.endpoints.tls.ca }}
+      ca:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.clusterOperator.serviceMonitor.endpoints.tls.serverName }}
+      serverName: {{ . }}
+      {{- end }}
+  {{- end }}
+  {{- end }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: rabbitmq
+  namespaceSelector:
+    any: {{ .Values.clusterOperator.serviceMonitor.namespaceSelector.any }}
+{{- end }}

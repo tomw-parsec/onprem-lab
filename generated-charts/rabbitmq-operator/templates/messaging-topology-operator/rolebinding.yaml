@@ -1,0 +1,35 @@
+{{- if .Values.messagingTopologyOperator.enabled }}
+{{- if .Values.messagingTopologyOperator.rbac.create }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "rabbitmq-cluster-operator.messagingTopologyFullname" . }}-leader-election-rolebinding
+  labels:
+    {{- include "rabbitmq-cluster-operator.messagingTopologyLabels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ include "rabbitmq-cluster-operator.messagingTopologyFullname" . }}-leader-election-role
+subjects:
+- kind: ServiceAccount
+  name: {{ include "rabbitmq-cluster-operator.messagingTopologyServiceAccountName" . }}
+  namespace: {{ include "rabbitmq-cluster-operator.namespace" . }}
+{{- end }}
+{{- end }}
+---
+{{- if and .Values.messagingTopologyOperator.enabled .Values.messagingTopologyOperator.rbac.create }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "rabbitmq-cluster-operator.messagingTopologyFullname" . }}-manager-rolebinding
+  labels:
+    {{- include "rabbitmq-cluster-operator.messagingTopologyLabels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ include "rabbitmq-cluster-operator.messagingTopologyFullname" . }}-manager-role
+subjects:
+- kind: ServiceAccount
+  name: {{ include "rabbitmq-cluster-operator.messagingTopologyServiceAccountName" . }}
+  namespace: {{ include "rabbitmq-cluster-operator.namespace" . }}
+{{- end }}

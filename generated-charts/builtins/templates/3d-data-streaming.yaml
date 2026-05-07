@@ -1,0 +1,1387 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: built-in-3d-data-streaming
+  labels:
+    workflow-engine/job-id: legacyJobId
+    workflow-engine/organization-id: placeholderOrgId
+spec:
+  templates:
+    - name: main
+      inputs:
+        parameters:
+          - name: argoEnv
+            value: 'prd'
+          - name: datasetId
+            value: '{{ "{{" }}workflow.parameters.datasetId{{ "}}" }}'
+          - name: datasetVersionId
+            value: '{{ "{{" }}workflow.parameters.datasetVersionId{{ "}}" }}'
+          - name: outputDatasetId
+            value: '{{ "{{" }}workflow.parameters.outputDatasetId{{ "}}" }}'
+          - name: inputFileList
+            value: '{{ "{{" }}workflow.parameters.inputFileList{{ "}}" }}'
+          - name: workflowVersion
+            value: '1.8.1'
+          - name: spatializerVersion
+            value: '1.24.0'
+
+        outputs: {}
+      nodeSelector:
+        aks-node-pool: argocpu
+      dag:
+        tasks:
+          # We reset this label to ensure that we overwrite the previous value
+          # if the workflow template is run using `Resubmit`
+          - name: reset-3dds-labels
+            template: set-3dds-labels
+            arguments:
+              parameters:
+                - name: logLevel
+                  value: 'none'
+          - name: download-dataset
+            template: storage-tool
+            arguments:
+              parameters:
+                - name: datasetId
+                  value: '{{ "{{" }}inputs.parameters.datasetId{{ "}}" }}'
+                - name: datasetVersionId
+                  value: '{{ "{{" }}inputs.parameters.datasetVersionId{{ "}}" }}'
+                - name: mode
+                  value: download
+                - name: sourcePath
+                  value: /workspace/input
+                - name: uploadResultsParamName
+                  value: download-results
+          - name: find-pixyz-files
+            template: find-pixyz-files
+            arguments:
+              parameters:
+                - name: inputFileList
+                  value: '{{ "{{" }}inputs.parameters.inputFileList{{ "}}" }}'
+            depends: download-dataset
+          - name: create-hlod-dataset-version
+            template: create-hlod-dataset-version
+            arguments:
+              parameters:
+                - name: outputDatasetId
+                  value: '{{ "{{" }}inputs.parameters.outputDatasetId{{ "}}" }}'
+          - name: import
+            template: import
+            arguments:
+              parameters:
+                - name: inputFile
+                  value: '/workspace/input/{{ "{{" }}item.sourceName{{ "}}" }}'
+                - name: exportFile
+                  value: '/workspace/{{ "{{" }}item.export{{ "}}" }}'
+                - name: syncDir
+                  value: '/workspace/{{ "{{" }}item.sync{{ "}}" }}'
+                - name: sourceName
+                  value: '{{ "{{" }}item.sourceName{{ "}}" }}'
+                - name: outputDatasetId
+                  value: '{{ "{{" }}inputs.parameters.outputDatasetId{{ "}}" }}'
+                - name: outputDatasetVersionId
+                  value: '{{ "{{" }}tasks.create-hlod-dataset-version.outputs.result{{ "}}" }}'
+                - name: argoEnv
+                  value: '{{ "{{" }}inputs.parameters.argoEnv{{ "}}" }}'
+                - name: spatializerVersion
+                  value: '{{ "{{" }}inputs.parameters.spatializerVersion{{ "}}" }}'
+            withParam: '{{ "{{" }}tasks.find-pixyz-files.outputs.parameters.inputFileList{{ "}}" }}'
+            depends: >-
+              find-pixyz-files && create-hlod-dataset-version
+          - name: spatialize
+            template: spatializer
+            arguments:
+              parameters:
+                - name: argoEnv
+                  value: '{{ "{{" }}inputs.parameters.argoEnv{{ "}}" }}'
+                - name: spatializerVersion
+                  value: '{{ "{{" }}inputs.parameters.spatializerVersion{{ "}}" }}'
+            depends: import || import.Failed
+          - name: metadata-optimize
+            template: metadata-optimize
+            arguments:
+              parameters:
+                - name: outputDatasetId
+                  value: '{{ "{{" }}inputs.parameters.outputDatasetId{{ "}}" }}'
+                - name: outputDatasetVersionId
+                  value: '{{ "{{" }}tasks.create-hlod-dataset-version.outputs.result{{ "}}" }}'
+                - name: argoEnv
+                  value: '{{ "{{" }}inputs.parameters.argoEnv{{ "}}" }}'
+                - name: spatializerVersion
+                  value: '{{ "{{" }}inputs.parameters.spatializerVersion{{ "}}" }}'
+            depends: import || import.Failed
+          - name: count-3d-tiles-content-workers
+            template: tile-content-publisher-counter
+            arguments:
+              parameters:
+                - name: argoEnv
+                  value: '{{ "{{" }}inputs.parameters.argoEnv{{ "}}" }}'
+                - name: spatializerVersion
+                  value: '{{ "{{" }}inputs.parameters.spatializerVersion{{ "}}" }}'
+            depends: spatialize
+          - name: build-3d-tiles-content
+            template: tile-content-publisher
+            arguments:
+              parameters:
+                - name: timeout
+                  value: 24h
+                - name: workerId
+                  value: '{{ "{{" }}item{{ "}}" }}'
+                - name: argoEnv
+                  value: '{{ "{{" }}inputs.parameters.argoEnv{{ "}}" }}'
+                - name: spatializerVersion
+                  value: '{{ "{{" }}inputs.parameters.spatializerVersion{{ "}}" }}'
+            withParam: '{{ "{{" }}tasks.count-3d-tiles-content-workers.outputs.parameters.workerArray{{ "}}" }}'
+            depends: count-3d-tiles-content-workers
+          - name: metadata-publish-tiles
+            template: metadata-publish-tiles
+            arguments:
+              parameters:
+                - name: outputDatasetId
+                  value: '{{ "{{" }}inputs.parameters.outputDatasetId{{ "}}" }}'
+                - name: outputDatasetVersionId
+                  value: '{{ "{{" }}tasks.create-hlod-dataset-version.outputs.result{{ "}}" }}'
+                - name: argoEnv
+                  value: '{{ "{{" }}inputs.parameters.argoEnv{{ "}}" }}'
+                - name: spatializerVersion
+                  value: '{{ "{{" }}inputs.parameters.spatializerVersion{{ "}}" }}'
+            depends: build-3d-tiles-content.Succeeded || build-3d-tiles-content.Failed
+          - name: build-3d-tiles
+            template: tile-publisher
+            arguments:
+              parameters:
+                - name: argoEnv
+                  value: '{{ "{{" }}inputs.parameters.argoEnv{{ "}}" }}'
+                - name: spatializerVersion
+                  value: '{{ "{{" }}inputs.parameters.spatializerVersion{{ "}}" }}'
+            depends: build-3d-tiles-content.Succeeded || build-3d-tiles-content.Failed || build-3d-tiles-content.Skipped
+          - name: analyze
+            template: scene-analyzer
+            arguments:
+              parameters:
+                - name: reportFilename
+                  value: report.md
+                - name: workflowId
+                  value: '{{ "{{" }}workflow.name{{ "}}" }}'
+                - name: datasetId
+                  value: '{{ "{{" }}inputs.parameters.datasetId{{ "}}" }}'
+                - name: datasetVersionId
+                  value: '{{ "{{" }}inputs.parameters.datasetVersionId{{ "}}" }}'
+                - name: argoEnv
+                  value: '{{ "{{" }}inputs.parameters.argoEnv{{ "}}" }}'
+                - name: spatializerVersion
+                  value: '{{ "{{" }}inputs.parameters.spatializerVersion{{ "}}" }}'
+            depends: build-3d-tiles
+          - name: write-publisher-info
+            template: write-publisher-info
+            arguments:
+              parameters:
+                - name: workflowVersion
+                  value: '{{ "{{" }}inputs.parameters.workflowVersion{{ "}}" }}'
+            depends: analyze || analyze.Failed
+          - name: validate-import
+            template: validate-import
+            arguments:
+              parameters:
+                - name: argoEnv
+                  value: '{{ "{{" }}inputs.parameters.argoEnv{{ "}}" }}'
+                - name: spatializerVersion
+                  value: '{{ "{{" }}inputs.parameters.spatializerVersion{{ "}}" }}'
+            # We should probably move the writing of publisherInfo file to this step
+            depends: reset-3dds-labels && write-publisher-info && metadata-optimize && (metadata-publish-tiles || metadata-publish-tiles.Omitted)
+          - name: upload-dataset
+            template: storage-tool
+            arguments:
+              parameters:
+                - name: datasetId
+                  value: '{{ "{{" }}inputs.parameters.outputDatasetId{{ "}}" }}'
+                - name: datasetVersionId
+                  value: '{{ "{{" }}tasks.create-hlod-dataset-version.outputs.result{{ "}}" }}'
+                - name: mode
+                  value: upload
+                - name: sourcePath
+                  value: /workspace/out
+                - name: uploadResultsParamName
+                  value: upload-results
+            depends: validate-import || validate-import.Failed
+            # 200 = logs parsing error: A parsing failure may also mean that some events will be lost. A discussion needs to be add on what to do with that,
+            # but wait until we have confirmed that such failures really happen before taking action.
+            when: '{{ "{{" }}tasks.validate-import.exitCode{{ "}}" }} == 0 || {{ "{{" }}tasks.validate-import.exitCode{{ "}}" }} == 200'
+          - name: set-3dds-labels
+            template: set-3dds-labels
+            arguments:
+              parameters:
+                - name: logLevel
+                  value: '{{ "{{" }}= jsonpath(tasks["validate-import"].outputs.parameters.result, "$.logLevel"){{ "}}" }}'
+            depends: upload-dataset.Succeeded
+      tolerations:
+        - key: argo-workflows
+          operator: Equal
+          value: cpu
+          effect: NoSchedule
+    - name: import
+      inputs:
+        parameters:
+          - name: inputFile
+          - name: exportFile
+          - name: syncDir
+          - name: sourceName
+          - name: outputDatasetId
+          - name: outputDatasetVersionId
+          - name: argoEnv
+          - name: spatializerVersion
+      metadata: {}
+      dag:
+        tasks:
+          - name: pixyz-file-import
+            template: pixyz-file-import
+            arguments:
+              parameters:
+                - name: inputFile
+                  value: '{{ "{{" }}inputs.parameters.inputFile{{ "}}" }}'
+                - name: sourceName
+                  value: '{{ "{{" }}inputs.parameters.sourceName{{ "}}" }}'
+                - name: outputFile
+                  value: '{{ "{{" }}inputs.parameters.exportFile{{ "}}" }}'
+                - name: argoEnv
+                  value: '{{ "{{" }}inputs.parameters.argoEnv{{ "}}" }}'
+                - name: spatializerVersion
+                  value: '{{ "{{" }}inputs.parameters.spatializerVersion{{ "}}" }}'
+          - name: pixyz-publisher
+            template: pixyz-publisher
+            arguments:
+              parameters:
+                - name: inputFile
+                  value: '{{ "{{" }}inputs.parameters.exportFile{{ "}}" }}'
+                - name: sourceName
+                  value: '{{ "{{" }}inputs.parameters.sourceName{{ "}}" }}'
+                - name: outputDataSetId
+                  value: '{{ "{{" }}inputs.parameters.outputDatasetId{{ "}}" }}'
+                - name: outputDataSetVersionId
+                  value: '{{ "{{" }}inputs.parameters.outputDatasetVersionId{{ "}}" }}'
+                - name: outputDirectory
+                  value: '{{ "{{" }}inputs.parameters.syncDir{{ "}}" }}'
+                - name: argoEnv
+                  value: '{{ "{{" }}inputs.parameters.argoEnv{{ "}}" }}'
+                - name: spatializerVersion
+                  value: '{{ "{{" }}inputs.parameters.spatializerVersion{{ "}}" }}'
+            depends: pixyz-file-import
+    - name: storage-tool
+      inputs:
+        parameters:
+          - name: datasetId
+          - name: datasetVersionId
+          - name: mode
+          - name: sourcePath
+          - name: uploadResultsParamName
+      outputs:
+        parameters:
+          - name: '{{ "{{" }}inputs.parameters.uploadResultsParamName{{ "}}" }}'
+            valueFrom:
+              path: /workspace/workspace-index-upload.json
+              default: ''
+      nodeSelector:
+        aks-node-pool: argocpu
+      metadata: {}
+      container:
+        name: storage-tool
+        image: {{ .Values.storageTool3ddsImage }}
+        command:
+          - dotnet
+          - StorageTool.dll
+        args:
+          - /Mode={{ "{{" }}inputs.parameters.mode{{ "}}" }}
+          - /Host={{ .Values.workspaceServiceHost }}
+          - /DataSetId={{ "{{" }}inputs.parameters.datasetId{{ "}}" }}
+          - /DataSetVersionId={{ "{{" }}inputs.parameters.datasetVersionId{{ "}}" }}
+          - /MaxParallelDownloads=8
+          - /SourcePath={{ "{{" }}inputs.parameters.sourcePath{{ "}}" }}
+          - /ArtifactFilePath=/workspace/workspace-index-upload.json
+          - /AMGrpcConfig:JobProgressMessage:OrganizationId={{ "{{" }}workflow.labels.workflow-engine/organization-id{{ "}}" }}
+          - /AMGrpcConfig:JobProgressMessage:JobId={{ "{{" }}workflow.labels.workflow-engine/job-id{{ "}}" }}
+          - /FilePatternsToCompress=*.json,*.glb,*.jsonl
+          - /PlasticCompressionEnabled=false
+        env:
+          - name: STORAGETOOL_AssetManagerClient__IngestorServiceAddress
+            value: {{ .Values.assetCloudIngestorHost }}
+          - name: STORAGETOOL_AssetManagerClient__OrganizationManagementServiceAddress
+            value: {{ .Values.assetCloudOrganizationManagementHost }}
+          - name: STORAGETOOL_AssetManagerClient__WorkflowTriggerServiceAddress
+            value: {{ .Values.assetCloudWorkflowTriggerHost }}
+        resources:
+          limits:
+            cpu: '2'
+            memory: 2000Mi
+          requests:
+            cpu: '2'
+            memory: 2000Mi
+        volumeMounts:
+          - name: sync-share
+            mountPath: /workspace
+            subPath: '{{ "{{" }}workflow.namespace{{ "}}" }}/{{ "{{" }}workflow.name{{ "}}" }}'
+          - name: uvcs-pem-file
+            mountPath: /etc/ssl/certs/ssl-certificate.pem
+            subPath: ssl-certificate.pem
+      volumes:
+        - name: sync-share
+          persistentVolumeClaim:
+            claimName: azurefile-sync-share-default
+        - name: uvcs-pem-file
+          secret:
+            secretName: custom-ca-certificate-pem
+      retryStrategy:
+        limit: '3'
+        retryPolicy: Always
+      tolerations:
+        - key: argo-workflows
+          operator: Equal
+          value: cpu
+          effect: NoSchedule
+    - name: find-pixyz-files
+      inputs:
+        parameters:
+          - name: inputFileList
+        artifacts:
+          - name: script
+            path: /tmp/script.py
+            raw:
+              data: |
+                import argparse
+                import os
+                import logging
+                import pxz
+                import json
+                import fnmatch
+                from urllib.parse import unquote
+                
+                logging.basicConfig(level=logging.INFO)
+                
+                cmdLineParser = argparse.ArgumentParser()
+                
+                cmdLineParser.add_argument(
+                    "--inputFileListDir",
+                    required=True,
+                    type=str
+                )
+                
+                cmdLineParser.add_argument(
+                    "--inputFileList",
+                    required=False,
+                    type=str
+                )
+                
+                cmdLineParser.add_argument(
+                    "--exportRoot",
+                    required=True,
+                    type=str
+                )
+                
+                cmdLineParser.add_argument(
+                    "--syncRoot",
+                    required=True,
+                    type=str
+                )
+                
+                cmdLineParser.add_argument(
+                    "--outputFile",
+                    required=True,
+                    type=str
+                )
+                
+                args = cmdLineParser.parse_args()
+                
+                # Resolve inputFileListDir to an absolute path based on the location of outputFile
+                outputFileDir = os.path.dirname(args.outputFile)
+                args.inputFileListDir = os.path.join(outputFileDir, args.inputFileListDir)
+                
+                def get_files(path):
+                    files = []
+                
+                    if os.path.isfile(path):
+                        files.append(path)
+                    else:
+                        for dirpath, dirnames, filenames in os.walk(path):
+                            for filename in filenames:
+                                files.append(os.path.join(dirpath, filename))
+                
+                    relativeFilePaths = []
+                    for file in files:
+                        relativeFilePaths.append(os.path.relpath(file, args.inputFileListDir))
+                
+                    return relativeFilePaths
+                
+                
+                def get_all_supported_import_extensions():
+                    extensions = []
+                    formats = pxz.io.getImportFormats()
+                    for fmt in formats:
+                        for ext in fmt.extensions:
+                            extensions.append(ext.lower())
+                    return extensions
+                
+                # files is a url encoded list
+                parsedInputPaths = []
+                
+                if args.inputFileList:
+                    for encodedFileName in args.inputFileList.split():
+                        relativeFilePath = unquote(encodedFileName)
+                        parsedInputPaths.append(os.path.join(args.inputFileListDir, relativeFilePath))
+                else:
+                    parsedInputPaths.append(args.inputFileListDir)
+                
+                # some paths might be directories, expand them and validate they are of a supported extension
+                supported_formats = get_all_supported_import_extensions()
+                logging.info("Supported formats: " + str(supported_formats))
+                
+                compatibleFileSet = list()
+                for path in parsedInputPaths:
+                    for realFile in get_files(path):
+                        # TODO: If `inputFileList` is specified but the file is not compatible with Pixyz, we should add it to the list
+                        # with a status saying it was not compatible and log an error during the `validate-import` step.
+                        if any(fnmatch.fnmatch(realFile.lower(), ext) for ext in supported_formats):
+                            compatibleFileSet.append({
+                                "export": os.path.join(args.exportRoot, realFile) + ".pxz",
+                                "sync": os.path.join(args.syncRoot, realFile),
+                                "sourceName": realFile})
+                
+                logging.info("Compatible files: " + str(compatibleFileSet))
+                
+                # create the output directories
+                os.makedirs(os.path.join(outputFileDir, args.exportRoot), exist_ok=True)
+                os.makedirs(os.path.join(outputFileDir, args.syncRoot), exist_ok=True)
+                
+                # write the files to json
+                with open(args.outputFile, "w") as f:
+                    json.dump(compatibleFileSet, f, ensure_ascii=False)
+      outputs:
+        parameters:
+          - name: inputFileList
+            valueFrom:
+              path: /workspace/inputFileList.json
+      nodeSelector:
+        aks-node-pool: argocpu
+      metadata: {}
+      container:
+        name: find-pixyz-files
+        image: {{ .Values.pixyz3ddsImage }}
+        command:
+          - /opt/entrypoint.sh
+        args:
+          - 3dds
+          - /tmp/script.py
+          - '--outputFile'
+          - /workspace/inputFileList.json
+          - --inputFileListDir
+          - input
+          - --inputFileList
+          - '{{ "{{" }}inputs.parameters.inputFileList{{ "}}" }}'
+          - --exportRoot
+          - export
+          - --syncRoot
+          - sync/syncmodels
+        resources:
+          limits:
+            cpu: '1'
+            memory: 1000Mi
+          requests:
+            cpu: '1'
+            memory: 1000Mi
+        volumeMounts:
+          - name: sync-share
+            mountPath: /workspace
+            subPath: '{{ "{{" }}workflow.namespace{{ "}}" }}/{{ "{{" }}workflow.name{{ "}}" }}'
+          - name: pixyz-license-vol
+            mountPath: /usr/share/3DDS/licenses
+      volumes:
+        - name: pixyz-license-vol
+          secret:
+            secretName: pixyz-license-3dds
+        - name: sync-share
+          persistentVolumeClaim:
+            claimName: azurefile-sync-share-default
+      retryStrategy:
+        limit: '3'
+        retryPolicy: Always
+      tolerations:
+        - key: argo-workflows
+          operator: Equal
+          value: cpu
+          effect: NoSchedule
+    - name: write-publisher-info
+      inputs:
+        parameters:
+          - name: workflowVersion
+        artifacts:
+          - name: script
+            path: /tmp/script.py
+            raw:
+              data: |
+                import argparse
+                import json
+                import os
+                
+                cmdLineParser = argparse.ArgumentParser()
+                
+                cmdLineParser.add_argument(
+                    "--outputFile",
+                    required=True,
+                    type=str,
+                    help="the file containing the results",
+                )
+                
+                cmdLineParser.add_argument(
+                    "--publisherVersion",
+                    required=True,
+                    type=str,
+                    help="version of the publisher",
+                )
+                
+                cmdLineParser.add_argument(
+                    "--publisherName",
+                    required=True,
+                    type=str,
+                    help="the file containing the results",
+                )
+                
+                args = cmdLineParser.parse_args()
+                
+                # Data to be written
+                publisherInfo = {"name": args.publisherName, "version": args.publisherVersion}
+                
+                # write the files to json
+                os.makedirs(os.path.dirname(args.outputFile), exist_ok=True)
+                with open(args.outputFile, "w") as f:
+                    json.dump(publisherInfo, f, ensure_ascii=False)
+      nodeSelector:
+        aks-node-pool: argocpu
+      metadata: {}
+      container:
+        name: write-publisher-info
+        image: {{ .Values.builtinPythonImage }}
+        command:
+          - python
+        args:
+          - /tmp/script.py
+          - --publisherVersion
+          - '{{ "{{" }}inputs.parameters.workflowVersion{{ "}}" }}'
+          - --publisherName
+          - 'com.unity.3d-data-streaming'
+          - '--outputFile'
+          - /workspace/out/publisherInfo.json
+        resources:
+          limits:
+            cpu: '1'
+            memory: 1000Mi
+          requests:
+            cpu: '1'
+            memory: 1000Mi
+        volumeMounts:
+          - name: sync-share
+            mountPath: /workspace
+            subPath: '{{ "{{" }}workflow.namespace{{ "}}" }}/{{ "{{" }}workflow.name{{ "}}" }}'
+          - name: pixyz-license-vol
+            mountPath: /usr/share/3DDS/licenses
+      volumes:
+        - name: pixyz-license-vol
+          secret:
+            secretName: pixyz-license-3dds
+        - name: sync-share
+          persistentVolumeClaim:
+            claimName: azurefile-sync-share-default
+      retryStrategy:
+        limit: '3'
+        retryPolicy: Always
+      tolerations:
+        - key: argo-workflows
+          operator: Equal
+          value: cpu
+          effect: NoSchedule
+    - name: pixyz-file-import
+      inputs:
+        parameters:
+          - name: inputFile
+          - name: sourceName
+          - name: outputFile
+          - name: argoEnv
+          - name: spatializerVersion
+      container:
+        name: pixyz-file-import
+        image: '{{ .Values.argoSpatializerImagePath }}:{{ "{{" }}inputs.parameters.spatializerVersion{{ "}}" }}'
+        command:
+          - dotnet
+          - Spatializer.dll
+        args:
+          - import
+          - -i
+          - '{{ "{{" }}inputs.parameters.inputFile{{ "}}" }}'
+          - -o
+          - '{{ "{{" }}inputs.parameters.outputFile{{ "}}" }}'
+        securityContext:
+          runAsUser: 1654
+        env:
+          - name: ARGO_ENVIRONMENT
+            value: '{{ "{{" }}inputs.parameters.argoEnv{{ "}}" }}'
+          # Logging
+          - name: SPATIALIZER_Logging__File__Path
+            value: /workspace/logs/{{ "{{" }}inputs.parameters.sourceName{{ "}}" }}/import.log
+        resources:
+          limits:
+            cpu: '12'
+          requests:
+            cpu: '2'
+        volumeMounts:
+          - name: sync-share
+            mountPath: /workspace
+            subPath: '{{ "{{" }}workflow.namespace{{ "}}" }}/{{ "{{" }}workflow.name{{ "}}" }}'
+          - name: pixyz-license-vol
+            mountPath: /usr/share/3DDS/licenses
+        imagePullPolicy: IfNotPresent
+      volumes:
+        - name: pixyz-license-vol
+          secret:
+            secretName: pixyz-license-3dds
+        - name: sync-share
+          persistentVolumeClaim:
+            claimName: azurefile-sync-share-default
+      retryStrategy:
+        limit: '2'
+        retryPolicy: Always
+        expression: 'asInt(lastRetry.exitCode) == 137'
+      tolerations:
+        - key: argo-workflows
+          operator: Equal
+          value: cpu
+          effect: NoSchedule
+      # Adjust memory based on node pool configuration. Make sure the number of items in the array
+      # matches `retryStrategy.limit` + 1
+      podSpecPatch: |
+        {
+          "spec": {
+            "nodeSelector": {
+              "aks-node-pool": "{{ "{{" }}=['argocpu','argocpu-large','argocpu-large'][sprig.int(retries)]{{ "}}" }}"
+            }
+          },
+          "tolerations": [
+             {
+               "key": "aks-node-pool",
+               "operator": "Equal",
+               "value": "{{ "{{" }}=['argocpu','argocpu-large','argocpu-large'][sprig.int(retries)]{{ "}}" }}",
+               "effect": "NoSchedule"
+             }
+           ],
+          "containers":[{
+            "name": "main",
+            "resources": {
+              "requests": {
+                "memory": "{{ "{{" }}=[32,96,192][sprig.int(retries)]{{ "}}" }}Gi"
+              },
+              "limits": {
+                "memory": "{{ "{{" }}=[32,96,192][sprig.int(retries)]{{ "}}" }}Gi"
+              }
+            {{ "}}" }}]
+        }
+    - name: spatializer
+      inputs:
+        parameters:
+          - name: argoEnv
+          - name: spatializerVersion
+      nodeSelector:
+        aks-node-pool: argocpu
+      container:
+        name: spatializer
+        image: '{{ .Values.argoSpatializerImagePath }}:{{ "{{" }}inputs.parameters.spatializerVersion{{ "}}" }}'
+        command:
+          - dotnet
+          - Spatializer.dll
+        args:
+          - spatialize
+          - -i
+          - /workspace/sync/syncmodels
+          - -o
+          - /workspace/sync/nodes
+        securityContext:
+          runAsUser: 1654
+        env:
+          - name: ARGO_ENVIRONMENT
+            value: '{{ "{{" }}inputs.parameters.argoEnv{{ "}}" }}'
+          # Logging
+          - name: SPATIALIZER_Logging__File__Path
+            value: /workspace/logs/spatialize.log
+        resources:
+          limits:
+            cpu: '4'
+            memory: 16000Mi
+          requests:
+            cpu: '2'
+            memory: 8000Mi
+        volumeMounts:
+          - name: sync-share
+            mountPath: /workspace
+            subPath: '{{ "{{" }}workflow.namespace{{ "}}" }}/{{ "{{" }}workflow.name{{ "}}" }}'
+          - name: pixyz-license-vol
+            mountPath: /usr/share/3DDS/licenses
+        imagePullPolicy: IfNotPresent
+      volumes:
+        - name: sync-share
+          persistentVolumeClaim:
+            claimName: azurefile-sync-share-default
+        - name: pixyz-license-vol
+          secret:
+            secretName: pixyz-license-3dds
+      retryStrategy:
+        limit: '2'
+        retryPolicy: Always
+        expression: 'asInt(lastRetry.exitCode) == 137'
+      tolerations:
+        - key: argo-workflows
+          operator: Equal
+          value: cpu
+          effect: NoSchedule
+      podSpecPatch: |
+        containers:
+          - name: main
+            resources:
+              requests:
+                memory: "{{ "{{" }}=[16,64,128][sprig.int(retries)]{{ "}}" }}Gi"
+              limits:
+                memory: "{{ "{{" }}=[16,64,128][sprig.int(retries)]{{ "}}" }}Gi"
+    - name: tile-content-publisher-counter
+      inputs:
+        parameters:
+          - name: argoEnv
+          - name: spatializerVersion
+      nodeSelector:
+        aks-node-pool: argocpu
+      metadata: {}
+      outputs:
+        parameters:
+          - name: workerArray
+            valueFrom:
+              path: /workspace/workerArray.json
+      container:
+        name: tile-content-publisher-counter
+        image: '{{ .Values.argoSpatializerImagePath }}:{{ "{{" }}inputs.parameters.spatializerVersion{{ "}}" }}'
+        command:
+          - dotnet
+          - Spatializer.dll
+        args:
+          - worker-count
+          - -i
+          - /workspace/sync/nodes
+          - -o
+          - /workspace/workerArray.json
+          - -m
+          - '50'
+        securityContext:
+          runAsUser: 1654
+        env:
+          - name: ARGO_ENVIRONMENT
+            value: '{{ "{{" }}inputs.parameters.argoEnv{{ "}}" }}'
+          # Logging
+          - name: SPATIALIZER_Logging__File__Path
+            value: /workspace/logs/worker-count.log
+        resources:
+          limits:
+            cpu: '2'
+            memory: 2000Mi
+          requests:
+            cpu: '1'
+            memory: 1000Mi
+        volumeMounts:
+          - name: sync-share
+            mountPath: /workspace
+            subPath: '{{ "{{" }}workflow.namespace{{ "}}" }}/{{ "{{" }}workflow.name{{ "}}" }}'
+          - name: pixyz-license-vol
+            mountPath: /usr/share/3DDS/licenses
+        imagePullPolicy: IfNotPresent
+      volumes:
+        - name: sync-share
+          persistentVolumeClaim:
+            claimName: azurefile-sync-share-default
+        - name: pixyz-license-vol
+          secret:
+            secretName: pixyz-license-3dds
+      retryStrategy:
+        limit: '3'
+        retryPolicy: Always
+      tolerations:
+        - key: argo-workflows
+          operator: Equal
+          value: cpu
+          effect: NoSchedule
+    - name: tile-content-publisher
+      inputs:
+        parameters:
+          - name: timeout
+          - name: workerId
+          - name: argoEnv
+          - name: spatializerVersion
+      nodeSelector:
+        aks-node-pool: argocpu
+      metadata: {}
+      container:
+        name: tile-content-publisher
+        image: '{{ .Values.argoSpatializerImagePath }}:{{ "{{" }}inputs.parameters.spatializerVersion{{ "}}" }}'
+        command:
+          - dotnet
+          - Spatializer.dll
+        args:
+          - build-proxies
+          - -i
+          - /workspace/sync/nodes
+          - -o
+          - /workspace/out
+          - -w
+          - '{{ "{{" }}inputs.parameters.workerId{{ "}}" }}'
+        securityContext:
+          runAsUser: 1654
+        env:
+          - name: ARGO_ENVIRONMENT
+            value: '{{ "{{" }}inputs.parameters.argoEnv{{ "}}" }}'
+          - name: SPATIALIZER_TileSetContent__Synchronization__MaxRetries
+            value: '10'
+          # Logging
+          - name: SPATIALIZER_Logging__File__Path
+            value: /workspace/logs/build-proxies-worker{{ "{{" }}inputs.parameters.workerId{{ "}}" }}-retry{{ "{{" }}retries{{ "}}" }}.log
+        resources:
+          limits:
+            cpu: '8'
+            memory: 48000Mi
+          requests:
+            cpu: '4'
+            memory: 8000Mi
+        volumeMounts:
+          - name: sync-share
+            mountPath: /workspace
+            subPath: '{{ "{{" }}workflow.namespace{{ "}}" }}/{{ "{{" }}workflow.name{{ "}}" }}'
+          - name: pixyz-license-vol
+            mountPath: /usr/share/3DDS/licenses
+        imagePullPolicy: IfNotPresent
+      volumes:
+        - name: sync-share
+          persistentVolumeClaim:
+            claimName: azurefile-sync-share-default
+        - name: pixyz-license-vol
+          secret:
+            secretName: pixyz-license-3dds
+      retryStrategy:
+        limit: '100'
+        retryPolicy: Always
+      tolerations:
+        - key: argo-workflows
+          operator: Equal
+          value: cpu
+          effect: NoSchedule
+      timeout: '{{ "{{" }}inputs.parameters.timeout{{ "}}" }}'
+    - name: tile-publisher
+      inputs:
+        parameters:
+          - name: argoEnv
+          - name: spatializerVersion
+      nodeSelector:
+        aks-node-pool: argocpu
+      metadata: {}
+      container:
+        name: tile-publisher
+        image: '{{ .Values.argoSpatializerImagePath }}:{{ "{{" }}inputs.parameters.spatializerVersion{{ "}}" }}'
+        command:
+          - dotnet
+          - Spatializer.dll
+        args:
+          - build-tiles
+          - -i
+          - /workspace/sync/nodes
+          - -o
+          - /workspace/out
+        securityContext:
+          runAsUser: 1654
+        env:
+          - name: ARGO_ENVIRONMENT
+            value: '{{ "{{" }}inputs.parameters.argoEnv{{ "}}" }}'
+          # Logging
+          - name: SPATIALIZER_Logging__File__Path
+            value: /workspace/logs/build-tiles.log
+        resources:
+          limits:
+            cpu: '2'
+            memory: 4000Mi
+          requests:
+            cpu: '2'
+            memory: 2000Mi
+        volumeMounts:
+          - name: sync-share
+            mountPath: /workspace
+            subPath: '{{ "{{" }}workflow.namespace{{ "}}" }}/{{ "{{" }}workflow.name{{ "}}" }}'
+          - name: pixyz-license-vol
+            mountPath: /usr/share/3DDS/licenses
+        imagePullPolicy: IfNotPresent
+      volumes:
+        - name: sync-share
+          persistentVolumeClaim:
+            claimName: azurefile-sync-share-default
+        - name: pixyz-license-vol
+          secret:
+            secretName: pixyz-license-3dds
+      retryStrategy:
+        limit: '3'
+        retryPolicy: Always
+      tolerations:
+        - key: argo-workflows
+          operator: Equal
+          value: cpu
+          effect: NoSchedule
+    - name: scene-analyzer
+      inputs:
+        parameters:
+          - name: reportFilename
+          - name: workflowId
+          - name: datasetId
+          - name: datasetVersionId
+          - name: argoEnv
+          - name: spatializerVersion
+      outputs:
+        artifacts:
+          - name: analysis
+            path: '/workspace/out/{{ "{{" }}inputs.parameters.reportFilename{{ "}}" }}'
+            archive:
+              none: {}
+      nodeSelector:
+        aks-node-pool: argocpu
+      container:
+        name: scene-analyzer
+        image: '{{ .Values.argoSpatializerImagePath }}:{{ "{{" }}inputs.parameters.spatializerVersion{{ "}}" }}'
+        command:
+          - dotnet
+          - Spatializer.dll
+        args:
+          - analyze
+          - -i
+          - /workspace/out
+          - -o
+          - '{{ "{{" }}inputs.parameters.reportFilename{{ "}}" }}'
+        securityContext:
+          runAsUser: 1654
+        env:
+          - name: ARGO_ENVIRONMENT
+            value: '{{ "{{" }}inputs.parameters.argoEnv{{ "}}" }}'
+          - name: SPATIALIZER_Analyzer__WorkflowInformation__WorkflowId
+            value: '{{ "{{" }}inputs.parameters.workflowId{{ "}}" }}'
+          - name: SPATIALIZER_Analyzer__WorkflowInformation__DatasetId
+            value: '{{ "{{" }}inputs.parameters.datasetId{{ "}}" }}'
+          - name: SPATIALIZER_Analyzer__WorkflowInformation__DatasetVersionId
+            value: '{{ "{{" }}inputs.parameters.datasetVersionId{{ "}}" }}'
+          # Logging
+          - name: SPATIALIZER_Logging__File__Path
+            value: /workspace/logs/analyze.log
+        resources:
+          limits:
+            cpu: '4'
+            memory: 16000Mi
+          requests:
+            cpu: '2'
+            memory: 8000Mi
+        volumeMounts:
+          - name: sync-share
+            mountPath: /workspace
+            subPath: '{{ "{{" }}workflow.namespace{{ "}}" }}/{{ "{{" }}workflow.name{{ "}}" }}'
+          - name: pixyz-license-vol
+            mountPath: /usr/share/3DDS/licenses
+        imagePullPolicy: IfNotPresent
+      volumes:
+        - name: sync-share
+          persistentVolumeClaim:
+            claimName: azurefile-sync-share-default
+        - name: pixyz-license-vol
+          secret:
+            secretName: pixyz-license-3dds
+      retryStrategy:
+        limit: '3'
+        retryPolicy: Always
+        expression: 'asInt(lastRetry.exitCode) == 137'
+      tolerations:
+        - key: argo-workflows
+          operator: Equal
+          value: cpu
+          effect: NoSchedule
+      podSpecPatch: |
+        containers:
+          - name: main
+            resources:
+              requests:
+                memory: "{{ "{{" }}=8 + sprig.int(retries) * 16{{ "}}" }}Gi"
+              limits:
+                memory: "{{ "{{" }}=16 + sprig.int(retries) * 16{{ "}}" }}Gi"
+    - name: validate-import
+      inputs:
+        parameters:
+          - name: argoEnv
+          - name: spatializerVersion
+      outputs:
+        parameters:
+          - name: result
+            valueFrom:
+              path: /workspace/validate-import-result.json
+      nodeSelector:
+        aks-node-pool: argocpu
+      container:
+        name: validate-import
+        image: '{{ .Values.argoSpatializerImagePath }}:{{ "{{" }}inputs.parameters.spatializerVersion{{ "}}" }}'
+        command:
+          - dotnet
+          - Spatializer.dll
+        args:
+          - validate-import
+          - -i
+          - /workspace/inputFileList.json
+          - -o
+          - out/publisherEvents.jsonl
+          - -l
+          - logs
+          - -r
+          - validate-import-result.json
+        securityContext:
+          runAsUser: 1654
+        env:
+          - name: ARGO_ENVIRONMENT
+            value: '{{ "{{" }}inputs.parameters.argoEnv{{ "}}" }}'
+          # Logging
+          - name: SPATIALIZER_Logging__File__Path
+            value: /workspace/logs/validate-import.log
+        resources:
+          limits:
+            cpu: '4'
+            memory: 4000Mi
+          requests:
+            cpu: '2'
+            memory: 1000Mi
+        volumeMounts:
+          - name: sync-share
+            mountPath: /workspace
+            subPath: '{{ "{{" }}workflow.namespace{{ "}}" }}/{{ "{{" }}workflow.name{{ "}}" }}'
+          - name: pixyz-license-vol
+            mountPath: /usr/share/3DDS/licenses
+        imagePullPolicy: IfNotPresent
+      volumes:
+        - name: sync-share
+          persistentVolumeClaim:
+            claimName: azurefile-sync-share-default
+        - name: pixyz-license-vol
+          secret:
+            secretName: pixyz-license-3dds
+      tolerations:
+        - key: argo-workflows
+          operator: Equal
+          value: cpu
+          effect: NoSchedule
+    - name: pixyz-publisher
+      inputs:
+        parameters:
+          - name: inputFile
+          - name: sourceName
+          - name: outputDataSetId
+          - name: outputDataSetVersionId
+          - name: outputDirectory
+          - name: argoEnv
+          - name: spatializerVersion
+      container:
+        name: pixyz-publisher
+        image: '{{ .Values.argoSpatializerImagePath }}:{{ "{{" }}inputs.parameters.spatializerVersion{{ "}}" }}'
+        command:
+          - dotnet
+          - Spatializer.dll
+        args:
+          - parse-pixyz
+          - -i
+          - '{{ "{{" }}inputs.parameters.inputFile{{ "}}" }}'
+          - -o
+          - '{{ "{{" }}inputs.parameters.outputDirectory{{ "}}" }}'
+        securityContext:
+          runAsUser: 1654
+        env:
+          - name: ARGO_ENVIRONMENT
+            value: '{{ "{{" }}inputs.parameters.argoEnv{{ "}}" }}'
+          # Geometry publisher options
+          - name: SPATIALIZER_PixyzPublisher__Publisher__SourceName
+            value: '{{ "{{" }}inputs.parameters.sourceName{{ "}}" }}'
+          # Metadata options
+          - name: SPATIALIZER_PixyzPublisher__MetadataPublisher__AuthoringService__Address
+            value: '{{ .Values.authoringServiceHost }}'
+          - name: SPATIALIZER_PixyzPublisher__MetadataPublisher__AuthoringService__DataSetDirectory
+            value: /workspace/out
+          - name: SPATIALIZER_PixyzPublisher__MetadataPublisher__AuthoringService__DataSetId
+            value: '{{ "{{" }}inputs.parameters.outputDataSetId{{ "}}" }}'
+          - name: SPATIALIZER_PixyzPublisher__MetadataPublisher__AuthoringService__DataSetVersionId
+            value: '{{ "{{" }}inputs.parameters.outputDataSetVersionId{{ "}}" }}'
+          # Glb Tarball options
+          - name: SPATIALIZER_PixyzPublisher__GlbPublisher__Destination
+            value: /workspace/out/glbs/{{ "{{" }}inputs.parameters.sourceName{{ "}}" }}.tar
+          - name: SPATIALIZER_PixyzPublisher__Publisher__GlbGenerator__Enabled
+            value: "true"
+          # Logging
+          - name: SPATIALIZER_Logging__File__Path
+            value: /workspace/logs/{{ "{{" }}inputs.parameters.sourceName{{ "}}" }}/parse-pixyz.log
+        resources:
+          limits:
+            cpu: '12'
+          requests:
+            cpu: '2'
+        volumeMounts:
+          - name: sync-share
+            mountPath: /workspace
+            subPath: '{{ "{{" }}workflow.namespace{{ "}}" }}/{{ "{{" }}workflow.name{{ "}}" }}'
+          - name: pixyz-license-vol
+            mountPath: /usr/share/3DDS/licenses
+        imagePullPolicy: IfNotPresent
+      volumes:
+        - name: pixyz-license-vol
+          secret:
+            secretName: pixyz-license-3dds
+        - name: sync-share
+          persistentVolumeClaim:
+            claimName: azurefile-sync-share-default
+      retryStrategy:
+        limit: '2'
+        retryPolicy: Always
+        expression: 'asInt(lastRetry.exitCode) == 137'
+      tolerations:
+        - key: argo-workflows
+          operator: Equal
+          value: cpu
+          effect: NoSchedule
+      # Adjust memory based on node pool configuration. Make sure the number of items in the array
+      # matches `retryStrategy.limit` + 1
+      podSpecPatch: |
+        {
+          "spec": {
+            "nodeSelector": {
+              "aks-node-pool": "{{ "{{" }}=['argocpu','argocpu-large','argocpu-large'][sprig.int(retries)]{{ "}}" }}"
+            }
+          },
+          "tolerations": [
+            {
+              "key": "aks-node-pool",
+              "operator": "Equal",
+              "value": "{{ "{{" }}=['argocpu','argocpu-large','argocpu-large'][sprig.int(retries)]{{ "}}" }}",
+              "effect": "NoSchedule"
+            }
+          ],
+          "containers":[{
+            "name": "main",
+            "resources": {
+              "requests": {
+                "memory": "{{ "{{" }}=[32,96,192][sprig.int(retries)]{{ "}}" }}Gi"
+              },
+              "limits": {
+                "memory": "{{ "{{" }}=[32,96,192][sprig.int(retries)]{{ "}}" }}Gi"
+              }
+            {{ "}}" }}]
+        }
+    - name: create-hlod-dataset-version
+      inputs:
+        parameters:
+          - name: outputDatasetId
+      outputs: {}
+      nodeSelector:
+        aks-node-pool: argocpu
+      metadata: {}
+      script:
+        name: create-hlod-dataset-version
+        image: >-
+          {{ .Values.builtinPythonImage }}
+        command:
+          - python
+        resources: {}
+        source: |
+          import json
+          import requests
+          import sys
+          outputDatasetId = '{{ "{{" }}inputs.parameters.outputDatasetId{{ "}}" }}'
+          #Stop execution if no output dataset id is provided
+          if (outputDatasetId == None or outputDatasetId == ''):
+              exit(0)
+          
+          header = { 'Accept': 'application/json', 'Content-Type': 'application/json'}
+          endpoint = 'http://workspace:5000/api/'
+          body = { 'isPublic' : False }
+          datasetResponse = requests.post(endpoint + 'datasets/' + outputDatasetId + '/versions', headers = header, json = body)
+          if (datasetResponse.status_code == 201):
+          
+              print(datasetResponse.json()['id'])
+          
+              exit(0)
+          
+          else:
+          
+              print("Error creating output dataset version, response code is " + str(datasetResponse.status_code))
+          
+              exit(1)
+      retryStrategy:
+        limit: '3'
+        retryPolicy: Always
+      tolerations:
+        - key: argo-workflows
+          operator: Equal
+          value: cpu
+          effect: NoSchedule
+    - name: set-3dds-labels
+      inputs:
+        parameters:
+          - name: logLevel
+      # Adding a no-op script until the infra is ready to set labels
+      script:
+        name: no-op
+        image: {{ .Values.builtinPythonImage }}
+        command:
+          - python
+        source: >-
+          exit(0)
+        #      resource:
+        #        action: patch
+        #        mergeStrategy: merge
+        #        manifest: |
+        #          apiVersion: argoproj.io/v1alpha1
+        #          kind: Workflow
+        #          name: {{ "{{" }}workflow.name{{ "}}" }}
+        #          namespace: {{ "{{" }}workflow.namespace{{ "}}" }}
+        #          metadata:
+        #            name: {{ "{{" }}workflow.name{{ "}}" }}
+        #            labels:
+        #              3dds/log-level: '{{ "{{" }}inputs.parameters.logLevel{{ "}}" }}'
+    - name: metadata-optimize
+      inputs:
+        parameters:
+          - name: outputDatasetId
+          - name: outputDatasetVersionId
+          - name: argoEnv
+          - name: spatializerVersion
+      outputs: {}
+      nodeSelector:
+        aks-node-pool: argocpu
+      metadata: {}
+      container:
+        name: pixyz-publisher
+        image: '{{ .Values.argoSpatializerImagePath }}:{{ "{{" }}inputs.parameters.spatializerVersion{{ "}}" }}'
+        command:
+          - dotnet
+          - Spatializer.dll
+        args:
+          - metadata-optimize
+        env:
+          - name: ARGO_ENVIRONMENT
+            value: '{{ "{{" }}inputs.parameters.argoEnv{{ "}}" }}'
+          # Metadata options
+          - name: SPATIALIZER_PixyzPublisher__MetadataPublisher__AuthoringService__Address
+            value: '{{ .Values.authoringServiceHost }}'
+          - name: SPATIALIZER_PixyzPublisher__MetadataPublisher__AuthoringService__DataSetId
+            value: '{{ "{{" }}inputs.parameters.outputDatasetId{{ "}}" }}'
+          - name: SPATIALIZER_PixyzPublisher__MetadataPublisher__AuthoringService__DataSetVersionId
+            value: '{{ "{{" }}inputs.parameters.outputDatasetVersionId{{ "}}" }}'
+          # Logging
+          - name: SPATIALIZER_Logging__File__Path
+            value: /workspace/logs/metadata-optimize.log
+        securityContext:
+          runAsUser: 1654
+        resources:
+          limits:
+            cpu: '2'
+            memory: 500Mi
+          requests:
+            cpu: '1'
+            memory: 500Mi
+        volumeMounts:
+          - name: pixyz-license-vol
+            mountPath: /usr/share/3DDS/licenses
+        imagePullPolicy: IfNotPresent
+      volumes:
+        - name: pixyz-license-vol
+          secret:
+            secretName: pixyz-license-3dds
+      retryStrategy:
+        limit: '3'
+        retryPolicy: Always
+      tolerations:
+        - key: argo-workflows
+          operator: Equal
+          value: cpu
+          effect: NoSchedule
+    - name: metadata-publish-tiles
+      inputs:
+        parameters:
+          - name: outputDatasetId
+          - name: outputDatasetVersionId
+          - name: argoEnv
+          - name: spatializerVersion
+      outputs: {}
+      nodeSelector:
+        aks-node-pool: argocpu
+      metadata: {}
+      container:
+        name: pixyz-publisher
+        image: '{{ .Values.argoSpatializerImagePath }}:{{ "{{" }}inputs.parameters.spatializerVersion{{ "}}" }}'
+        command:
+          - dotnet
+          - Spatializer.dll
+        args:
+          - metadata-publish-tiles
+          - -i
+          - /workspace/out
+        env:
+          - name: ARGO_ENVIRONMENT
+            value: '{{ "{{" }}inputs.parameters.argoEnv{{ "}}" }}'
+          # Metadata options
+          - name: SPATIALIZER_PixyzPublisher__MetadataPublisher__AuthoringService__Address
+            value: '{{ .Values.authoringServiceHost }}'
+          - name: SPATIALIZER_PixyzPublisher__MetadataPublisher__AuthoringService__DataSetId
+            value: '{{ "{{" }}inputs.parameters.outputDatasetId{{ "}}" }}'
+          - name: SPATIALIZER_PixyzPublisher__MetadataPublisher__AuthoringService__DataSetVersionId
+            value: '{{ "{{" }}inputs.parameters.outputDatasetVersionId{{ "}}" }}'
+          # Logging
+          - name: SPATIALIZER_Logging__File__Path
+            value: /workspace/logs/metadata-publish-tiles.log
+        securityContext:
+          runAsUser: 1654
+        resources:
+          limits:
+            cpu: '8'
+            memory: 8000Mi
+          requests:
+            cpu: '4'
+            memory: 4000Mi
+        volumeMounts:
+          - name: sync-share
+            mountPath: /workspace
+            subPath: '{{ "{{" }}workflow.namespace{{ "}}" }}/{{ "{{" }}workflow.name{{ "}}" }}'
+          - name: pixyz-license-vol
+            mountPath: /usr/share/3DDS/licenses
+        imagePullPolicy: IfNotPresent
+      volumes:
+        - name: pixyz-license-vol
+          secret:
+            secretName: pixyz-license-3dds
+        - name: sync-share
+          persistentVolumeClaim:
+            claimName: azurefile-sync-share-default
+      retryStrategy:
+        limit: '3'
+        retryPolicy: Always
+      tolerations:
+        - key: argo-workflows
+          operator: Equal
+          value: cpu
+          effect: NoSchedule
+  entrypoint: main
+  arguments:
+    parameters:
+      - name: datasetId
+        value: ''
+      - name: datasetVersionId
+        value: ''
+      - name: outputDatasetId
+        value: ''
+      - name: inputFileList
+        value: ''
+  volumes:
+    - name: sync-share
+      persistentVolumeClaim:
+        claimName: azurefile-sync-share-default
+  parallelism: 50

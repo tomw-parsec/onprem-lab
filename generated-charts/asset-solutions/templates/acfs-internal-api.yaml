@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+    name: acfs-internal-api
+    namespace: uam-onprem
+    annotations:
+        argocd.argoproj.io/sync-wave: "0"
+    finalizers:
+        - resources-finalizer.argocd.argoproj.io
+spec:
+    project: default
+    source:
+        repoURL: '{{ .Values.spec.source.repoURL }}'
+        path: '{{ .Values.spec.source.pathPrefix }}/acfs-internal-api'
+        targetRevision: '{{ .Values.spec.source.targetRevision }}'
+        helm:
+            valueFiles:
+                - values.yaml
+    destination:
+        server: '{{ .Values.spec.destination.server }}'
+        namespace: uam-onprem
+    syncPolicy:
+        automated:
+            prune: true
+            selfHeal: true

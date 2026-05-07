@@ -1,0 +1,7 @@
+apiVersion: v2
+name: private-cloud-alloy
+version: '1.0'
+dependencies:
+  - name: alloy
+    version: 1.0.3
+    repository: file://chart

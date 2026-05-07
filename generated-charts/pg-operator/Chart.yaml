@@ -1,0 +1,23 @@
+apiVersion: v2
+appVersion: 2.8.0
+description: A Helm chart to deploy the Percona Operator for PostgreSQL
+home: https://docs.percona.com/percona-operator-for-postgresql/2.0/
+keywords:
+- PostgreSQL
+- Operator
+- Database
+- Postgres
+- SQL
+- RDBMS
+maintainers:
+- email: natalia.marukovich@gmail.com
+  name: nmarukovich
+- email: julio.pasinatto@percona.com
+  name: jvpasinatto
+- email: eleonora.zinchenko@percona.com
+  name: eleo007
+- email: valmira.nogueira@percona.com
+  name: valmiranogueira
+name: pg-operator
+type: application
+version: 2.8.0

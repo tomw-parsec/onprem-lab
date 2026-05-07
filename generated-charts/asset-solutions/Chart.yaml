@@ -1,0 +1,6 @@
+apiVersion: v2
+name: asset-solutions
+description: ArgoCD App of Apps parent chart
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

@@ -1,0 +1,25 @@
+﻿{{- if .Values.istio.virtualService.enabled}}
+{{- $name := include "cmp-helm-chart.fullname" .}}
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: {{ $name }}-virtualservice
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "cmp-helm-chart.labels" . | nindent 4 }}
+spec:
+  hosts:
+    - {{ $name }}
+  {{- if .Values.istio.virtualService.http}}  
+  {{- with .Values.istio.virtualService.http}}
+  http:
+    {{- toYaml . | nindent 4}}    
+  {{- end}}
+  {{- end}}
+  {{- if .Values.istio.virtualService.tcp}}
+  {{- with .Values.istio.virtualService.tcp}}
+  tcp:
+    {{- toYaml . | nindent 4}}
+  {{- end}}
+  {{- end}}
+{{- end}}
